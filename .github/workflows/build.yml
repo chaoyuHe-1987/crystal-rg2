@@ -1,0 +1,122 @@
+name: RG2 build, test and portable package
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'RG2-v2.1.0-rc2-GitHub-source.zip'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Extract source
+        run: |
+          mkdir rg2-src
+          unzip -q RG2-v2.1.0-rc2-GitHub-source.zip -d rg2-src
+          test -f rg2-src/CMakeLists.txt
+      - name: Configure
+        run: cmake -S rg2-src -B rg2-src/build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build rg2-src/build --parallel 4
+      - name: Test
+        run: ctest --test-dir rg2-src/build --output-on-failure
+      - name: Package
+        working-directory: rg2-src
+        run: python3 tools/package_release.py --binary build/rg2 --platform linux-x86_64 --output dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rg2-linux-x86_64
+          path: rg2-src/dist/*
+          if-no-files-found: error
+      - name: Preserve test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rg2-linux-test-logs
+          path: rg2-src/build/Testing/Temporary/*.log
+          if-no-files-found: ignore
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Extract source
+        shell: powershell
+        run: |
+          Expand-Archive -LiteralPath 'RG2-v2.1.0-rc2-GitHub-source.zip' -DestinationPath rg2-src
+          if (!(Test-Path rg2-src/CMakeLists.txt)) { throw 'Unexpected archive layout' }
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-python
+      - name: Configure native Windows GUI
+        shell: msys2 {0}
+        working-directory: rg2-src
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRG2_BUILD_SHARED=OFF -DRG2_BUILD_GUI=ON -DRG2_BUILD_TESTS=ON
+      - name: Build
+        shell: msys2 {0}
+        working-directory: rg2-src
+        run: cmake --build build --parallel 4
+      - name: Test CLI, core and native OpenGL GUI
+        shell: msys2 {0}
+        working-directory: rg2-src
+        run: |
+          ctest --test-dir build -N
+          ctest --test-dir build --output-on-failure
+      - name: Package
+        shell: msys2 {0}
+        working-directory: rg2-src
+        run: |
+          objdump -p build/rg2.exe | grep 'DLL Name:'
+          python tools/package_release.py --binary build/rg2.exe --platform windows-x86_64 --output dist
+      - name: Smoke-test extracted portable executable
+        shell: powershell
+        working-directory: rg2-src
+        run: |
+          $zip = Get-Item 'dist/RG2-v2.1.0-rc2-windows-x86_64.zip'
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath portable-check
+          $package = Get-Item 'portable-check/RG2-v2.1.0-rc2-windows-x86_64'
+          $exe = Join-Path $package.FullName 'rg2.exe'
+          $manifest = Get-Content (Join-Path $package.FullName 'release-manifest.json') -Raw | ConvertFrom-Json
+          foreach ($entry in $manifest.sha256.PSObject.Properties) {
+            $file = Join-Path $package.FullName $entry.Name
+            if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing packaged file: $file" }
+            if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ine $entry.Value) { throw "Hash mismatch: $file" }
+          }
+          $oldPath = $env:PATH
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          try {
+            Push-Location $package.FullName
+            try {
+              & $exe --version
+              if ($LASTEXITCODE -ne 0) { throw "Portable version check failed: $LASTEXITCODE" }
+              & $exe -p examples/replay/para.ini --plan
+              if ($LASTEXITCODE -ne 0) { throw "Portable input plan failed: $LASTEXITCODE" }
+            } finally { Pop-Location }
+          } finally { $env:PATH = $oldPath }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rg2-windows-x86_64
+          path: rg2-src/dist/RG2-v2.1.0-rc2-windows-x86_64.zip
+          if-no-files-found: error
+      - name: Preserve test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rg2-windows-test-logs
+          path: rg2-src/build/Testing/Temporary/*.log
+          if-no-files-found: ignore
