@@ -61,12 +61,13 @@ jobs:
           install: >-
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-gdb
             mingw-w64-ucrt-x86_64-ninja
             mingw-w64-ucrt-x86_64-python
       - name: Configure native Windows GUI
         shell: msys2 {0}
         working-directory: rg2-src
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRG2_BUILD_SHARED=OFF -DRG2_BUILD_GUI=ON -DRG2_BUILD_TESTS=ON
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O2 -g -DNDEBUG" -DRG2_BUILD_SHARED=OFF -DRG2_BUILD_GUI=ON -DRG2_BUILD_TESTS=ON
       - name: Build
         shell: msys2 {0}
         working-directory: rg2-src
@@ -77,6 +78,12 @@ jobs:
         run: |
           ctest --test-dir build -N
           ctest --test-dir build --output-on-failure
+      - name: Diagnose native GUI failure
+        if: failure()
+        shell: msys2 {0}
+        working-directory: rg2-src
+        run: |
+          gdb -batch -ex run -ex "thread apply all bt" --args build/rg2.exe --gui -p examples/diamond/para.ini --open examples/structures/diamond.vasp --gui-smoke gui.json
       - name: Package
         shell: msys2 {0}
         working-directory: rg2-src
