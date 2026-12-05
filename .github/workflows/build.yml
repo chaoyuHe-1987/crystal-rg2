@@ -89,7 +89,7 @@ jobs:
         working-directory: rg2-src
         run: |
           objdump -p build/rg2.exe | grep 'DLL Name:'
-          python tools/package_release.py --binary build/rg2.exe --platform windows-x86_64 --output dist
+          python -X utf8 tools/package_release.py --binary build/rg2.exe --platform windows-x86_64 --output dist
       - name: Smoke-test extracted portable executable
         shell: powershell
         working-directory: rg2-src
@@ -98,7 +98,7 @@ jobs:
           Expand-Archive -LiteralPath $zip.FullName -DestinationPath portable-check
           $package = Get-Item 'portable-check/RG2-v2.1.0-rc2-windows-x86_64'
           $exe = Join-Path $package.FullName 'rg2.exe'
-          $manifest = Get-Content (Join-Path $package.FullName 'release-manifest.json') -Raw | ConvertFrom-Json
+          $manifest = Get-Content -Encoding UTF8 (Join-Path $package.FullName 'release-manifest.json') -Raw | ConvertFrom-Json
           foreach ($entry in $manifest.sha256.PSObject.Properties) {
             $file = Join-Path $package.FullName $entry.Name
             if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing packaged file: $file" }
