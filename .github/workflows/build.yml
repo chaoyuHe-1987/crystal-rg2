@@ -5,6 +5,8 @@ on:
     paths:
       - 'RG2-v2.1.0-rc2-GitHub-source.zip'
       - '.github/workflows/build.yml'
+      - 'examples/catalog/**'
+      - 'tools/workflow-builder.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +23,8 @@ jobs:
           mkdir rg2-src
           unzip -q RG2-v2.1.0-rc2-GitHub-source.zip -d rg2-src
           test -f rg2-src/CMakeLists.txt
+          cp -r examples/catalog rg2-src/examples/
+          cp tools/workflow-builder.html rg2-src/tools/
       - name: Configure
         run: cmake -S rg2-src -B rg2-src/build -DCMAKE_BUILD_TYPE=Release
       - name: Build
@@ -53,6 +57,8 @@ jobs:
         shell: powershell
         run: |
           Expand-Archive -LiteralPath 'RG2-v2.1.0-rc2-GitHub-source.zip' -DestinationPath rg2-src
+          Copy-Item examples/catalog rg2-src/examples -Recurse -Force
+          Copy-Item tools/workflow-builder.html rg2-src/tools -Force
           if (!(Test-Path rg2-src/CMakeLists.txt)) { throw 'Unexpected archive layout' }
       - uses: msys2/setup-msys2@v2
         with:
