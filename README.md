@@ -12,24 +12,24 @@ Graphene and diamond are reference structures. The right panel shows a B₁₂N�
 
 ## Download and run
 
-Each archive contains the executable, manual and examples in the selected language. Extract the complete archive into a writable folder.
+Each archive contains the executable, manual and examples in the selected language. The English editions include English console and viewer help. Type `help` for the command reference or `fscell -unique -h` for supercell options. Extract the complete archive into a writable folder.
 
 | Platform | 简体中文 | English | First run |
 |---|---|---|---|
-| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-2.1.0-rc4-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-2.1.0-rc4-Windows-x64-en.zip) | `First-run.cmd` |
-| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-2.1.0-rc4-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-2.1.0-rc4-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
+| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc5/RG2-2.1.0-rc5-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc5/RG2-2.1.0-rc5-Windows-x64-en.zip) | `First-run.cmd` |
+| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc5/RG2-2.1.0-rc5-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc5/RG2-2.1.0-rc5-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
 
 The diamond check reads the same structure twice and exports one new crystal. On Windows, double-click `rg2.exe` and press **J** to start or stop a search. Right-drag to rotate. Linux uses a static CLI that runs offline.
 
 On Windows, double-click `rg2.exe`, click its console, type `info` at `rg2>` and press Enter. Press **F2** in the viewer to operate on the same structure. Double-click `Command-prompt.cmd` for a console-only session.
 
-[Full reference for 131 configuration names](docs/manual.en.md#complete-input-parameter-reference) · [Chinese manual](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [Release notes and checksums](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc4)
+[Full reference for 131 configuration names](docs/manual.en.md#complete-input-parameter-reference) · [Chinese manual](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [Release notes and checksums](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc5)
 
-Start with [choosing parameters by research task](docs/manual.en.md#choosing-parameters-for-a-research-task), or download the [standalone English manual](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-Manual-en.html) for offline reading.
+Start with [choosing parameters by research task](docs/manual.en.md#choosing-parameters-for-a-research-task), or download the [standalone English manual](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc5/RG2-Manual-en.html) for offline reading.
 
 ## Generate inequivalent supercells
 
-Double-click `Run-supercells.cmd` on Windows or run `./run-supercells.sh` on Linux. Two-atom graphene at area indices 2–30 gives 181 classes under the parent symmetry. Open `graphene-run-1/` for one VASP file per class and a `cells.tsv` matrix and atom-count index. Raising the upper index to 100 gives 1,627 classes, including 37 hexagonal cells. [Options and equivalence criterion](docs/manual.en.md#enumerate-inequivalent-supercells) · [Download all 1,627 graphene supercells](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/Graphene-2-100-inequivalent-VASP.zip)
+Double-click `Run-supercells.cmd` on Windows or run `./run-supercells.sh` on Linux. Two-atom graphene at area indices 2–30 gives 181 classes under the parent symmetry. Open `graphene-run-1/` for one VASP file per class and a `cells.tsv` matrix and atom-count index. Raising the upper index to 100 gives 1,627 classes, including 37 hexagonal cells. [Options and equivalence criterion](docs/manual.en.md#enumerate-inequivalent-supercells) · [Download all 1,627 graphene supercells](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc5/Graphene-2-100-inequivalent-VASP.zip)
 
 ## Try a random BN search
 
@@ -69,4 +69,4 @@ X. Shi, C. He, C. J. Pickard, C. Tang and J. Zhong, “Stochastic generation of 
 
 Software by Chaoyu He and Xizhi Shi, Xiangtan University. When reporting an issue, include your OS, RG2 version, input and run report. [LICENSE](LICENSE) · [Issues](https://github.com/chaoyuHe-1987/crystal-rg2/issues) · [RG² website](https://www.crystal-rg2.cn/)
 
-For source builds, extract [RG2-v2.1.0-rc4-source.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-v2.1.0-rc4-source.zip) and follow docs/BUILD.md inside. Localized packaging sources live in [distribution](distribution).
+For source builds, extract [RG2-v2.1.0-rc5-source.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc5/RG2-v2.1.0-rc5-source.zip) and follow docs/BUILD.md inside. Localized packaging sources live in [distribution](distribution).

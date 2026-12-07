@@ -45,6 +45,37 @@ def check_supercells(root, exe, win, dataset):
             archive_graphene(cells, parent, verifier, dataset)
 
 
+def check_help(exe, root, lang):
+    from check_english import check_assets, english
+
+    en = lang == "en"
+    if en:
+        check_assets(root)
+    def output(cmd):
+        result = run([exe, "--no-gui", "-c", cmd], root)
+        text = result.stdout.decode("utf-8")
+        if en:
+            english(text, cmd)
+        return text
+
+    help_text = output("help")
+    assert ("command reference" if en else "命令说明") in help_text
+    for command, marker in [("fscell", "-depmax"), ("fscell2", "-amin"),
+                            ("fscell -unique", "-cmax"), ("fesub", "eid2"),
+                            ("setvacu", "-t"), ("setlayerdir", "-p"), ("kpgrid", "-car"),
+                            ("xydat", "xy.dat"), ("addb", "-nd"), ("addtobond", "-nd"), ("elesub", "-sd")]:
+        for flag in ("-h", "-help", "--help"):
+            assert marker in output(f"{command} {flag}"), (command, flag)
+    bad = subprocess.run([exe, "--no-gui", "-c", "fscell -unknown"], cwd=root,
+                         capture_output=True, timeout=15)
+    assert bad.returncode != 0
+    diagnostic = (bad.stdout + bad.stderr).decode("utf-8")
+    if en:
+        english(diagnostic, "unknown fscell option")
+    assert ("Invalid option or argument" if en else "错误参数") in diagnostic
+    print(f"{lang}: verified general help, 11 command forms, three help spellings and an invalid option.")
+
+
 def check(archive, tmp, dataset=None):
     if archive.suffix == ".zip":
         with zipfile.ZipFile(archive) as z:
@@ -58,8 +89,9 @@ def check(archive, tmp, dataset=None):
     manifest = json.loads((root/"manifest.json").read_text(encoding="utf-8"))
     for path, digest in manifest["sha256"].items():
         assert hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,path
-    assert manifest["engine"] == manifest["distribution"] == "2.1.0-rc4"
+    assert manifest["engine"] == manifest["distribution"] == "2.1.0-rc5"
     assert manifest["engine"].encode() in run([exe,"--version"],root).stdout
+    check_help(exe, root, manifest["language"])
     session = run([exe, "-t", "-p", "para.ini"], root,
                   input=b"info\nsave interactive-check.vasp\nexit\n")
     assert b"rg2> " in session.stdout and (root/"interactive-check.vasp").is_file()

@@ -1,5 +1,11 @@
 # 改动记录
 
+## 2.1.0-rc5
+
+- Build separate English Windows and Linux engines. Localize the built-in help, diagnostics, viewer controls, terminal prompts and distribution notices.
+- Accept -h, -help and --help on commands with option help, including both supercell modes.
+
+
 ## 2.1.0-rc4
 
 - Enabled interactive keyboard input in the Windows console attached to the native viewer. Both entry points share the displayed structure.

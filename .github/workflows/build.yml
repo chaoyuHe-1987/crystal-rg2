@@ -102,9 +102,9 @@ jobs:
         shell: powershell
         working-directory: rg2-src
         run: |
-          $zip = Get-Item 'dist/RG2-v2.1.0-rc4-windows-x86_64.zip'
+          $zip = Get-Item 'dist/RG2-v2.1.0-rc5-windows-x86_64.zip'
           Expand-Archive -LiteralPath $zip.FullName -DestinationPath portable-check
-          $package = Get-Item 'portable-check/RG2-v2.1.0-rc4-windows-x86_64'
+          $package = Get-Item 'portable-check/RG2-v2.1.0-rc5-windows-x86_64'
           $exe = Join-Path $package.FullName 'rg2.exe'
           $manifest = Get-Content -Encoding UTF8 (Join-Path $package.FullName 'release-manifest.json') -Raw | ConvertFrom-Json
           foreach ($entry in $manifest.sha256.PSObject.Properties) {
@@ -126,7 +126,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: rg2-windows-x86_64
-          path: rg2-src/dist/RG2-v2.1.0-rc4-windows-x86_64.zip
+          path: rg2-src/dist/RG2-v2.1.0-rc5-windows-x86_64.zip
           if-no-files-found: error
       - name: Preserve test logs
         if: always()

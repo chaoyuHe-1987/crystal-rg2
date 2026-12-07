@@ -1,4 +1,4 @@
-# RG2 2.1.0-rc4
+# RG2 2.1.0-rc5
 
 **基于群论、图论与随机策略的晶体结构搜索程序。** 本工程以 RG2 v2.0.1#fesub（250603_addb 源码包）为基线，保留原有研究方法、作者和授权声明，整理为可独立构建的 Linux / Windows 工程。
 
@@ -11,6 +11,8 @@
 python tests/verify_supercells.py graphene cells examples/structures/graphene.vasp
 ```
 
+
+For an English build from the full source ZIP, open a terminal at the extracted source root and run `git apply cmake/english/windows-en.patch cmake/english/engine-en.patch` before configuring CMake.
 
 ## 直接运行
 

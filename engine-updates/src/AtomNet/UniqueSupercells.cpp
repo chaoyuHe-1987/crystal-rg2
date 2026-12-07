@@ -235,9 +235,15 @@ void fields(std::ostream &stream,const Mat &m) {
 }
 
 int rg2::uniqueSupercells(const AN_NET &net,const std::vector<std::string> &args) {
-    if(args.size()==1 && args[0]=="-h") {
+    if(args.size()==1 && rg2::isHelpFlag(args[0])) {
         std::cout<<"fscell -unique -cmax N [-cmin N] [-2d vacuum_axis] [-tol 0.0001] "
-                    "[-g 0] [-l 1] [-o NEW_DIRECTORY]\n";
+                    "[-g 0] [-l 1] [-o NEW_DIRECTORY]\n"
+                    "  -cmin / -cmax: 起止倍率（含端点）。下限默认 1，必须指定上限。\n"
+                    "  -2d 1|2|3: 保持 a、b 或 c 轴不变，只在面内扩胞。省略时枚举三维超胞。\n"
+                    "  -tol: 识别母结构对称性的容差，默认 0.0001 Å。\n"
+                    "  -g 0: 只合并换基等价，保留不同方向。默认按母结构对称性合并。\n"
+                    "  -l 1: 只写 cells.tsv 矩阵清单。默认另为每类输出一个 VASP 文件。\n"
+                    "  -o: 指定新目录。默认 unique-supercells。\n";
         return AN_CMD_NORMAL;
     }
     Options o=options(args);

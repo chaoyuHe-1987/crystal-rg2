@@ -1,0 +1,18 @@
+RG2 copyright and licensing notice
+
+This project retains the original notice from the RG2 v2.0.1 source distribution.
+Authorship and ownership are unchanged. The repackaging does not relicense RG2
+under MIT, BSD, GPL or another license. Third-party code and runtime libraries
+are covered by their own notices, listed in THIRD_PARTY_NOTICES.md.
+
+=========================Welcome to RG2!=========================
+A crystal structure searching program based on Random searching 
+strategy combining Group and Graph theory! 
+The RG2 Code is protected by the Copyright Protection Center of 
+China with the registration No. 2020SR0295721.
+You may contact us through hechaoyu@xtu.edu.cn if you find bugs or
+have any suggestions.
+Authors: ChaoYu He (hechaoyu@xtu.edu.cn), 
+         XiZhi Shi (sxz139375@qq.com). 
+                               2020-2022, at XiangTan University.
+==================================================================

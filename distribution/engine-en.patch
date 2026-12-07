@@ -1,0 +1,640 @@
+--- a/src/AtomNet/AtomNet_Console.cpp
++++ b/src/AtomNet/AtomNet_Console.cpp
+@@ -73,50 +73,51 @@
+     
+     auto nextIsHelp = [&]() { return isNext("-h") || isNext("-help") || isNext("--help"); };
+ 
+-    const char cmdhelp[]=R"RG2HELP(RG2 2.1 命令说明（命令行版）
+-============================
+-load file                  读入结构；含空格路径加引号
+-save [file]                保存映射后的副本；不改变当前搜索类型
+-set PARAM values           修改当前全局参数，后续步骤和轮次继续生效
+-randnet                    按 RANDMOD 生成或读入一个候选
+-randpos [r]                扰动坐标
+-link [ratio [mark]]         按目标键长倍率成键
+-linknear                   在目标键长误差范围内成键
+-unlink                     删除当前连接，保留允许成键规则
+-clearbonds                 删除当前连接和全局允许成键规则
+-checkcell [verbose]        检查原子数、密度、组分
+-checknet [verbose]         检查成键对称性、配位、维度和环
+-relax [steps]              按几何目标弛豫；省略步数时至收敛或上限
+-checkbond [verbose]        检查当前类型的键长和键角
+-checknew [verbose]         与结构库比较
+-accept                     检查、复制映射、查重、输出并入库
++    const char cmdhelp[]=R"RG2HELP(RG2 2.1 command reference
++=========================
++load file                  Load a structure. Quote paths containing spaces.
++save [file]                Save a copy with output type mappings applied.
++set PARAM values           Change a global setting for subsequent steps and search attempts.
++randnet                    Generate or load a candidate using RANDMOD.
++randpos [r]                Perturb the atomic coordinates.
++link [ratio [mark]]        Connect atoms using a multiple of the target bond length.
++linknear                   Connect atoms within the target bond-length tolerance.
++unlink                     Clear current connections and retain the allowed bonding rules.
++clearbonds                 Clear both current connections and the global bonding rules.
++checkcell [verbose]        Check atom count, density and composition.
++checknet [verbose]         Check bond symmetry, coordination, dimensionality and rings.
++relax [steps]              Relax toward the geometric targets. Default: convergence or step limit.
++checkbond [verbose]        Check bond lengths and angles for the current types.
++checknew [verbose]         Compare the structure with the library.
++accept                     Validate, map a copy, deduplicate, export and add to the library.
+ 
+-add type [x y z [label]]   按分数坐标添加原子；省略坐标时随机生成
+-adda source type [x y z]   在原有 source 原子旁添加 type，位移为笛卡尔坐标
+-addb a b type [r [-nd]]    在 a-b 键上添加 type，r 是沿键位置比例
+-elesub old new [r [IDs]] [-sd]  按元素、概率及可选完整邻居列表替换
+-                          old=-1 忽略源类型；new=0 删除；不指定邻居则不过滤
+-scell na nb nc             正整数扩胞
+-fscell -h                  查看常规超胞枚举参数
+-fscell -unique -h          查看按母体对称性枚举非等价超胞的参数
+-setlatt a b c alpha beta gamma  改晶格并更新键矢量
+-rlatt 9_numbers            重定义晶胞
+-makep1 / prim / conv       无对称约束结构 / 原胞 / 惯用胞
+-findsym / symm             查找 / 应用对称性
+-info [id] / bondinfo [tol] 结构、原子或键长信息
+-cmp file1 [file2]          对比两个结构或与当前结构比较
+-loadlib [directory]        读取结构库
+-srand [seed]               设置随机种子
+-log text / msgon / msgoff  日志与显示
+-sys command               执行系统命令，非零状态按错误处理
+-help / ver / exit         帮助 / 版本 / 退出
++add type [x y z [label]]   Add an atom at fractional coordinates, or choose a random position.
++adda source type [x y z]   Add an atom next to a source atom using a Cartesian offset.
++addb a b type [r [-nd]]    Insert an atom along an a-b bond at fractional distance r.
++elesub old new [r [IDs]] [-sd]  Replace by element, probability and optional full neighbor list.
++                          old=-1 matches any type. new=0 deletes. Omit IDs to match any neighbors.
++scell na nb nc             Repeat the cell along three axes by positive integer factors.
++fscell -h                  Show the legacy supercell search options and shape filters.
++fscell -unique -h          Show options for symmetry-distinct supercells by index.
++setlatt a b c alpha beta gamma  Set lattice parameters and update bond vectors.
++rlatt 9_numbers            Redefine the cell using a transformation matrix.
++makep1 / prim / conv       Expand to P1 / obtain a primitive / obtain a conventional cell.
++findsym / symm             Find / apply symmetry.
++info [id] / bondinfo [tol] Show structure, atom or bond-length information.
++cmp file1 [file2]          Compare two files, or compare a file with the current structure.
++loadlib [directory]        Load a structure library.
++srand [seed]               Set the random seed.
++log text / msgon / msgoff  Write to the log / enable / disable messages.
++sys command                Run a system command. Nonzero exit status is an error.
++help / ver / exit          Show help / print version / end session.
+ 
+-严格流程用 WORKFLOW 指定：[init]、[search]、[finalize] 三阶段。
+-accept 必须是 [search] 最后一步；严格流程禁止直接 output 和递归 start/step。
+---plan / --validate 仅检查，不执行命令。--report file.json 保存运行统计。
+-类型别名适用于 add、adda、addb、elesub 的元素参数。
+-addc/addtocycle 尚未实现，会明确返回错误。
+-其他历史工具命令见 docs/REFERENCE.md 和源文件；Windows 图形窗口中按 H 查看快捷键，F2 输入命令。
++WORKFLOW selects a strict workflow with [init], [search] and [finalize] sections.
++Place accept last in [search]. Direct output and recursive start/step are disallowed there.
++--plan and --validate check the input without executing commands. --report file.json saves statistics.
++Type aliases are accepted by add, adda, addb and elesub for their element arguments.
++addc/addtocycle are unimplemented and return an error.
++See docs/REFERENCE.md in the source distribution for other legacy commands.
++In the Windows viewer press H for shortcuts or F2 to enter a command.
+ )RG2HELP";
+ 
+     if(isNext("help")) //显示帮助信息
+@@ -538,14 +539,14 @@
+     
+     if(isNext("addb")  || isNext("addtobond"))
+     {
+-        const char str_help_addb[]="addb|addtobond: 在给定的两种元素的成键之间添加原子。\n"
+-        " 调用格式: addb|addtobond eida eidb eid [ra [-nd]]。其中：\n"
+-        "   eida,eidb：成键的两种元素，可以相同；\n"
+-        "   eid：新添加的原子元素；\n"
+-        "   ra：添加位置相对原子a的键长相对距离，比如ra=0.5表示正中间。\n"
+-        "   -nd: 开关选项，用于避免当eida与eidb相同时重复添加。否则，若添加位置不在中间附近，则会同时添加两个原子。\n"
+-        "   注意: 关于-nd开关，当ra接近0.5时相当于自动开启，因为两位置重合；\n"
+-        "         但对于非等价原子与自身的成键，由于对称性限制，该选项不生效（必定会同时添加两个原子）。\n";
++        const char str_help_addb[]="addb|addtobond: insert atoms along bonds between two element types.\n"
++        " Usage: addb|addtobond eida eidb eid [ra [-nd]]\n"
++        "   eida, eidb: element types at the bond ends. They may be identical.\n"
++        "   eid: element type to insert.\n"
++        "   ra: distance from end a as a fraction of the bond length. Default 0.5 (midpoint).\n"
++        "   -nd: avoid double insertion on same-type bonds away from the midpoint.\n"
++        "   Midpoint positions coincide, so double insertion is automatically suppressed there.\n"
++        "   For a site bonded to its own symmetry image, symmetry can require both insertions.\n";
+         if(nextIsHelp()) { printf("%s", str_help_addb); return AN_CMD_NORMAL; }
+         int eida, eidb, eid, n=0, m=0; float ra=0.5; int notDouble=0;
+         if(!getArg(3," %d %d %d",&eida,&eidb,&eid))
+@@ -598,14 +599,14 @@
+     
+     if(isNext("elesub"))
+     {
+-        const char str_help_randsub[]="elesub: 按元素和（或）成键和（或）随机批量替换原子为其他类型。\n"
+-        " 调用格式：elesub eid eidnew [rat [bondlist]] [-sd]。其中：\n"
+-        "   eid指定源原子的元素类型，负值表示忽略元素类型，即任何原子；\n"
+-        "   eidnew指定替换成的目标元素，0表示删除;\n"
+-        "   rat指定替换数目或概率：大于0表示概率，大于等于1表示全部替换；小于0则表示只替换前-rat个，至少为1个；\n"
+-        "   bondlist指定源原子的成键列表，负值表示忽略成键；\n"
+-        "   -sd开关指定是否关心顺序，因为替换元素会改变成键列表，按成键替换时如果考虑该变化，则不同顺序会有不同结果；\n"
+-        "   提示：注意BONDLIST设置，因为替换原子不会修改成键，因此替换后可能会出现未知的成键类型，导致最终成键筛选时不通过。\n";
++        const char str_help_randsub[]="elesub: replace or remove atoms selected by element, coordination and probability.\n"
++        " Usage: elesub eid eidnew [rat [neighbor_IDs...]] [-sd]\n"
++        "   eid: source element type. Use -1 to match any type.\n"
++        "   eidnew: replacement element type. Use 0 to delete matching atoms.\n"
++        "   rat: replacement probability (1 or more selects all). Negative values limit the number of replacements.\n"
++        "   neighbor_IDs: optional complete list of neighbor types. Omit or use -1 to skip this filter.\n"
++        "   -sd: update neighbor types after each substitution, making subsequent matches order-dependent.\n"
++        "   Check BONDLIST after replacement. Existing bonds can produce neighbor types outside the allowed lists.\n";
+         if(nextIsHelp()) { printf("%s", str_help_randsub); return AN_CMD_NORMAL; }
+         float rat=1.0;
+         int eid, eidnew, bid=-1, bn=0, bp[MAXLINK], opt_sd=1;
+@@ -1032,20 +1033,20 @@
+     if(isNext("fscell"))
+     {
+         if(isNext("-unique")) return rg2::uniqueSupercells(*np,rg2::tokens(cmd+spos));
+-        const char fscell_hs[]="fscell: 搜索所有非等价超胞，满足设定的条件。参数选项：\n"
+-        "   -f: 指定原结构文件路径，忽略则使用当前载入的结构；\n"
+-        "   -o: 指定输出目录，忽略则使用scell_原文件名；\n"
+-        "   -amin: 指定原子数下限，忽略则使用参数ATOMNUM设定的最小值；\n"
+-        "   -amax: 指定原子数上限，忽略则使用参数ATOMNUM设定的最大值；\n"
+-        "   -cmin: 指定超胞倍数下限，忽略则不作限制；\n"
+-        "   -cmax: 指定超胞倍数上限，忽略则不作限制；\n"
+-        "   -2d: 指定2D结构的真空层方向，该方向上不扩胞，参数可以为1或2或3，分别对应a,b,c方向；\n"
+-        "        忽略时如果参数DIMENSION=2则默认在c方向；\n"
+-        "   -lc: 指定6个晶格常数范围，格式与参数文件中的LCPARA参数相同，设置为负值表示忽略。\n"
+-        "        忽略时使用LCPARA参数。比如： -lc 5-10 5-10 -1 90 90 30-90。\n"
+-        "   -depmax, -depmin: 设置扩胞矩阵元9个数字的最大值、最小值，用于控制超胞大小范围，忽略则按最大原子数允许的最大值；\n"
+-        "   -g: 指定对称群编号，用于按对称性去重，0表示不启用按对称去重；如果忽略则自动查找对称性；\n"
+-        "   -s: 指定晶系编号(1-7)，会去掉不满足的超胞，默认0表示不限制；7种晶系及对应的空间群范围分别为：\n"
++        const char fscell_hs[]="fscell: enumerate supercells satisfying the selected filters. For index-based enumeration see fscell -unique -h.\n"
++        "   -f FILE: read the parent from FILE. Default: the currently loaded structure.\n"
++        "   -o DIR: output directory. Default: scell_ followed by the parent filename stem.\n"
++        "   -amin N: minimum atom count. Default: the lower ATOMNUM bound.\n"
++        "   -amax N: maximum atom count. Default: the upper ATOMNUM bound.\n"
++        "   -cmin N: minimum supercell index. Omit for no explicit lower index bound.\n"
++        "   -cmax N: maximum supercell index. Omit for no explicit upper index bound.\n"
++        "   -2d 1|2|3: keep the vacuum axis a, b or c fixed, respectively.\n"
++        "        With DIMENSION=2 the default vacuum axis is c.\n"
++        "   -lc: six lattice-parameter ranges in LCPARA order. Negative values skip that constraint.\n"
++        "        Defaults to LCPARA. Example: -lc 5-10 5-10 -1 90 90 30-90.\n"
++        "   -depmax / -depmin: nine upper / lower bounds on matrix entries. The default range follows the atom-count limit.\n"
++        "   -g N: symmetry group used for deduplication. Omit to detect symmetry or use 0 to disable this comparison.\n"
++        "   -s N: restrict the crystal system. Default 0 accepts any system. Space group ranges follow.\n"
+         "       1: triclinic, 1-2;\n"
+         "       2: monoclinic, 3-15;\n"
+         "       3: orthorhombic, 16-74;\n"
+@@ -1053,10 +1054,10 @@
+         "       5: trigonal, 143-167;\n"
+         "       6: hexagonal, 168-194;\n"
+         "       7: cubic: 195-230;\n"
+-        "   -r: 是否去除格矢大小相同但反向的超胞的开关，0表示关闭，非0表示开启，默认开启；\n"
+-        "   -l: 是否只显示所有符合条件的超胞的扩胞矩阵、不输出具体结构，默认关闭；\n"
+-        "   -h: 显示此参数说明。\n";
+-        const char fscell_es[]="错误参数: %s！用选项-h显示参数说明。\n";
++        "   -r 0|1: merge cells related by lattice-vector sign changes. Enabled by default.\n"
++        "   -l 0|1: use 1 to list transformation matrices only. Default 0 also writes structures.\n"
++        "   -h, -help, --help: show these options.\n";
++        const char fscell_es[]="Invalid option or argument: %s. Use -h to show the options.\n";
+         const mat3x3f rtmat[]={
+             mat3x3f(1,0,0, 0,1,0, 0,0,1),
+             mat3x3f(0,1,0, 0,0,1, 1,0,0),
+@@ -1116,7 +1117,7 @@
+         }
+         if(filename[0] && 0!=AN_read(np,filename)) //如果指定了结构文件名，则读取文件
+         {
+-            dbgerr("无法打开文件: %s\n",filename);
++            dbgerr("Cannot open file: %s\n",filename);
+             return AN_CMD_ERROR;
+         }
+         path2name(np->fname,origname,1); 
+@@ -1124,7 +1125,7 @@
+         {
+             if(AN_tosymm(np))
+             {
+-                dbgerr("查找对称性失败: %s\n",np->fname);
++                dbgerr("Could not determine symmetry for %s\n",np->fname);
+                 return AN_CMD_ERROR;
+             }
+             gid=np->gid;
+@@ -1167,16 +1168,16 @@
+             float det=detmat3x3f(scmat); //扩胞矩阵行列式
+             if(isShowCheckRes) {printf("smat={"); scmat.print("%f %f %f,"); printf("}, det=%f\n", det);}
+             if(det<0) //混合积小于0（手系变化），跳过
+-                {if(isShowCheckRes)printf("混合积小于0（手系变化）\n"); continue;}
++                {if(isShowCheckRes)printf("Negative determinant (change of handedness)\n"); continue;}
+             if(isNearZero(det)) //混合积等于0（格矢共线、共面），跳过
+-                {if(isShowCheckRes)printf("混合积等于0（格矢共线、共面）\n"); continue;}
++                {if(isShowCheckRes)printf("Zero determinant (linearly dependent lattice vectors)\n"); continue;}
+             if((cnmax>0 && det>cnmax) || (cnmin>0 && det<cnmin)) //检查超胞倍数
+-                {if(isShowCheckRes)printf("超胞倍数超过要求: det=%f, cnmax=%d, cnmin=%d\n", det, cnmax, cnmin); continue;}
++                {if(isShowCheckRes)printf("Supercell index outside allowed range: det=%f, max=%d, min=%d\n", det, cnmax, cnmin); continue;}
+             if(det*np->nn>anmax || det*np->nn<anmin) //检查原子数
+-                {if(isShowCheckRes)printf("原子数超过要求: an=%f, anmax=%d, anmin=%d\n", det*np->nn, anmax, anmin); continue;}
++                {if(isShowCheckRes)printf("Atom count outside allowed range: count=%f, max=%d, min=%d\n", det*np->nn, anmax, anmin); continue;}
+             mat3x3f lcmat=np->mat*scmat, pmat; //朝向标准化矩阵
+             if(lcsid>0 && AdjustLCmat(lcsid,0.02,0.02,lcmat,pmat,DIMENSION==2)!=0) //检查晶系，要求原顺序正确
+-                {if(isShowCheckRes)printf("晶格不满足晶系要求（包括顺序）\n"); continue;}
++                {if(isShowCheckRes)printf("Lattice parameters or axis order do not match the selected crystal system\n"); continue;}
+             float lcp[6];
+             Mat2LCPara(lcp,lcp+1,lcp+2,lcp+3,lcp+4,lcp+5,lcmat);
+             int isLcOk=1; //检查晶格常数是否满足设定要求
+@@ -1185,7 +1186,7 @@
+                      (lcmax[i]<0 || lcp[i]<lcmax[i] || isNear(lcp[i],lcmax[i]))))
+                     {isLcOk=0;break;}
+             if(!isLcOk)
+-                {if(isShowCheckRes)printf("晶格常数不在LCPARA参数设定的范围内：%f %f %f %f %f %f\n", lcp[0], lcp[1], lcp[2], lcp[3], lcp[4], lcp[5]); continue;}
++                {if(isShowCheckRes)printf("Outside LCPARA ranges: %f %f %f %f %f %f\n", lcp[0], lcp[1], lcp[2], lcp[3], lcp[4], lcp[5]); continue;}
+             int isDup=0;//检查是否与已有所有格子重复
+             
+             for(int i=0;i<(int)sclist.size();i++)
+@@ -1202,8 +1203,8 @@
+                 }
+             }
+             if(isDup) //跳过重复的超胞
+-                {if(isShowCheckRes)printf("与其他超胞重复。判断标准包括包括对称性(%s)、格矢顺序轮换(%s)、格矢方向反转(%s)。\n",
+-                                            gid==0?"关闭":"开启", isCheckRotLatt==0?"关闭":"开启", isCheckInvLatt==0?"关闭":"开启"); continue;}
++                {if(isShowCheckRes)printf("Duplicate cell. Symmetry: %s. Axis permutations: %s. Sign changes: %s.\n",
++                                            gid==0?"off":"on", isCheckRotLatt==0?"off":"on", isCheckInvLatt==0?"off":"on"); continue;}
+             printf("\r");
+             sclist.push_back(scmat); //保存新超胞
+             if(isOnlyListSCMat) //如果不需要保存结果，继续下一个
+@@ -1227,16 +1228,16 @@
+     
+     if(isNext("fscell2"))
+     {
+-        const char fscell_hs[]="fscell2: 生成结构的超胞，满足设定的条件。参数选项：\n"
+-        "   -f: 指定原结构文件路径，忽略则使用当前载入的结构；\n"
+-        "   -o: 指定输出目录，忽略则使用scell_原文件名；\n"
+-        "   -amin: 指定原子数下限，忽略则使用参数ATOMNUM设定的最小值；\n"
+-        "   -amax: 指定原子数上限，忽略则使用参数ATOMNUM设定的最大值；\n"
+-        "   -cmin: 指定超胞倍数下限，忽略则不作限制；\n"
+-        "   -cmax: 指定超胞倍数上限，忽略则不作限制；\n"
+-        "   -a -b -c: 分别是指定三个基矢方向的最大深度，默认值是8；\n"
+-        "   -g: 指定对称群编号，用于按对称性去重，0表示不启用按对称去重；如果忽略则自动查找对称性；\n"
+-        "   -s: 指定晶系编号(1-7)，会去掉不满足的超胞，默认0表示不限制；7种晶系及对应的空间群范围分别为：\n"
++        const char fscell_hs[]="fscell2: generate supercells within the specified search depths and filters.\n"
++        "   -f FILE: read the parent from FILE. Default: the currently loaded structure.\n"
++        "   -o DIR: output directory. Default: scell_ followed by the parent filename stem.\n"
++        "   -amin N: minimum atom count. Default: the lower ATOMNUM bound.\n"
++        "   -amax N: maximum atom count. Default: the upper ATOMNUM bound.\n"
++        "   -cmin N: minimum supercell index. Omit for no explicit lower index bound.\n"
++        "   -cmax N: maximum supercell index. Omit for no explicit upper index bound.\n"
++        "   -a N, -b N, -c N: maximum search depth along each basis direction. Each defaults to 2.\n"
++        "   -g N: symmetry group used for deduplication. Omit to detect symmetry or use 0 to disable this comparison.\n"
++        "   -s N: restrict the crystal system. Default 0 accepts any system. Space group ranges follow.\n"
+         "       1: triclinic, 1-2;\n"
+         "       2: monoclinic, 3-15;\n"
+         "       3: orthorhombic, 16-74;\n"
+@@ -1244,10 +1245,10 @@
+         "       5: trigonal, 143-167;\n"
+         "       6: hexagonal, 168-194;\n"
+         "       7: cubic: 195-230;\n"
+-        "   -r: 是否去除格矢大小相同但反向的超胞的开关，0表示关闭，非0表示开启，默认开启；\n"
+-        "   -l: 是否只显示所有符合条件的超胞的扩胞矩阵、不输出具体结构，默认关闭；\n"
+-        "   -h: 显示此参数说明。\n";
+-        const char fscell_es[]="错误参数: %s！用选项-h显示参数说明。\n";
++        "   -r 0|1: merge cells related by lattice-vector sign changes. Enabled by default.\n"
++        "   -l 0|1: use 1 to list transformation matrices only. Default 0 also writes structures.\n"
++        "   -h, -help, --help: show these options.\n";
++        const char fscell_es[]="Invalid option or argument: %s. Use -h to show the options.\n";
+         const mat3x3f rvmat[]={
+             mat3x3f(1,0,0, 0,1,0, 0,0,1),
+             mat3x3f(-1,0,0, 0,-1,0, 0,0,1),
+@@ -1281,7 +1282,7 @@
+         }
+         if(filename[0] && 0!=AN_read(np,filename)) //如果指定了结构文件名，则读取文件
+         {
+-            dbgerr("无法打开文件: %s\n",filename);
++            dbgerr("Cannot open file: %s\n",filename);
+             return AN_CMD_ERROR;
+         }
+         path2name(np->fname,origname,1);
+@@ -1289,7 +1290,7 @@
+         {
+             if(AN_tosymm(np))
+             {
+-                dbgerr("查找对称性失败: %s\n",np->fname);
++                dbgerr("Could not determine symmetry for %s\n",np->fname);
+                 return AN_CMD_ERROR;
+             }
+             gid=np->gid;
+@@ -1370,19 +1371,19 @@
+     
+     if(isNext("fesub"))
+     {
+-        const char fesub_hs[]="fesub: 进行元素替换，搜索所有非等价的替换。\n"
+-        "用法: fesub eid1 eid2 [n] [选项]。将会把元素eid1替换为元素eid2，替换n个原子。其中：\n"
+-        "      如果eid1为0，则表示任意元素；如果eid2为0，则表示删除。\n"
+-        "      如果n忽略，则搜索所有可能（全排列）。\n"
+-        "可选选项：\n"
+-        "   -f: 指定原结构文件路径，忽略则使用当前载入的结构；\n"
+-        "   -o: 指定输出目录，忽略则使用esub_原文件名；\n"
+-        "   -l: 不进行去重复，仅列出所有可能替换结果（默认会进行去重）。\n"
+-        "   -h: 显示此参数说明。\n"
+-        "注意：1、替换时会考虑对称性，可以先用makep1或setgid修改对称性；\n"
+-        "      2、除了结构去重复，不会对结果进行筛选（比如成键等），如果需要，请用模式6单独进行；\n"
+-        "      3、如果重复结构也需要输出，可通过设置参数REPEATCHECK=0跳过结构对比。\n";
+-        const char fesub_es[]="错误参数: %s！用选项-h显示参数说明。\n";
++        const char fesub_hs[]="fesub: enumerate symmetry-distinct element substitutions.\n"
++        " Usage: fesub eid1 eid2 [n] [options]. Replace n atoms of type eid1 with eid2.\n"
++        "      eid1=0 matches any element. eid2=0 removes the selected atoms.\n"
++        "      Omit n to enumerate all supported substitution counts.\n"
++        " Options:\n"
++        "   -f FILE: read the parent from FILE. Default: the currently loaded structure.\n"
++        "   -o DIR: output directory. Default: fesub_<source ID>_<target ID>_<count>_<parent stem>.\n"
++        "   -l 1: list all combinations. Default 0 performs duplicate checks.\n"
++        "   -n N: set the substitution count. Use -h, -help or --help to show these options.\n"
++        "   Symmetry constrains substitution. Use makep1 or setgid beforehand to change it.\n"
++        "   To check bonding or other structural criteria after enumeration, use batch mode 6.\n"
++        "   Set REPEATCHECK=0 to skip structure comparison when duplicate outputs are required.\n";
++        const char fesub_es[]="Invalid option or argument: %s. Use -h to show the options.\n";
+         int eid1=-1, eid2=-1, sn=-1, isList=0, countn=0;
+         char filename[1024]={0}, outdir[1024]={0}, origname[1024], buf[1024];
+         if(nextIsHelp()){printf("%s\n",fesub_hs);return AN_CMD_NORMAL;}
+@@ -1401,7 +1402,7 @@
+         }
+         if(filename[0] && 0!=AN_read(np,filename)) //如果指定了结构文件名，则读取文件
+         {
+-            dbgerr("无法打开文件: %s\n",filename);
++            dbgerr("Cannot open file: %s\n",filename);
+             return AN_CMD_ERROR;
+         }
+         path2name(np->fname,origname,1); 
+@@ -1420,12 +1421,12 @@
+                 sp.push_back(i);
+         if(sp.size()==0)
+         {
+-            printf("结构中不包含元素%s(%d)！\n", eid2str(eid1),eid1);
++            printf("The structure contains no atoms of element %s (%d).\n", eid2str(eid1),eid1);
+             return AN_CMD_ERROR;
+         }
+         if(sn>0 && (int)sp.size()<sn)
+         {
+-            printf("结构中%s(%d)原子个数%d小于给定替换个数%d！\n", 
++            printf("The structure contains %s (%d): %d atoms available, %d substitutions requested.\n",
+                    eid2str(eid1),eid1,sp.size(),sn);
+             return AN_CMD_ERROR;
+         }
+@@ -1433,15 +1434,15 @@
+         for(int r=n0; r<=ni; r++) //开始穷举从neid1个原子中替换r个原子的所有可能
+         {
+             int cnr=comb_num(sp.size(),r); //获取组合数C(n,r)
+-            printf("组合数C(%d,%d)=%d, 正在分配空间...\n",sp.size(),r,cnr);
++            printf("C(%d,%d)=%d combinations. Allocating storage...\n",sp.size(),r,cnr);
+             int *cnrp=(int *)malloc(sizeof(int)*cnr*r);//组合数列表
+-            printf("正在生成组合列表...\n");
++            printf("Generating combination list...\n");
+             comb_list(sp.size(),r,cnrp);//生成组合数列表
+-            printf("开始处理结构：\n");
++            printf("Processing structures:\n");
+             countn=0;
+             for(int i=0;i<cnr;i++) //对于每一组组合
+             {
+-                printf("组合%d/%d: ", i+1,cnr);
++                printf("Combination %d/%d: ", i+1,cnr);
+                 AN_copy(workp,np);//复制原结构
+                 for(int j=0;j<r;j++) //对于该组中每个原子
+                 {
+@@ -1465,7 +1466,7 @@
+                 {
+                     countn++;
+                     np->libid=AN_add2lib(np);//添加到到结构库，记录索引（从1开始）
+-                    printf("新结构(%d/%d/%d)：%s\n", countn,i+1,cnr, np->sname);
++                    printf("New structure (%d/%d/%d): %s\n", countn,i+1,cnr, np->sname);
+                     AN_savev(np,posdat_auto,"%s/%s_%s_%d-%d_C(%d,%d)_i%d.cif",
+                              outdir,np->sname,origname,eid1,eid2,sp.size(),r,i+1);
+                 }
+@@ -1639,12 +1640,12 @@
+     
+     if(isNext("setvacu"))
+     {
+-        const char optstr[]="setvacu [x] [选项]: 设置二维结构的层间距为x（默认是10A）。"
+-        "假定结构平面在某两个格矢平面内。可用选项：\n"
+-        "\t -h, -help, --help: 显示此信息;\n"
+-        "\t x: 真空层厚度（单位 Å，默认 10），按位置输入数值。\n"
+-        "\t -t: 计算真空层时忽略层厚(即直接以层法向的周期长度为真空层厚度);\n"
+-        "\t -c: 是否正交化，使第三个格矢垂直于结构。\n";
++        const char optstr[]="setvacu [x] [options]: set the vacuum gap of a 2D structure to x (default 10 angstroms). "
++        "The layer is assumed to lie in a plane spanned by two lattice vectors. Options:\n"
++        "    -h, -help, --help: show these options.\n"
++        "    x: positional vacuum thickness in angstroms (default 10).\n"
++        "    -t: ignore layer thickness and use x as the full repeat distance normal to the layer.\n"
++        "    -c: make the out-of-plane lattice vector perpendicular to the layer.\n";
+         float vacu=10.0;//真空层大小
+         int isNoThick=0;//是否考虑结构层厚
+         int isOrth=0;//是否正交化
+@@ -1660,7 +1661,7 @@
+                 (isNext("-c") && (isOrth=1))
+                  ))
+             {
+-                printf("命令参数错误:\n%s\n",optstr);
++                printf("Invalid arguments:\n%s\n",optstr);
+                 return AN_CMD_ERROR;
+             }
+         }
+@@ -1672,11 +1673,11 @@
+     
+     if(isNext("setlayerdir"))
+     {
+-        const char optstr[]="命令setlayerdir: 设置二维结构的朝向。"
+-        "假定结构平面在某两个格矢平面内。可用选项：\n"
+-        "\t -h, -help, --help: 显示此信息;\n"
+-        "\t -a|-b|-c: 设置真空层朝向格矢a或b或c；默认为c，即结构层在ab平面内。\n"
+-        "\t -p prec: 坐标精度 prec，默认值 0.001。\n";
++        const char optstr[]="setlayerdir: orient a two-dimensional structure. "
++        "The layer is assumed to lie in a plane spanned by two lattice vectors. Options:\n"
++        "    -h, -help, --help: show these options.\n"
++        "    -a|-b|-c: align the vacuum direction with a, b or c. Default c places the layer in the ab plane.\n"
++        "    -p prec: coordinate tolerance. Default 0.001.\n";
+         double prec=0.001;
+         int tdir=4;
+         while(!isLast())
+@@ -1794,11 +1795,11 @@
+     if(isNext("xydat"))
+     {
+         string fmtstr(const char *fmt,...);
+-        const char xydat_hs[]="xydat: 输出二维原子、成键坐标，用于作图。\n"
+-        "用法: xydat [选项] [路径]。\n"
+-        "   路径: 指定输出文件名，可选，默认为xy.dat；\n"
+-        "可选选项：\n"
+-        "   -h: 显示此参数说明。\n";
++        const char xydat_hs[]="xydat: export 2D atom and bond coordinates for plotting.\n"
++        "Usage: xydat [options] [path]\n"
++        "   path: output filename. Default: xy.dat.\n"
++        " Options:\n"
++        "   -h, -help, --help: show these options.\n";
+         char xydatpath[1024]="xy.dat";
+         while(!isLast()) //读取参数
+         {
+--- a/src/AtomNet/UniqueSupercells.cpp
++++ b/src/AtomNet/UniqueSupercells.cpp
+@@ -238,12 +238,12 @@
+     if(args.size()==1 && rg2::isHelpFlag(args[0])) {
+         std::cout<<"fscell -unique -cmax N [-cmin N] [-2d vacuum_axis] [-tol 0.0001] "
+                     "[-g 0] [-l 1] [-o NEW_DIRECTORY]\n"
+-                    "  -cmin / -cmax: 起止倍率（含端点）。下限默认 1，必须指定上限。\n"
+-                    "  -2d 1|2|3: 保持 a、b 或 c 轴不变，只在面内扩胞。省略时枚举三维超胞。\n"
+-                    "  -tol: 识别母结构对称性的容差，默认 0.0001 Å。\n"
+-                    "  -g 0: 只合并换基等价，保留不同方向。默认按母结构对称性合并。\n"
+-                    "  -l 1: 只写 cells.tsv 矩阵清单。默认另为每类输出一个 VASP 文件。\n"
+-                    "  -o: 指定新目录。默认 unique-supercells。\n";
++                    "  -cmin / -cmax: inclusive index bounds. Minimum defaults to 1. A maximum is required.\n"
++                    "  -2d 1|2|3: keep a, b or c fixed for in-plane expansion. Omit for 3D enumeration.\n"
++                    "  -tol: parent symmetry tolerance in angstroms. Default 0.0001.\n"
++                    "  -g 0: merge basis changes only. By default, the decorated parent's symmetry also merges orientations.\n"
++                    "  -l 1: write only the cells.tsv matrix list. By default each class also gets a VASP file.\n"
++                    "  -o DIR: create a new output directory. Default: unique-supercells.\n";
+         return AN_CMD_NORMAL;
+     }
+     Options o=options(args);
+--- a/src/AtomNetWin/DrawTraj.cpp
++++ b/src/AtomNetWin/DrawTraj.cpp
+@@ -122,13 +122,13 @@
+             traj_point=!traj_point;
+         return 0;
+     }
+-    printf("可用traj命令：\n"
+-            "\ttraj play: 播放轨迹动画\n"
+-            "\ttraj stop: 停止轨迹动画\n"
+-            "\ttraj loop: 循环播放轨迹动画\n"
+-            "\ttraj line: 显示/清除轨迹线\n"
+-            "\ttraj point: 显示/清除点云\n"
+-            "\ttraj load: 载入轨迹文件，目前支持arc格式和cif格式\n");
++    printf("Trajectory commands:\n"
++            "    traj play: play the trajectory.\n"
++            "    traj stop: stop playback.\n"
++            "    traj loop: toggle looping.\n"
++            "    traj line: toggle trajectory lines.\n"
++            "    traj point: toggle the point cloud.\n"
++            "    traj load FILE: load an ARC or CIF trajectory.\n");
+     return 0;
+ }
+ 
+--- a/src/WinGL/mglWin.cpp
++++ b/src/WinGL/mglWin.cpp
+@@ -15,8 +15,8 @@
+ //字体列表：字体名称，字体大小（像素），字体粗细，描边宽度（像素）。
+ const struct{char n[64];int s,w,t;}fonts[]={
+     {"Times New Roman",64,600,3},
+-    {"黑体",64,700,3},
+-    {"宋体",64,700,3}};
++    {"SimHei",64,700,3},
++    {"SimSun",64,700,3}};
+ 
+ //自定义WM_COPYDATA命令
+ int SendStrMsg(HWND hWnd, unsigned int dwData, const char * fmt, ...)
+@@ -137,19 +137,15 @@
+     #define isLast() ( sscanf(cmd+spos," %s%n", buf, &rn)!=1 ) //判断是否到达命令字符串末尾;
+     #define CurPos() (cmd+spos) //获取当前位置.
+     char buf[2048]; int rn,spos=0; //用于解析命令参数的临时变量
+-    const char helpstr[]="图形窗口命令: \n====================\n\
+-    命令及参数    功能                                        \n\
+-    ----------------------------------------------------------\n\
+-    help            显示此提示;                               \n\
+-    show            显示图形窗口;                             \n\
+-    hide            隐藏图形窗口;                             \n\
+-    view [...]      设置窗口视图，如视图大小、旋转等。        \n\
+-                    用view help查看详细说明。                 \n\
+-    cap [filename]  截图并保存到图片，文件名由filename指定。  \n\
+-                    支持jpg, png, bmp格式，由后缀确定。       \n\
+-                    若忽略filename，则根据时间命名保存为png。 \n\
+-    exit            退出程序.                                 \n\
+-    \n";
++    const char helpstr[]=R"RG2VIEW(Graphics window commands
++========================
++help             Show this reference.
++show / hide      Show or hide the graphics window.
++view [...]       Set size, orientation, translation or projection. Use view help for details.
++cap [filename]   Save a JPG, PNG or BMP snapshot using the filename extension.
++                 Omit the name for a timestamped PNG.
++exit             Exit RG2.
++)RG2VIEW";
+     if(isLast())
+         return 0;
+     if(p->WG_cmd && !p->WG_cmd(cmd))
+@@ -171,14 +167,14 @@
+     }
+     if(isNext("view"))
+     {
+-        const char helpstr_view[]="可用的view命令：\n"
+-            "    view size w h: 设置视图大小为宽度w，高度h。\n"
+-            "    view rot a x y z: 沿方向x,y,z旋转角度a。\n"
+-            "    view mov x y z: 平移x,y,z。\n"
+-            "    view reset: 恢复默认视角（由rot和mov命令改变）。\n"
+-            "    view proj m: 设置投影模式为透视投影，m，其中：\n"
+-            "        m=0为正交投影，m=1为透视投影，忽略表示切换。\n"
+-            "    view angl a: 设置透视投影的视张角a，忽略表示恢复默认。\n";
++        const char helpstr_view[]="View commands:\n"
++            "    view size w h: set the view width and height.\n"
++            "    view rot a x y z: rotate by a degrees about (x,y,z).\n"
++            "    view mov x y z: translate by (x,y,z).\n"
++            "    view reset: restore the default view after rotation or translation.\n"
++            "    view proj [m]: select the projection.\n"
++            "        m=0 uses orthographic projection, m=1 uses perspective. Omit m to toggle.\n"
++            "    view angl [a]: set the perspective field of view in degrees. Omit a to restore the default.\n";
+         if(isNext("size"))
+         {
+             int wid=0,hei=0;
+@@ -239,7 +235,7 @@
+     }
+     if(isNext("sys"))
+         return system(CurPos());
+-    printf("未知命令: %s\n",cmd);
++    printf("Unknown command: %s\n",cmd);
+     return 1;
+ }
+ 
+@@ -815,12 +811,12 @@
+ 	pf = ChoosePixelFormat(hDC, &pfd);
+ 	if (pf==0)
+ 	{
+-		MessageBox(NULL, "ChoosePixelFormat() 失败! ", "错误", MB_OK);
++		MessageBox(NULL, "ChoosePixelFormat() failed.", "Error", MB_OK);
+ 		return 0;
+ 	}
+ 	if (SetPixelFormat(hDC, pf, &pfd) == FALSE)
+ 	{
+-		MessageBox(NULL, "SetPixelFormat() 失败! ", "错误", MB_OK);
++		MessageBox(NULL, "SetPixelFormat() failed.", "Error", MB_OK);
+ 		return 0;
+ 	}
+ 	DescribePixelFormat(hDC, pf, sizeof(PIXELFORMATDESCRIPTOR), &pfd);
+@@ -871,7 +867,7 @@
+         wc.hbrBackground	= NULL;
+         if(!RegisterClass(&wc))
+         {
+-            MessageBox(NULL, "RegisterClass() 失败!", "错误", MB_OK);
++            MessageBox(NULL, "RegisterClass() failed.", "Error", MB_OK);
+             return 1;
+         }
+     }
+@@ -895,7 +891,7 @@
+ 						NULL);					// 额外数据，不需要
+ 	if(p->hWnd==NULL)
+ 	{
+-		MessageBox(p->hWnd,"CreateWindowEx() 失败!","错误",MB_OK);
++		MessageBox(p->hWnd,"CreateWindowEx() failed.","Error",MB_OK);
+ 		return 1;
+ 	}
+ 	SetWindowLongPtr(p->hWnd,GWLP_USERDATA,(LONG_PTR)p);//保存数据指针到窗口的USERDATA
+@@ -933,7 +929,7 @@
+                 break;
+             if(retcode==-1)
+             {
+-                MessageBox(0,"消息循环出现未知错误！","error",0);
++                MessageBox(0,"Unexpected error in the Windows message loop.","error",0);
+                 break;
+             }
+             else
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -55,6 +55,7 @@
+ }
+ int main(int argc,char **argv) {
+ #ifdef WINNT
++    SetThreadUILanguage(MAKELANGID(LANG_ENGLISH,SUBLANG_ENGLISH_US));
+     SetConsoleOutputCP(CP_UTF8); SetConsoleCP(CP_UTF8);
+ #endif
+     std::string config,commands,workflowPath,report,cwd,openStructure,guiSmoke;
+--- a/src/AtomNetWin/GuiHost.cpp
++++ b/src/AtomNetWin/GuiHost.cpp
+@@ -41,6 +41,7 @@
+ void error(const std::string &text) { MessageBoxW(wp?wp->hWnd:nullptr,wide(text).c_str(),L"RG2",MB_OK|MB_ICONERROR); }
+ std::wstring selectFile(bool save,bool config=false,bool flow=false) {
+     wchar_t file[32768]={0};OPENFILENAMEW ofn{};ofn.lStructSize=sizeof(ofn);ofn.hwndOwner=wp->hWnd;
++    ofn.lpstrTitle=save?L"Save structure":config?L"Open parameter file":flow?L"Open workflow":L"Open structure";
+     ofn.lpstrFile=file;ofn.nMaxFile=32768;
+     ofn.lpstrFilter=config?L"RG2 parameters (*.ini)\0*.ini\0All files\0*.*\0":flow?L"RG2 workflow\0*.rgflow;*.txt\0All files\0*.*\0":L"Crystal structures\0*.vasp;*.cif;*.res;*.cell;POSCAR;CONTCAR\0All files\0*.*\0";
+     ofn.Flags=OFN_EXPLORER|OFN_NOCHANGEDIR|OFN_PATHMUSTEXIST|(save?OFN_OVERWRITEPROMPT:OFN_FILEMUSTEXIST);

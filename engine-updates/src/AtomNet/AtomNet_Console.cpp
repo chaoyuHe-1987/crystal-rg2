@@ -71,6 +71,8 @@ int AN_cmdorig(AN_NET* np, const char * cmd)
     //判断是否到达命令字符串末尾：
     #define isLast() ( sscanf(cmd+spos," %s%n", buf, &rn)!=1 )
     
+    auto nextIsHelp = [&]() { return isNext("-h") || isNext("-help") || isNext("--help"); };
+
     const char cmdhelp[]=R"RG2HELP(RG2 2.1 命令说明（命令行版）
 ============================
 load file                  读入结构；含空格路径加引号
@@ -95,6 +97,8 @@ addb a b type [r [-nd]]    在 a-b 键上添加 type，r 是沿键位置比例
 elesub old new [r [IDs]] [-sd]  按元素、概率及可选完整邻居列表替换
                           old=-1 忽略源类型；new=0 删除；不指定邻居则不过滤
 scell na nb nc             正整数扩胞
+fscell -h                  查看常规超胞枚举参数
+fscell -unique -h          查看按母体对称性枚举非等价超胞的参数
 setlatt a b c alpha beta gamma  改晶格并更新键矢量
 rlatt 9_numbers            重定义晶胞
 makep1 / prim / conv       无对称约束结构 / 原胞 / 惯用胞
@@ -542,6 +546,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
         "   -nd: 开关选项，用于避免当eida与eidb相同时重复添加。否则，若添加位置不在中间附近，则会同时添加两个原子。\n"
         "   注意: 关于-nd开关，当ra接近0.5时相当于自动开启，因为两位置重合；\n"
         "         但对于非等价原子与自身的成键，由于对称性限制，该选项不生效（必定会同时添加两个原子）。\n";
+        if(nextIsHelp()) { printf("%s", str_help_addb); return AN_CMD_NORMAL; }
         int eida, eidb, eid, n=0, m=0; float ra=0.5; int notDouble=0;
         if(!getArg(3," %d %d %d",&eida,&eidb,&eid))
             dbgerrret(AN_CMD_NORMAL,"addb: Wrong arguments, at least 3 needed.\n %s",str_help_addb);
@@ -601,6 +606,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
         "   bondlist指定源原子的成键列表，负值表示忽略成键；\n"
         "   -sd开关指定是否关心顺序，因为替换元素会改变成键列表，按成键替换时如果考虑该变化，则不同顺序会有不同结果；\n"
         "   提示：注意BONDLIST设置，因为替换原子不会修改成键，因此替换后可能会出现未知的成键类型，导致最终成键筛选时不通过。\n";
+        if(nextIsHelp()) { printf("%s", str_help_randsub); return AN_CMD_NORMAL; }
         float rat=1.0;
         int eid, eidnew, bid=-1, bn=0, bp[MAXLINK], opt_sd=1;
         if(!getArg(2," %d %d",&eid,&eidnew))
@@ -1083,7 +1089,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
         memcpy(lcmax,LCPARAMAX,sizeof(LCPARAMAX[0])*6); if(is2d>0)lcmax[is2d-1]=-1;
         while(!isLast()) //读取参数
         {
-            if(isNext("-h")){printf("%s\n",fscell_hs);return AN_CMD_NORMAL;}
+            if(nextIsHelp()){printf("%s\n",fscell_hs);return AN_CMD_NORMAL;}
             if(isNext("-f")){if(!getArg(1," %s",filename)){printf(fscell_es,"-f");return AN_CMD_ERROR;}continue;}
             if(isNext("-o")){if(!getArg(1," %s",outdir)){printf(fscell_es,"-o");return AN_CMD_ERROR;}continue;}
             if(isNext("-amin")){if(!getArg(1," %d",&anmin)){printf(fscell_es,"-amin");return AN_CMD_ERROR;}continue;}
@@ -1221,7 +1227,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
     
     if(isNext("fscell2"))
     {
-        const char fscell_hs[]="fscell: 生成结构的超胞，满足设定的条件。参数选项：\n"
+        const char fscell_hs[]="fscell2: 生成结构的超胞，满足设定的条件。参数选项：\n"
         "   -f: 指定原结构文件路径，忽略则使用当前载入的结构；\n"
         "   -o: 指定输出目录，忽略则使用scell_原文件名；\n"
         "   -amin: 指定原子数下限，忽略则使用参数ATOMNUM设定的最小值；\n"
@@ -1257,7 +1263,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
         int isCheckInvLatt=1, isOnlyListSCMat=0;
         while(!isLast()) //读取参数
         {
-            if(isNext("-h")){printf("%s\n",fscell_hs);return AN_CMD_NORMAL;}
+            if(nextIsHelp()){printf("%s\n",fscell_hs);return AN_CMD_NORMAL;}
             if(isNext("-f")){if(!getArg(1," %s",filename)){printf(fscell_es,"-f");return AN_CMD_ERROR;}continue;}
             if(isNext("-o")){if(!getArg(1," %s",outdir)){printf(fscell_es,"-o");return AN_CMD_ERROR;}continue;}
             if(isNext("-amin")){if(!getArg(1," %d",&anmin)){printf(fscell_es,"-amin");return AN_CMD_ERROR;}continue;}
@@ -1379,14 +1385,14 @@ addc/addtocycle 尚未实现，会明确返回错误。
         const char fesub_es[]="错误参数: %s！用选项-h显示参数说明。\n";
         int eid1=-1, eid2=-1, sn=-1, isList=0, countn=0;
         char filename[1024]={0}, outdir[1024]={0}, origname[1024], buf[1024];
-        if(isNext("-h")){printf("%s\n",fesub_hs);return AN_CMD_NORMAL;}
+        if(nextIsHelp()){printf("%s\n",fesub_hs);return AN_CMD_NORMAL;}
         getArg(2,"%d %d",&eid1,&eid2);
         if(eid1<0){printf(fesub_es,"eid1");return AN_CMD_ERROR;}
         if(eid2<0){printf(fesub_es,"eid2");return AN_CMD_ERROR;}
         getArg(1,"%d",&sn);
         while(!isLast()) //读取参数
         {
-            if(isNext("-h")){printf("%s\n",fesub_hs);return AN_CMD_NORMAL;}
+            if(nextIsHelp()){printf("%s\n",fesub_hs);return AN_CMD_NORMAL;}
             if(isNext("-f")){if(!getArg(1," %s",filename)){printf(fesub_es,"-f");return AN_CMD_ERROR;}continue;}
             if(isNext("-o")){if(!getArg(1," %s",outdir)){printf(fesub_es,"-o");return AN_CMD_ERROR;}continue;}
             if(isNext("-n")){if(!getArg(1," %d",&sn)){printf(fesub_es,"-n");return AN_CMD_ERROR;}continue;}
@@ -1542,7 +1548,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
         char outfile[128]="KPOINTSgrid";
         while(!isLast())
         {
-            if(isNext("-h") || isNext("--help"))
+            if(nextIsHelp())
             {
                 printf("%s\n",optstr);
                 return AN_CMD_NORMAL;
@@ -1636,7 +1642,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
         const char optstr[]="setvacu [x] [选项]: 设置二维结构的层间距为x（默认是10A）。"
         "假定结构平面在某两个格矢平面内。可用选项：\n"
         "\t -h, -help, --help: 显示此信息;\n"
-        "\t -v number: 真空层大小, 默认值: 10A;\n"
+        "\t x: 真空层厚度（单位 Å，默认 10），按位置输入数值。\n"
         "\t -t: 计算真空层时忽略层厚(即直接以层法向的周期长度为真空层厚度);\n"
         "\t -c: 是否正交化，使第三个格矢垂直于结构。\n";
         float vacu=10.0;//真空层大小
@@ -1644,7 +1650,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
         int isOrth=0;//是否正交化
         while(!isLast())
         {
-            if(isNext("-h") || isNext("--help"))
+            if(nextIsHelp())
             {
                 printf("%s\n",optstr);
                 return AN_CMD_NORMAL;
@@ -1670,12 +1676,12 @@ addc/addtocycle 尚未实现，会明确返回错误。
         "假定结构平面在某两个格矢平面内。可用选项：\n"
         "\t -h, -help, --help: 显示此信息;\n"
         "\t -a|-b|-c: 设置真空层朝向格矢a或b或c；默认为c，即结构层在ab平面内。\n"
-        "\t -p prec: 坐标精度prec，默认值0.5。\n";
+        "\t -p prec: 坐标精度 prec，默认值 0.001。\n";
         double prec=0.001;
         int tdir=4;
         while(!isLast())
         {
-            if(isNext("-h") || isNext("--help"))
+            if(nextIsHelp())
             {
                 printf("%s\n",optstr);
                 return AN_CMD_NORMAL;
@@ -1796,7 +1802,7 @@ addc/addtocycle 尚未实现，会明确返回错误。
         char xydatpath[1024]="xy.dat";
         while(!isLast()) //读取参数
         {
-            if(isNext("-h")){printf("%s\n",xydat_hs);return AN_CMD_NORMAL;}
+            if(nextIsHelp()){printf("%s\n",xydat_hs);return AN_CMD_NORMAL;}
             getArg(1," %s",xydatpath);
         }
         FILE *fp=fopen(xydatpath,"w");

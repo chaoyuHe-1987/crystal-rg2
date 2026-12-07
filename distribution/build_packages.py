@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "distribution"
-VERSION = "2.1.0-rc4"
+VERSION = "2.1.0-rc5"
 CORE = VERSION
 
 
@@ -109,7 +109,7 @@ def build(src, binary, platform, lang, out):
         copy(binary,exe)
         exe.chmod(0o755)
         for name in ["LICENSE","THIRD_PARTY_NOTICES.md"]:
-            copy(src/name,stage/name)
+            copy((src if zh else DIST/"en")/name,stage/name)
         shutil.copytree(src/"licenses",stage/"licenses")
         examples(stage,src,zh)
         write(stage/"para.ini","INCLUDE = examples/diamond/para.ini\nINITCMD load \"examples/diamond/diamond.vasp\"; linknear\nOUTDIR = out\nLIBDIR = slib\n")
@@ -124,7 +124,8 @@ def build(src, binary, platform, lang, out):
         copy(editor,studio/"static/workflow.html")
         shutil.copytree(base/"examples",studio/"examples")
         script = "run.bat" if win else "run.sh"
-        copy(base/script,studio/script)
+        localized_script = data/"bond-studio"/script
+        copy(localized_script if localized_script.is_file() else base/script,studio/script)
         (studio/script).chmod(0o755)
         copy(data/"manual.html",stage/"Manual.html")
         copy(ROOT/"docs/assets/rg2-structures.png",stage/"docs/assets/rg2-structures.png")
@@ -133,7 +134,7 @@ def build(src, binary, platform, lang, out):
         for name in (["First-run.cmd","Run-example.cmd"] if win else ["first-run.sh","run-example.sh"]):
             write(stage/name,read(data/name),True)
         launcher = "Run-supercells.cmd" if win else "run-supercells.sh"
-        write(stage/launcher,read(DIST/launcher),True)
+        write(stage/launcher,read(data/launcher if (data/launcher).is_file() else DIST/launcher),True)
         if win:
             write(stage/"Command-prompt.cmd", read(DIST/"Command-prompt.cmd"), True)
         write(stage/"START-HERE.txt",read(data/("start-windows.txt" if win else "start-linux.txt")))

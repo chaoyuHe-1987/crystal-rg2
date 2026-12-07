@@ -1,6 +1,6 @@
 # RG² 晶体结构搜索使用手册
 
-**湘潭大学 · RG2 2.1.0-rc4**
+**湘潭大学 · RG2 2.1.0-rc5**
 
 如果已知每个 B 周围应有三个 N，那么有多少种不同的周期连接方式能满足这个条件？RG² 把这类局域成键要求作为搜索输入，用对称性缩小采样范围，给出可进一步计算的晶体结构。
 
@@ -19,8 +19,8 @@
 Linux 解压示例（在下载目录执行）：
 
 ```sh
-tar -xzf RG2-2.1.0-rc4-Linux-x86_64-zh-CN.tar.gz
-cd RG2-2.1.0-rc4-Linux-x86_64-zh-CN
+tar -xzf RG2-2.1.0-rc5-Linux-x86_64-zh-CN.tar.gz
+cd RG2-2.1.0-rc5-Linux-x86_64-zh-CN
 ./first-run.sh
 ```
 
@@ -380,6 +380,8 @@ Linux 用 `./rg2` 代替 `.\rg2.exe`。要枚举三维超胞，去掉 `-2d 3`。
 
 ## 命令行选项
 
+在 `rg2>` 输入 `help` 查看命令总表。输入 `fscell -h`、`fscell -help` 或 `fscell --help` 查看常规超胞选项，输入 `fscell -unique -h` 查看按母体对称性去重的选项。
+
 | 选项 | 作用 |
 |---|---|
 | `-p, --config FILE` | 配置文件，搜索默认 para.ini。 |
@@ -401,7 +403,7 @@ Linux 用 `./rg2` 代替 `.\rg2.exe`。要枚举三维超胞，去掉 `-2d 3`。
 | `-v, --version` | 显示内核版本和作者声明。 |
 | `-h, --help` | 显示命令行帮助。 |
 
-检查顺序可用 `rg2 -p para.ini --plan` 查看。参数行为以本仓库发行源码的 `src/frontend/Input.cpp`、`src/AtomNet/AtomNet_Settings.cpp`、`AtomNet_DatStruct.cpp`、`AtomNet_Optimize.cpp` 及相应模块为准。[发行源码](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-v2.1.0-rc4-source.zip) · [官网 MoSi₂N₄ 输入](https://www.crystal-rg2.cn/11.html)
+检查顺序可用 `rg2 -p para.ini --plan` 查看。参数行为以本仓库发行源码的 `src/frontend/Input.cpp`、`src/AtomNet/AtomNet_Settings.cpp`、`AtomNet_DatStruct.cpp`、`AtomNet_Optimize.cpp` 及相应模块为准。[发行源码](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc5/RG2-v2.1.0-rc5-source.zip) · [官网 MoSi₂N₄ 输入](https://www.crystal-rg2.cn/11.html)
 
 ## 原生窗口与自定义流程
 

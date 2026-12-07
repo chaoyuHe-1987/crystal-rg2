@@ -1,5 +1,7 @@
 """Exercise native console keystrokes and the F2 editor against the same RG2 window."""
 import ctypes as ct
+import json
+import re
 from ctypes import wintypes as w
 from pathlib import Path
 import subprocess
@@ -59,7 +61,7 @@ def type_line(handle, line):
     assert written.value == len(events)
 
 
-def find_window(pid, dialog=False):
+def find_window(pid, dialog=False, caption=None):
     found = []
 
     @window_callback
@@ -69,7 +71,13 @@ def find_window(pid, dialog=False):
         if owner.value == pid and visible(hwnd):
             title = ct.create_unicode_buffer(256)
             window_title(hwnd, title, len(title))
-            if (dialog and get_item(hwnd, 1001)) or (not dialog and title.value.startswith("RG2 ")):
+            if caption is not None:
+                matches = title.value == caption
+            elif dialog:
+                matches = get_item(hwnd, 1001)
+            else:
+                matches = title.value.startswith("RG2 ")
+            if matches:
                 found.append(hwnd)
         return True
 
@@ -105,6 +113,7 @@ def exercise(exe):
         raise ct.WinError(ct.get_last_error())
     handle = create_file("CONIN$", 0xC0000000, 3, None, 3, 0, None)
     assert handle not in (None, w.HANDLE(-1).value)
+    en = json.loads((root / "manifest.json").read_text(encoding="utf-8"))["language"] == "en"
     log = root / "keyboard-test.log"
     try:
         with open("CONIN$", "rb", buffering=0) as keyboard, log.open("wb", buffering=0) as output:
@@ -117,6 +126,20 @@ def exercise(exe):
                     if close_from_window:
                         assert post(window, 0x0010, 0, 0)  # WM_CLOSE with a pending console read
                     else:
+                        if en:
+                            assert post(window, 0x0100, 0x70, 1)  # F1 opens the shortcuts dialog
+                            box = until(proc, lambda: find_window(proc.pid, caption="RG2 keyboard and mouse"),
+                                        "English keyboard and mouse help")
+                            assert post(box, 0x0111, 1, 0)  # WM_COMMAND, IDOK
+                            until(proc, lambda: not visible(box), "Close shortcut help")
+                        for command, marker in [
+                            ("help", "Graphics window commands" if en else "图形窗口命令"),
+                            ("view help", "View commands" if en else "可用的view命令"),
+                            ("traj help", "Trajectory commands" if en else "可用traj命令"),
+                            ("fscell -help", "enumerate supercells" if en else "搜索所有非等价超胞"),
+                        ]:
+                            type_line(handle, command)
+                            until(proc, lambda: marker.encode() in log.read_bytes(), command)
                         type_line(handle, "load examples/graphyne/graphene.vaspx\b; save keyboard.vasp")
                         until(proc, lambda: atom_count(root / "keyboard.vasp") == 2, "Console input/backspace")
                         assert post(window, 0x0100, 0x71, 1)  # F2
@@ -145,7 +168,9 @@ def exercise(exe):
     finally:
         function(kernel, "CloseHandle", w.BOOL, w.HANDLE)(handle)
         kernel.FreeConsole()
-    print("PASS: keyboard entry, backspace, F2 edit and Enter, shared 2-to-4-atom structure, exit and window close")
+    if en:
+        assert not re.search(r"[\u3400-\u9fff]", log.read_text(encoding="utf-8"))
+    print("PASS: localized viewer/trajectory/supercell help, keyboard entry, backspace, F2 edit and Enter, shared 2-to-4-atom structure, exit and window close")
 
 
 if __name__ == "__main__":

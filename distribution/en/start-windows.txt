@@ -1,4 +1,4 @@
-RG² 2.1.0-rc4
+RG² 2.1.0-rc5
 
 Extract the whole ZIP into a writable folder. Double-click First-run.cmd to check the installation. Double-click rg2.exe for the structure viewer. Press J to start or stop searching.
 
