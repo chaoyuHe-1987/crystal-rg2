@@ -60,6 +60,9 @@ def check(archive, tmp, dataset=None):
         assert hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,path
     assert manifest["engine"] == manifest["distribution"] == "2.1.0-rc4"
     assert manifest["engine"].encode() in run([exe,"--version"],root).stdout
+    session = run([exe, "-t", "-p", "para.ini"], root,
+                  input=b"info\nsave interactive-check.vasp\nexit\n")
+    assert b"rg2> " in session.stdout and (root/"interactive-check.vasp").is_file()
     check_supercells(root, exe, win, dataset)
     samples = sorted((root/"examples").glob("*/para.ini"))
     assert len(samples) == 15
