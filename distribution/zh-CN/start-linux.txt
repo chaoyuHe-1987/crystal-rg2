@@ -1,0 +1,10 @@
+RG2 2.1.0-rc2  |  双语发行修订 1
+
+在可写目录解压 tar.gz。在解压后的目录打开终端，运行 ./first-run.sh。
+
+自检应显示 attempts=2、found=2、new=1。
+在终端中试一次真正的 BN 搜索：
+  ./run-example.sh bn-212
+  ./run-example.sh --list
+
+每次运行生成独立的 runs 子目录，内含 para.ini、run.json、out 和 slib。双击 Manual.html 查看手册。

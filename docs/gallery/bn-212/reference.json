@@ -1,0 +1,19 @@
+{
+  "version": "2.1.0-rc2",
+  "config": "para.ini",
+  "exit_code": 0,
+  "seed": 12345,
+  "final_rng_state": 194737581,
+  "attempts": 3000, "networks": 20, "found": 7, "new": 2,
+  "bond_builds": 74, "comparison_preparations": 13,
+  "last_candidate_count": 256, "candidate_capacity_bytes": 28672,
+  "resolved_input": ["RANDMOD 0","GID 212","LCPARA 3-9 3-9 3-9 60-120 60-120 60-120","AELE 5 7","ANUMRAT 1 1","OUTDIMENSION 3","AELENUM 1-2 1-2","ADDBONDLIST 5 7 7 7","ADDBONDLIST 7 5 5 5","BONDANG 5 120","BONDANG 7 120","BONDLEN 5 7 1.45","BONDLENTOLER 0.12","BONDLENERRMAX 0.2","BONDANGTOLER 0.15","BONDANGERRMAX 0.22","ATOMNUM 4-64","BONDRINGMIN 4","OUTPUTCIF 1","OUTPUTVASP 1","OUTDIR \"out\"","LIBDIR \"slib\"","WORKFLOW search.rgflow","STARTRNDSEED 12345","RUNLIMIT 3000","RUNLIMITMOD 0"],
+  "stages": [
+    {"source":"search.rgflow","line":3,"stage":"Generate","command":"randnet","calls":3000,"passed":2163,"rejected":837,"errors":0,"seconds":0.088601009},
+    {"source":"search.rgflow","line":4,"stage":"Generate","command":"checkcell","calls":2163,"passed":61,"rejected":2102,"errors":0,"seconds":0.01357793},
+    {"source":"search.rgflow","line":6,"stage":"Connect","command":"link","calls":61,"passed":61,"rejected":0,"errors":0,"seconds":0.006659298},
+    {"source":"search.rgflow","line":7,"stage":"Connect","command":"checknet","calls":61,"passed":20,"rejected":41,"errors":0,"seconds":0.002962955},
+    {"source":"search.rgflow","line":9,"stage":"Optimize","command":"relax","calls":20,"passed":20,"rejected":0,"errors":0,"seconds":0.038017506},
+    {"source":"search.rgflow","line":11,"stage":"Validate and export","command":"accept","calls":20,"passed":2,"rejected":18,"errors":0,"seconds":0.034550183}
+  ]
+}

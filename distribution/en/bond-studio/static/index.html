@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RG2 Bond Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><span class="logo">RG²</span><div><h1>Bond Studio</h1><p>From reference structures to search rules</p></div></div>
+<div class="header-actions"><a href="/workflow" target="_blank" rel="noopener" style="color:inherit">Workflow editor</a><span id="saveStatus" class="muted">Opening project…</span><button id="undo" disabled>Undo</button><button id="saveProject">Export project</button><button id="openProject">Open project</button><button id="newProject">New</button></div></header>
+<main>
+<section class="workspace">
+<aside class="panel library"><div class="panel-head"><h2>Reference structures</h2><span id="sourceCount" class="badge">0</span></div>
+<button id="addFiles" class="primary wide">＋ Add structures</button><input id="files" type="file" multiple hidden><input id="projectFile" type="file" accept=".json" hidden>
+<p class="hint">CIF · POSCAR / CONTCAR · VASP · RES<br>Checked structures contribute to the rule set.</p>
+<div id="sources"></div><div class="examples"><label for="example">Example structures</label><select id="example"><option value="">Choose an example…</option></select><button id="loadExample">Add example</button></div>
+<details class="guide"><summary>How to use the studio</summary><ol><li>Import a reference, rotate it and inspect neighboring cells.</li><li>Adjust the bond multiplier or set a cutoff for an element pair.</li><li>Choose a classification and set length and angle targets.</li><li>Add more structures, inspect the combined rules and export para.ini. </li></ol><p>Edits are saved automatically. The display supercell does not change the primitive-cell bond statistics.</p></details>
+</aside>
+<section class="panel visual"><div class="panel-head"><div><h2 id="structureName">Structure preview</h2><p id="structureMeta" class="muted">Import a reference structure to start</p></div><button id="resetView">Reset view</button></div>
+<div class="viewer-wrap" id="dropZone"><canvas id="viewer"></canvas><div id="emptyView"><div class="empty-symbol">◇</div><h3>Drop structures here</h3><p>Inspect the neighbors before defining a search.</p><button id="emptyAdd">Choose structure files</button></div><div id="viewerLegend"></div><div class="viewer-help">Drag to rotate · Scroll to zoom · Shift-drag to pan · Click a site for its environment</div></div>
+<div class="view-controls"><span>Display cells</span><label>a <input id="repA" type="number" min="1" max="6" value="1"></label><label>b <input id="repB" type="number" min="1" max="6" value="1"></label><label>c <input id="repC" type="number" min="1" max="6" value="1"></label><button data-view="a">Along a</button><button data-view="b">Along b</button><button data-view="c">Along c</button><label><input id="showLabels" type="checkbox">Labels</label><label><input id="showGhosts" type="checkbox" checked>Periodic neighbors</label><label><input id="showCell" type="checkbox" checked>Cell</label></div>
+<div id="atomDetail" class="atom-detail">Select an atom to see its index, type, neighbors and cell offsets.</div></section>
+<aside class="panel controls"><div class="panel-head"><h2>Bonds in the current structure</h2><span class="tag">Å</span></div><div id="noSettings" class="hint">Add a reference to edit bond settings.</div><div id="settings" hidden>
+<label class="field-label" for="scale">Sum of covalent radii × <strong id="scaleLabel">1.15</strong></label><div class="range-row"><input id="scale" type="range" min="0.6" max="1.8" step="0.01" value="1.15"><input id="scaleNumber" type="number" min="0.4" max="2.5" step="0.01" value="1.15"></div><p class="hint">A pair is bonded when d ≤ multiplier × (r₁+r₂) . The RG2 radii can be edited below.</p>
+<details><summary>Covalent radii</summary><div id="radiusTable"></div></details><div class="setting-title">Pair cutoffs <button id="resetCuts" class="text-button">Reset to multiplier</button></div><div id="cutoffTable"></div><p class="hint">Override individual pairs here. Zero disables a bond.</p>
+<label class="field-label" for="symprec">Symmetry tolerance / Å</label><input id="symprec" type="number" min="0.000001" max="0.5" step="0.001" value="0.01"><p class="hint">Used to identify inequivalent sites. Coordination is counted from actual neighbors.</p><div id="analysisWarnings"></div></div>
+</aside></section>
+
+<section class="panel classification"><div class="panel-head"><div><h2>Types and geometry targets</h2><p class="muted">Each type has an angle target. Each type pair has a length target.</p></div><div class="mode-tabs" id="modeTabs"><button data-mode="coordination" class="active">By coordination</button><button data-mode="element">By element</button><button data-mode="site">By inequivalent site</button></div></div>
+<div id="modeExplain" class="callout"></div>
+<details id="mappingDetails"><summary>Merge types in the current structure</summary><p class="hint">Assign the same label to groups you want to merge. Use labels such as C_sp2, C_sp3 or O1. Only sites of the same element can be merged.</p><div id="mappingTable"></div></details>
+<div class="target-grid"><div><div class="setting-title">Atom types and target angles <button id="carbonTargets" class="text-button">Carbon 120° / 109.471°</button></div><div class="table-wrap" id="typeTable"></div></div><div><div class="setting-title">Type pairs and target lengths <button id="resetTargets" class="text-button">Use reference means</button></div><div class="table-wrap" id="pairTable"></div></div></div>
+<div id="unionWarnings"></div></section>
+
+<section class="panel results"><div class="panel-head"><div><h2>Combined bond rules <span id="ruleCount" class="badge">0</span></h2><p class="muted">A center can accept several complete environments. Matching rules retain their reference sources.</p></div><button id="downloadRules">Export rules as CSV</button></div><div class="table-wrap" id="ruleTable"></div>
+<details><summary>Add neighbor environments</summary><p class="hint">One rule per line, e.g. C3: C3 C4 C4. Both ends of a cross-type bond need matching rules. Added environments join those from the references.</p><textarea id="extraRules" rows="3" placeholder="C3: C3 C4 C4&#10;C4: C3 C3 C4 C4"></textarea><button id="applyExtra">Apply rules</button></details></section>
+
+<section class="panel export"><div class="panel-head"><div><h2>Generate RG2 input</h2><p class="muted">Types remain distinct during search and relaxation, then map to physical elements for export.</p></div><div class="export-actions"><button id="downloadFragment">Export bond parameters</button><button id="downloadIni" class="primary">Export para.ini</button></div></div>
+<div class="search-settings"><label>Search dimension<select id="dimension"><option value="3">3D / space groups</option><option value="2">2D / layer groups</option></select></label><label>Group numbers GID<input id="gid" value="1-230"></label><label class="lattice-input">Lattice bounds LCPARA<input id="lcpara" value="6-16 6-16 6-16 60-120 60-120 60-120"></label><label>Attempt budget<input id="runlimit" type="number" min="1" value="10000"></label></div>
+<p class="hint">Edit the suggested search range as needed. In 2D, c is the layer thickness, alpha and beta are 90 degrees, and the output adds 15 Å  of vacuum. Reference extraction uses its own multiplier independently of BONDLENMAX.</p>
+<div id="exportErrors"></div><details><summary>Preview generated para.ini</summary><pre id="iniPreview"></pre></details></section>
+</main><footer>RG2 Bond Studio 1.0 · Runs locally · Bond statistics use periodic neighbors independently of display cells. Coordination alone does not establish hybridization.</footer>
+<div id="toast" role="status"></div><script src="/viewer.js"></script><script src="/app.js"></script></body></html>

@@ -1,0 +1,11 @@
+[search]
+@stage Generate
+randnet
+checkcell
+@stage Connect
+link
+checknet
+@stage Optimize
+relax
+@stage Validate and export
+accept

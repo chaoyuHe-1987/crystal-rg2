@@ -1,0 +1,17 @@
+RG2 原有版权与授权声明
+
+本工程沿用上传 RG2 v2.0.1 源码中的原声明，作者和权利归属保持不变。
+本轮工程整理不另行将 RG2 更改为 MIT、BSD、GPL 等许可证。
+第三方代码及编译运行库分别适用其自身声明，见 THIRD_PARTY_NOTICES.md。
+
+=========================Welcome to RG2!=========================
+A crystal structure searching program based on Random searching 
+strategy combining Group and Graph theory! 
+The RG2 Code is protected by the Copyright Protection Center of 
+China with the registration No. 2020SR0295721.
+You may contact us through hechaoyu@xtu.edu.cn if you find bugs or
+have any suggestions.
+Authors: ChaoYu He (hechaoyu@xtu.edu.cn), 
+         XiZhi Shi (sxz139375@qq.com). 
+                               2020-2022, at XiangTan University.
+==================================================================

@@ -1,0 +1,114 @@
+name: Build and publish the bilingual RG2 distribution
+on:
+  push:
+    branches: [release/rg2-2.1.0-rc2.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rg2-bilingual-rc2-1
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [linux, windows-zh, windows-en]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract the versioned source and select the interface
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          unzip -q RG2-v2.1.0-rc2-GitHub-source.zip -d engine
+          chmod +x engine/cmake/zig-*
+          if [[ "$TARGET" == windows-en ]]; then
+            git apply --directory=engine distribution/windows-en.patch
+          fi
+          python -m pip install ziglang==0.14.1
+          echo "RG2_ZIG=$(python -c 'import pathlib, ziglang; print(pathlib.Path(ziglang.__file__).parent / "zig")')" >> "$GITHUB_ENV"
+      - name: Build the engine and assemble the archives
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          if [[ "$TARGET" == linux ]]; then
+            cmake -S engine -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/engine/cmake/linux-musl-zig.cmake" -DCMAKE_BUILD_TYPE=Release
+            cmake --build build --parallel 3
+            build/rg2_regression engine/examples
+            python engine/tests/test_cli.py "$PWD/build/rg2" "$PWD/engine"
+            strip build/rg2
+            ! readelf -l build/rg2 | grep 'Requesting program interpreter'
+            for lang in en zh-CN; do
+              python distribution/build_packages.py --source engine --binary build/rg2 --platform Linux-x86_64 --lang "$lang" --output dist
+            done
+            python distribution/check_package.py dist/*.tar.gz
+          else
+            cmake -S engine -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/engine/cmake/windows-zig.cmake" -DRG2_BUILD_SHARED=OFF -DRG2_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release
+            cmake --build build --parallel 3
+            lang=en
+            if [[ "$TARGET" == windows-zh ]]; then lang=zh-CN; fi
+            python distribution/build_packages.py --source engine --binary build/rg2.exe --platform Windows-x64 --lang "$lang" --output dist
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+  windows-check:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: packages-windows-*
+          merge-multiple: true
+          path: dist
+      - name: Run both downloaded editions on Windows, including OpenGL
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem dist/*.zip)
+          if ($files.Count -ne 2) { throw 'Expected two Windows editions' }
+          foreach ($zip in $files) {
+            python -X utf8 distribution/check_package.py $zip.FullName
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+  publish:
+    if: github.ref == 'refs/heads/release/rg2-2.1.0-rc2.1' && github.repository == 'chaoyuHe-1987/crystal-rg2'
+    needs: [windows-check]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: packages-*
+          merge-multiple: true
+          path: dist
+      - name: Create the release after both systems pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v2.1.0-rc2.1
+        run: |
+          cd dist
+          files=(RG2-*.zip RG2-*.tar.gz)
+          test "${#files[@]}" = 4
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          gh release create "$TAG" "${files[@]}" SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title 'RG² 2.1.0-rc2.1 · Windows & Linux · 中文 / English' --notes-file ../distribution/release-notes.md

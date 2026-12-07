@@ -1,0 +1,164 @@
+--- a/src/AtomNetWin/GuiHost.cpp
++++ b/src/AtomNetWin/GuiHost.cpp
+@@ -58,8 +58,8 @@
+ }
+ INT_PTR CALLBACK commandDialog(HWND h,UINT message,WPARAM w,LPARAM) {
+     if(message==WM_INITDIALOG) {
+-        SetWindowTextW(h,L"RG2 命令输入");SetDlgItemTextW(h,1002,L"输入命令；多条命令用分号分隔。例：linknear; relax; save result.vasp");
+-        SetDlgItemTextW(h,IDOK,L"运行");SetDlgItemTextW(h,IDCANCEL,L"取消");SetDlgItemTextW(h,1001,wide(lastCommand).c_str());
++        SetWindowTextW(h,L"RG2 command");SetDlgItemTextW(h,1002,L"Enter a command, e.g. linknear; relax; save result.vasp");
++        SetDlgItemTextW(h,IDOK,L"Run");SetDlgItemTextW(h,IDCANCEL,L"Cancel");SetDlgItemTextW(h,1001,wide(lastCommand).c_str());
+         SendDlgItemMessageW(h,1001,EM_SETLIMITTEXT,1000,0);return TRUE;
+     }
+     if(message==WM_COMMAND && LOWORD(w)==IDOK) {
+@@ -119,7 +119,7 @@
+         }
+         isRuning=0;busy=false;
+         if(closing)PostQuitMessage(0);
+-        else if(result==AN_CMD_ERROR)error("命令执行失败，详细原因见控制台。\n"+std::string(text));
++        else if(result==AN_CMD_ERROR)error("Command failed. See the console for details.\n"+std::string(text));
+         InvalidateRect(wp->hWnd,nullptr,FALSE);return result;
+     } catch(const std::exception &e){isRuning=0;busy=false;error(e.what());return AN_CMD_ERROR;}
+ }
+@@ -141,7 +141,7 @@
+         if(id==303){for(auto &n:LcRange)n=1;}
+         if(id==401) {
+             auto file=selectFile(false,false,true);
+-            if(!file.empty()) {auto previous=rg2::workflow();if(rg2::loadWorkflow(utf8(file),true)!=AN_CMD_NORMAL){rg2::workflow()=previous;error("流程未加载，详细原因见控制台。");}else rg2::printPlan();}
++            if(!file.empty()) {auto previous=rg2::workflow();if(rg2::loadWorkflow(utf8(file),true)!=AN_CMD_NORMAL){rg2::workflow()=previous;error("Could not load the workflow. See the console for details.");}else rg2::printPlan();}
+         }
+         if(id==402)launch(appDir()/L"tools"/L"workflow-builder.html");
+         if(id==403)launch(appDir()/L"tools"/L"bond-studio"/L"run.bat",L"",appDir()/L"tools"/L"bond-studio");
+@@ -152,13 +152,13 @@
+ }
+ void rg2GuiInitialize() {
+     HMENU menu=CreateMenu(),file=CreatePopupMenu(),search=CreatePopupMenu(),view=CreatePopupMenu(),flow=CreatePopupMenu();
+-    AppendMenuW(file,MF_STRING,101,L"打开结构…");AppendMenuW(file,MF_STRING,102,L"在新窗口打开参数…");AppendMenuW(file,MF_STRING,103,L"保存结构…");AppendMenuW(file,MF_STRING,104,L"退出");
+-    AppendMenuW(search,MF_STRING,201,L"开始搜索  J");AppendMenuW(search,MF_STRING,202,L"停止  J");AppendMenuW(search,MF_STRING,203,L"搜索一步  S");AppendMenuW(search,MF_STRING,204,L"几何优化  Y");AppendMenuW(search,MF_STRING,205,L"建立成键  F");
+-    AppendMenuW(view,MF_STRING,301,L"重置视角  空格");AppendMenuW(view,MF_STRING,302,L"显示一个晶胞");AppendMenuW(view,MF_STRING,303,L"显示 3 × 3 × 3 晶胞");
+-    AppendMenuW(flow,MF_STRING,401,L"载入自定义流程…");AppendMenuW(flow,MF_STRING,410,L"输入命令…  F2");AppendMenuW(flow,MF_STRING,402,L"流程设计器");AppendMenuW(flow,MF_STRING,403,L"参照结构成键工作台");
+-    AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(file),L"文件");AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(search),L"搜索");AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(view),L"视图");AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(flow),L"流程与工具");AppendMenuW(menu,MF_STRING,501,L"帮助  H");
++    AppendMenuW(file,MF_STRING,101,L"Open structure...");AppendMenuW(file,MF_STRING,102,L"Open parameters in a new window...");AppendMenuW(file,MF_STRING,103,L"Save structure...");AppendMenuW(file,MF_STRING,104,L"Exit");
++    AppendMenuW(search,MF_STRING,201,L"Start search  J");AppendMenuW(search,MF_STRING,202,L"Stop  J");AppendMenuW(search,MF_STRING,203,L"One search step  S");AppendMenuW(search,MF_STRING,204,L"Relax geometry  Y");AppendMenuW(search,MF_STRING,205,L"Build bonds  F");
++    AppendMenuW(view,MF_STRING,301,L"Reset view  Space");AppendMenuW(view,MF_STRING,302,L"Show one cell");AppendMenuW(view,MF_STRING,303,L"Show 3 x 3 x 3 cells");
++    AppendMenuW(flow,MF_STRING,401,L"Load workflow...");AppendMenuW(flow,MF_STRING,410,L"Enter command...  F2");AppendMenuW(flow,MF_STRING,402,L"Workflow editor");AppendMenuW(flow,MF_STRING,403,L"Reference bond studio");
++    AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(file),L"File");AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(search),L"Search");AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(view),L"View");AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(flow),L"Workflow and tools");AppendMenuW(menu,MF_STRING,501,L"Help  H");
+     SetMenu(wp->hWnd,menu);DrawMenuBar(wp->hWnd);
+-    SetWindowTextW(wp->hWnd,wide(std::string("RG2 ")+RG2_VERSION+" — 结构与搜索 | J 开始/停止 · H 帮助 · F2 命令").c_str());
++    SetWindowTextW(wp->hWnd,wide(std::string("RG2 ")+RG2_VERSION+" - Structure search | J Start/stop - H Help - F2 Command").c_str());
+     WinGL_show(wp,1);rg2::uiPoll=pump;
+     if(!smokePath.empty())SetTimer(wp->hWnd,991,800,smokeTimer);
+ }
+--- a/src/AtomNetWin/WinGui.cpp
++++ b/src/AtomNetWin/WinGui.cpp
+@@ -235,39 +235,22 @@
+ 
+     if(key=='H' || key==VK_F1)
+     {
+-        const char helpstr[]=
+-        "3D视图操作：\n"
+-        "\t 鼠标左键：选择目标\n"
+-        "\t 鼠标右键：旋转模型\n"
+-        "\t Shift+鼠标右键：平移模型\n"
+-        "\t Ctrl+鼠标右键：平面旋转模型\n"
+-        "\t 鼠标中键：旋转视角\n"
+-        "\t 鼠标滚轮：拉近/推远视角（透视投影）或缩放视图（正交投影）\n"
+-        "\t Ctrl+鼠标滚轮：增减透视角度（仅透视投影时有效）\n"
+-        "\t F5：切换投影模式（透视投影/正交投影）\n"
+-        "\t 空格：恢复初始视角\n"
+-        "手动演示操作（在搜索时无效）：\n"
+-        "\t J：开始/停止自动搜索\n"
+-        "\t R：随机打乱原子坐标\n"
+-        "\t Ctrl+R：生成随机结构\n"
+-        "\t F：建立成键\n"
+-        "\t Ctrl+F：按截断距离成键\n"
+-        "\t Y：结构弛豫\n"
+-        "\t N：手动弛豫一步（晶格和原子坐标）\n"
+-        "\t M：手动弛豫一步（只弛豫原子坐标）\n"
+-        "\t P：手动弛豫一步（只弛豫晶格）\n"
+-        "\t C：检查结构\n"
+-        "\t Ctrl+S：保存当前结构\n"
+-        "\t L：锁定/解锁选中的节点\n"
+-        "\t 方向键：增/减(最接近)水平/垂直的格矢方向上显示的格子数目\n"
+-        "其他操作：\n"
+-        "\t F2：打开命令输入框\n"
+-        "\t E: 打开/关闭详细信息显示\n"
+-        "\t Q: 打开/关闭等价原子半透明显示\n"
+-        "\t O: 打开当前工作目录\n"
+-        "\t Ctrl+C：截图\n";
++        const char helpstr[] = R"(3D view
++Left-click selects an atom. Right-drag rotates. Shift+right-drag pans.
++Use the wheel to zoom, Ctrl+wheel to change perspective, F5 to switch projection.
++Space resets the view. Arrows change the displayed cell range.
++
++Search and editing
++J starts/stops a search. S runs one search step. Ctrl+R generates a candidate.
++R randomizes positions. F builds bonds. Ctrl+F uses the distance cutoff.
++Y relaxes the structure. N, M and P perform one relaxation step (all, sites, cell).
++C checks the structure. Ctrl+S saves. L locks/unlocks a selected site.
++
++Tools
++F2 opens the command box. E toggles details. Q toggles equivalent-site opacity.
++O opens the working folder. Ctrl+C captures the view.)";
+         cmdPost(netp,0,1,"help");
+-        MsgBox("操作提示",helpstr);
++        MsgBox("RG2 keyboard and mouse",helpstr);
+         res=0;
+     }
+     return res;
+@@ -554,34 +537,16 @@
+     //判断是否到达命令字符串末尾：
+     #define isLast() ( sscanf(cmd+spos," %s%n", buf, &rn)!=1 )
+ 
+-    const char cmdhelp[]="显示选项命令：\n============\n\
+-    命令及参数          快捷键   功能                                       \n\
+-    ------------------------------------------------------------------------\n\
+-    help                H 或 F1  显示帮助信息。                             \n\
+-    owd                 O        打开当前工作目录。                         \n\
+-    showlv              无       切换是否显示晶格格矢，1为柱状，2为线状。   \n\
+-    showll              无       切换是否显示晶格格矢长度。                 \n\
+-    showla              无       切换是否显示晶格格矢夹角。                 \n\
+-    showc               无       切换是否显示选中原子最小环。               \n\
+-    showbz              无       切换是否显示布里渊区。                     \n\
+-    showfps             无       切换是否显示帧率。                         \n\
+-    showeq              Q        切换是否用透明度标记等价原子。             \n\
+-    showlb              无       切换是否显示原子标签。                     \n\
+-    drawdat f w h c r   ctrl+X   批量生成数据图，目前支持能带和结构图，     \n\
+-                                 f：数据列表文件，格式为每行：              \n\
+-                                    结构标题名 能带文件名 结构文件名        \n\
+-                                    或者图表参数文件，参见：                \n\
+-                                    samples/drawbands.ini                   \n\
+-                                 w，h：宽度和高度，单位像素，不能超过4000； \n\
+-                                 c，r：每幅图显示的结构列数和行数。         \n\
+-    setbgcol [r g b a]  无       设置背景色红绿蓝及透明度通道，数值范围0-1。\n\
+-    setgdcol [r g b a]  无       设置晶格边界颜色，参数同setbgcol。         \n\
+-    setatcol eid [r g b]  无     设置原子颜色。eid为元素序号，负值表示对所有\n\
+-                                 元素设置；rgb为颜色值，忽略表示用默认值。  \n\
+-    light [0/1]         无       开关光照                                   \n\
+-    traj ...            无       原子轨迹相关命令。用traj help查看详细说明。\n\
+-    \n";
+-    
++    const char cmdhelp[] = R"(Viewer commands (H or F1 for mouse and keyboard help)
++owd (O) opens the working directory.
++showlv / showll / showla toggle lattice vectors, lengths and angles.
++showc / showbz / showfps / showeq / showlb toggle rings, Brillouin zone, FPS, site opacity and labels.
++drawdat f w h c r renders a list with title, bands file and structure file per row.
++w and h are pixel dimensions (up to 4000). c and r are the columns and rows per figure.
++setbgcol [r g b a] and setgdcol [r g b a] set the background and cell colors in [0,1].
++setatcol eid [r g b] sets atom colors. A negative eid selects all elements.
++light [0/1] switches lighting. Run traj help for trajectory controls.
++)";
+     if(isNext("test"))//如果命令是test
+     {
+         float a,b;
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -113,7 +113,7 @@
+         SwitchStdOut(1);
+         if(result!=AN_CMD_NORMAL) {
+ #ifdef RG2_WITHGUI
+-            if(gui)MessageBoxW(nullptr,L"参数读取失败，详细原因见控制台。",L"RG2",MB_ICONERROR);
++            if(gui)MessageBoxW(nullptr,L"Unable to load the parameters. See the console for details.",L"RG2",MB_ICONERROR);
+ #endif
+             return 1;
+         }
