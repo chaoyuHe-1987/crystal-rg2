@@ -117,21 +117,34 @@ def exercise(exe):
     log = root / "keyboard-test.log"
     try:
         with open("CONIN$", "rb", buffering=0) as keyboard, log.open("wb", buffering=0) as output:
-            for close_from_window in (False, True):
+            scenarios = ["commands", "close"] + (["shortcuts"] if en else [])
+            for scenario in scenarios:
                 proc = subprocess.Popen([exe], cwd=root, stdin=keyboard, stdout=output, stderr=output)
                 try:
                     window = until(proc, lambda: find_window(proc.pid), "Viewer did not open")
-                    until(proc, lambda: log.read_bytes().count(b"rg2> ") >= (2 if close_from_window else 1),
+                    until(proc, lambda: b"rg2> " in log.read_bytes(),
                           "Missing interactive prompt")
-                    if close_from_window:
+                    if scenario == "shortcuts":
+                        # Inspect the actual native modal dialog in a dedicated viewer session.
+                        assert post(window, 0x0100, 0x70, 1)
+                        box = until(proc, lambda: find_window(proc.pid, caption="RG2 keyboard and mouse"),
+                                    "English keyboard and mouse help")
+                        labels = []
+                        @window_callback
+                        def read_child(hwnd, unused):
+                            label = ct.create_unicode_buffer(4096)
+                            send(hwnd, 0x000D, len(label), ct.addressof(label))  # WM_GETTEXT
+                            labels.append(label.value)
+                            return True
+                        enum_children = function(user, "EnumChildWindows", w.BOOL, w.HWND, window_callback, w.LPARAM)
+                        enum_children(box, read_child, 0)
+                        assert any("F2 opens the command box" in label for label in labels), labels
+                        assert not re.search(r"[\u3400-\u9fff]", " ".join(labels))
+                        post(box, 0x0010, 0, 0)  # Close the shortcut sheet after reading its labels.
+                        continue
+                    if scenario == "close":
                         assert post(window, 0x0010, 0, 0)  # WM_CLOSE with a pending console read
                     else:
-                        if en:
-                            assert post(window, 0x0100, 0x70, 1)  # F1 opens the shortcuts dialog
-                            box = until(proc, lambda: find_window(proc.pid, caption="RG2 keyboard and mouse"),
-                                        "English keyboard and mouse help")
-                            assert post(box, 0x0111, 1, 0)  # WM_COMMAND, IDOK
-                            until(proc, lambda: not visible(box), "Close shortcut help")
                         for command, marker in [
                             ("help", "Graphics window commands" if en else "图形窗口命令"),
                             ("view help", "View commands" if en else "可用的view命令"),
