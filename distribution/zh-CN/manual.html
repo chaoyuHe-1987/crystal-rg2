@@ -1,13 +1,8 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RG² 晶体结构搜索使用手册</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf6;color:#203b40;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1000px;margin:auto;padding:24px clamp(15px,4vw,52px) 65px}h1{font-size:clamp(1.9rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.14;margin:35px 0 8px}h2{margin:2.3em 0 .6em;border-top:2px solid #51817c;padding-top:18px;font-size:1.55rem}p{margin:.8em 0}a{color:#176660;text-underline-offset:3px}nav{display:flex;gap:.35em 1.2em;flex-wrap:wrap;padding:.75em 0;border-bottom:1px solid #b3c5bf;font-size:.88em}table{border-collapse:collapse;background:white;width:100%;display:block;overflow-x:auto;font-size:.93em}td,th{text-align:left;vertical-align:top;padding:9px 13px;border:1px solid #d0dcd5}th{background:#e8eee7}code{font-family:Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;padding:15px;color:#e4f3ea;background:#183b43;border-radius:6px}img{max-width:100%}figure{margin:1em 0}figcaption{font-size:.83em;color:#526866}@media print{nav{display:none}body{background:white;font-size:11pt}table{display:table}pre{white-space:pre-wrap;color:black;background:#eee}h2{break-after:avoid}tr{break-inside:avoid}}</style><main><h1>RG² 晶体结构搜索使用手册</h1><nav><a href="#安装与第一次运行">安装与第一次运行</a><a href="#从成键设想到第一个候选">从成键设想到第一个候选</a><a href="#跑自己的体系">跑自己的体系</a><a href="#参数速查">参数速查</a><a href="#原生窗口与自定义流程">原生窗口与自定义流程</a><a href="#官网算例与配套练习">官网算例与配套练习</a><a href="#如何判断一次搜索">如何判断一次搜索</a><a href="#引用与反馈">引用与反馈</a></nav>
-<p><strong>湘潭大学 · RG2 2.1.0-rc2 · 双语发行修订 1</strong></p>
-<p>如果已知每个 B 周围应有三个
-N，那么有多少种不同的周期连接方式能满足这个条件？RG²
-把这类局域成键要求作为搜索输入，用对称性缩小采样范围，给出可进一步计算的晶体结构。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RG² 晶体结构搜索使用手册</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf6;color:#203b40;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1000px;margin:auto;padding:24px clamp(15px,4vw,52px) 65px}h1{font-size:clamp(1.9rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.14;margin:35px 0 8px}h2{margin:2.3em 0 .6em;border-top:2px solid #51817c;padding-top:18px;font-size:1.55rem}p{margin:.8em 0}a{color:#176660;text-underline-offset:3px}nav{display:flex;gap:.35em 1.2em;flex-wrap:wrap;padding:.75em 0;border-bottom:1px solid #b3c5bf;font-size:.88em}table{border-collapse:collapse;background:white;width:100%;display:block;overflow-x:auto;font-size:.93em}td,th{text-align:left;vertical-align:top;padding:9px 13px;border:1px solid #d0dcd5}th{background:#e8eee7}code{font-family:Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;padding:15px;color:#e4f3ea;background:#183b43;border-radius:6px}img{max-width:100%}figure{margin:1em 0}figcaption{font-size:.83em;color:#526866}@media print{nav{display:none}body{background:white;font-size:11pt}table{display:table}pre{white-space:pre-wrap;color:black;background:#eee}h2{break-after:avoid}tr{break-inside:avoid}}</style><main><h1>RG² 晶体结构搜索使用手册</h1><nav><a href="#安装与第一次运行">安装与第一次运行</a><a href="#从成键设想到第一个候选">从成键设想到第一个候选</a><a href="#跑自己的体系">跑自己的体系</a><a href="#完整输入参数表">完整输入参数表</a><a href="#命令行选项">命令行选项</a><a href="#原生窗口与自定义流程">原生窗口与自定义流程</a><a href="#官网算例与配套练习">官网算例与配套练习</a><a href="#如何判断一次搜索">如何判断一次搜索</a><a href="#引用与反馈">引用与反馈</a></nav>
+<p><strong>湘潭大学 · RG2 2.1.0-rc2 · 双语发行修订 2</strong></p>
+<p>如果已知每个 B 周围应有三个 N，那么有多少种不同的周期连接方式能满足这个条件？RG² 把这类局域成键要求作为搜索输入，用对称性缩小采样范围，给出可进一步计算的晶体结构。</p>
 <h2 id="安装与第一次运行">安装与第一次运行</h2>
-<p>选与系统匹配的 x86-64 运行包。Windows 10（1903 及以后）或 Windows 11
-使用 ZIP；Linux x86-64 使用
-tar.gz。把整个包解压到自己可以写入的短路径。便携安装不需要管理员权限，核心搜索可离线运行。更新版本时解压到新目录，已有研究结果保存在原来的
-runs 文件夹。</p>
+<p>选与系统匹配的 x86-64 运行包。Windows 10（1903 及以后）或 Windows 11 使用 ZIP；Linux x86-64 使用 tar.gz。把整个包解压到自己可以写入的短路径。便携安装不需要管理员权限，核心搜索可离线运行。更新版本时解压到新目录，已有研究结果保存在原来的 runs 文件夹。</p>
 <table>
 <thead>
 <tr class="header">
@@ -39,142 +34,931 @@ runs 文件夹。</p>
 </tbody>
 </table>
 <p>Linux 解压示例（在下载目录执行）：</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> RG2-2.1.0-rc2.1-Linux-x86_64-zh-CN.tar.gz</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> RG2-2.1.0-rc2.1-Linux-x86_64-zh-CN</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> RG2-2.1.0-rc2.2-Linux-x86_64-zh-CN.tar.gz</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> RG2-2.1.0-rc2.2-Linux-x86_64-zh-CN</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./first-run.sh</span></span></code></pre></div>
-<p>安装自检会两次读取同一个八原子金刚石。末尾应有
-<code>attempts=2, … found=2, new=1</code>。打开本次
-<code>runs/replay-…/out/</code> 的 CIF 或 VASP
-即可查看晶胞。每次启动器都会复制输入到新的工作目录，已有计算的结果可以保留。</p>
+<p>安装自检会两次读取同一个八原子金刚石。末尾应有 <code>attempts=2, … found=2, new=1</code>。打开本次 <code>runs/replay-…/out/</code> 的 CIF 或 VASP 即可查看晶胞。每次启动器都会复制输入到新的工作目录，已有计算的结果可以保留。</p>
 <h2 id="从成键设想到第一个候选">从成键设想到第一个候选</h2>
-<p>以 <code>bn-212</code> 为例。三维空间群设为 212，B 和 N 的比例为
-1∶1。两条规则分别给出 B 和 N 的完整第一近邻环境。目标 B–N 距离为 1.45
-Å，两种中心的键角都取
-120°。程序在群对称性下生成原子位置，再按允许的邻居组合，从近到远尝试关联。周期边具有跨胞平移信息，一个有限的商图因此能描述无限周期网络。通过成网条件后，程序以保持连接关系为目标调整坐标和晶格，再检查几何条件、进行查重，写出新结构。</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode ini"><code class="sourceCode ini"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">AELE </span><span class="ot">=</span><span class="st"> B N</span></span>
+<p>以 <code>bn-212</code> 为例。三维空间群设为 212，B 和 N 的比例为 1∶1。两条规则分别给出 B 和 N 的完整第一近邻环境。目标 B–N 距离为 1.45 Å，两种中心的键角都取 120°。程序在群对称性下生成原子位置，再按允许的邻居组合，从近到远尝试关联。周期边具有跨胞平移信息，一个有限的商图因此能描述无限周期网络。通过成网条件后，程序以保持连接关系为目标调整坐标和晶格，再检查几何条件、进行查重，写出新结构。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">AELE </span><span class="ot">=</span><span class="st"> B N</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">ANUMRAT </span><span class="ot">=</span><span class="st"> 1 1</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDS B </span><span class="ot">=</span><span class="st"> N N N</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDS N </span><span class="ot">=</span><span class="st"> B B B</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDLEN B N </span><span class="ot">=</span><span class="st"> </span><span class="fl">1.45</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDANG B </span><span class="ot">=</span><span class="st"> </span><span class="dv">120</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDANG N </span><span class="ot">=</span><span class="st"> </span><span class="dv">120</span></span></code></pre></div>
-<p>以上是参数节选；可运行的完整输入在
-<code>examples/bn-212/para.ini</code>。默认随机搜索采用自动种子。随包有一次独立的对照计算，固定种子
-12345，在空结构库中尝试 3,000 次，20 次成网、7 个通过筛选、2
-个入库。打开 <code>reference/bn-212/candidate.cif</code>
-可以看到其中一个含 12 个 B、12 个 N 的晶胞。同目录有该次输入、流程、VASP
-坐标及原始 JSON 报告。不同种子、平台或已有结构库会改变计数。</p>
-<p><img src="docs/assets/rg2-structures.png"
-alt="石墨烯与金刚石参照结构，以及 RG2 搜索产生的 BN 候选。" /></p>
-<p>RG²
-的几何整理围绕设定的键长、键角和拓扑进行。若要判断候选的相对能量、动力学稳定性或力学稳定性，还需另行做总能量优化、声子或弹性计算。</p>
+<p>以上是参数节选；可运行的完整输入在 <code>examples/bn-212/para.ini</code>。默认随机搜索采用自动种子。随包有一次独立的对照计算，固定种子 12345，在空结构库中尝试 3,000 次，20 次成网、7 个通过筛选、2 个入库。打开 <code>reference/bn-212/candidate.cif</code> 可以看到其中一个含 12 个 B、12 个 N 的晶胞。同目录有该次输入、流程、VASP 坐标及原始 JSON 报告。不同种子、平台或已有结构库会改变计数。</p>
+<p><img src="docs/assets/rg2-structures.png" alt="石墨烯与金刚石参照结构，以及 RG2 搜索产生的 BN 候选。" /></p>
+<p>RG² 的几何整理围绕设定的键长、键角和拓扑进行。若要判断候选的相对能量、动力学稳定性或力学稳定性，还需另行做总能量优化、声子或弹性计算。</p>
 <h2 id="跑自己的体系">跑自己的体系</h2>
 <ol type="1">
-<li>选最接近的模板，将整个案例目录复制成自己的项目。例如复制
-<code>examples/bn-212</code>，保留 <code>para.ini</code> 与
-<code>search.rgflow</code>。在参数文件中更换元素、配位、组分和几何目标。</li>
-<li>在新项目中打开终端，用 RG2
-可执行文件的完整路径运行下面命令。示例假设可执行文件已复制到项目中。Windows
-PowerShell 将 <code>./rg2</code> 换为 <code>.\\rg2.exe</code>。</li>
-<li>阅读预检列出的流程和路径，再执行搜索。普通随机搜索不用设置种子。重做一项固定对照时才加
-<code>--seed 12345</code>。</li>
+<li>选最接近的模板，将整个案例目录复制成自己的项目。例如复制 <code>examples/bn-212</code>，保留 <code>para.ini</code> 与 <code>search.rgflow</code>。在参数文件中更换元素、配位、组分和几何目标。</li>
+<li>在新项目中打开终端，用 RG2 可执行文件的完整路径运行下面命令。示例假设可执行文件已复制到项目中。Windows PowerShell 将 <code>./rg2</code> 换为 <code>.\\rg2.exe</code>。</li>
+<li>阅读预检列出的流程和路径，再执行搜索。普通随机搜索不用设置种子。重做一项固定对照时才加 <code>--seed 12345</code>。</li>
 </ol>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./rg2</span> <span class="at">-p</span> para.ini <span class="at">--plan</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./rg2</span> <span class="at">-p</span> para.ini <span class="at">--limit</span> 3000 <span class="at">--report</span> run.json</span></code></pre></div>
-<p>在同一个工作目录再次运行会沿用
-<code>slib/</code>，同一报告文件名也会被重写。对比不同参数时，复制输入到新目录。单个核心为单线程；多个独立进程应分别使用自己的工作目录和结构库。</p>
-<h2 id="参数速查">参数速查</h2>
+<p>在同一个工作目录再次运行会沿用 <code>slib/</code>，同一报告文件名也会被重写。对比不同参数时，复制输入到新目录。单个核心为单线程；多个独立进程应分别使用自己的工作目录和结构库。</p>
+<h2 id="完整输入参数表">完整输入参数表</h2>
+<p>每条给出一行输入、引擎新进程的默认值和实际用途。共 <strong>131 个配置名</strong>，包括别名、保留项和会报错的旧写法。表内示例分别使用，组合时需让晶系、类型声明、成键规则和文件路径相互匹配。可用浏览器查找参数名。</p>
+<ul>
+<li>参数名大写，每行一项，使用半角空格和小数点。闭区间写成 <code>1-3</code>，开关通常用 <code>1</code> 或 <code>0</code>，含空格路径用双引号。未配置写作“—”。案例文件可覆盖引擎默认值。</li>
+<li>单一元素或普通多元素体系直接写 <code>C</code>、<code>B</code>、<code>N</code>。在同种元素需要不同的角度目标或邻居规则时，先用 <code>TYPE</code> 声明类型，再用 <code>MAPELE</code> 映射回输出元素。多个 <code>BONDS</code> 行表示多个允许的完整环境。</li>
+<li><code>OUTDIR</code>、<code>OUTORIGDIR</code>、<code>LIBDIR</code>、<code>LOADDIR</code>、<code>SPOINTFILENAME</code>、<code>INCLUDE</code>、<code>WORKFLOW</code> 与 <code>CUSTOMSEARCHBATPATH</code> 中显式填写的相对路径以声明文件为基准。<code>STRUCTLIBPATH</code>、自定义群数据文件以工作目录为基准。</li>
+<li>表中 <code>ELESUB</code>、<code>GRIDRANDPARA</code>、<code>NAMEFMT</code>、<code>TITLEFMT</code> 可在 <code>para.ini</code> 读取，当前工作流 <code>set</code> 的预检尚未收录它们。旧配置的切割、命名与逐类型角度容差等限制见相应条目。</li>
+</ul>
+<h3 id="用-mosi₂n₄-读懂负号和容差">用 MoSi₂N₄ 读懂负号和容差</h3>
+<p>在随包的 <code>examples/mosi2n4/para.ini</code> 中，<code>BONDS Mo = N4 N4 N4 N4 N4 N4</code> 给 Mo 六个四配位 N 型邻居，围绕一个 Mo 共有 15 个 N–Mo–N 夹角。写 <code>BONDANG Mo = -50</code>，可以压制过尖的夹角，同时让 60°、90°、120° 等彼此不同的角共存。若写成 <code>+50</code>，这 15 个角都会被拉向 50°。相同的设计也适用于只知道局域排斥角、尚不知道所有理想夹角的搜索。</p>
 <table>
 <thead>
 <tr class="header">
-<th>参数</th>
-<th>怎样设</th>
-<th>对搜索的影响</th>
+<th>已形成的角</th>
+<th style="text-align: right;">以 +50° 为目标的相对误差</th>
+<th style="text-align: right;">以 −50° 为输入的相对误差</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>DIMENSION / GID</td>
-<td>三维 3，空间群 1–230；二维 2，层群 1–80</td>
-<td>指定采样的对称性。OUTDIMENSION 可单独限制成网后的连通维数</td>
+<td>45°</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">10%</td>
 </tr>
 <tr class="even">
-<td>LCPARA / VACUSIZE</td>
-<td>a、b、c（Å）与 α、β、γ（度）可给范围</td>
-<td>二维 c 表示起始层厚，真空单独设置。平面模板取 c=0</td>
+<td>50°</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
-<td>AELE / AELENUM</td>
-<td>例如 B N 与 1-2 1-2</td>
-<td>每类的非等价原子数范围；对称展开后总数由 ATOMNUM 限制</td>
-</tr>
-<tr class="even">
-<td>ANUMRAT</td>
-<td>如 1 1 或 3 4</td>
-<td>按 AELE 顺序指定组分比例</td>
-</tr>
-<tr class="odd">
-<td>BONDS</td>
-<td>如 BONDS N = C C 或 BONDS N = C C C</td>
-<td>一行是一种完整环境。两行表示 N 可以采用这两种配位之一</td>
-</tr>
-<tr class="even">
-<td>BONDLEN / BONDANG</td>
-<td>类型对键长（Å），中心类型键角（度）</td>
-<td>四配位碳可从 1.54447 Å、109.4712° 起步；目标应与参照体系一致</td>
-</tr>
-<tr class="odd">
-<td>BONDLENMAX / BONDRINGMIN</td>
-<td>成键距离倍率 / 最小环长</td>
-<td>前者相对目标键长，后者限制网络中的小环</td>
-</tr>
-<tr class="even">
-<td>BONDLENTOLER / BONDANGTOLER、对应 ERRMAX</td>
-<td>参照同类案例逐步调整</td>
-<td>用于内核几何误差判据。不能把这些数都直接解读成 Å 或角度</td>
-</tr>
-<tr class="odd">
-<td>TYPE / MAPELE</td>
-<td>混合碳使用 C_sp2、C_sp3，输出均映射为 C</td>
-<td>分类后可分别给目标。沿用模板的小整数是类型标识；普通单元素或 BN
-输入直接用元素符号</td>
-</tr>
-<tr class="even">
-<td>RUNLIMIT / RUNLIMITMOD</td>
-<td>默认教学案例按尝试计数；0/1/2/3
-模式依次按尝试/成网/通过/新增计数</td>
-<td>命令行 --limit N 明确限制尝试次数。RUNTIME 单位秒，0 为不限时</td>
-</tr>
-<tr class="odd">
-<td>WORKFLOW / INCLUDE</td>
-<td>.rgflow 或子参数文件路径</td>
-<td>相对路径以声明它的文件为基准。工作流的 load
-同样以流程文件为基准</td>
-</tr>
-<tr class="even">
-<td>OUTPUTCIF / OUTPUTVASP / OUTPUTRES</td>
-<td>1 启用，0 关闭</td>
-<td>out/ 写候选，slib/ 存查重库。--report 文件名相对进程工作目录</td>
+<td>90°</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table>
+<p>对正目标 A，单角误差为 <code>abs(θ/A − 1)</code>。对负输入 −A（A&gt;0），误差为 <code>max(0, 1 − θ/A)</code>。因此 45° 对 −50° 产生 10% 误差，能否保留还取决于单角上限和整个晶胞的均方根上限。默认几何弛豫对低于下限的角施加回复作用，高于下限的角在这一项上贡献为零。三配位平面碳或四配位四面体碳已有明确理想角，可分别用正目标 120° 和 109.4712°。</p>
+<p>同一案例中的 <code>BONDLEN N3 Mo = -2.5</code> 与邻居表一起表达 N3 与 Mo 不成键。如果还要求两者至少相隔 2.5 Å，应增写 <code>ESECNEARMIN N3 Mo = 2.5</code>。当前验收对非键距的默认下限采用 <code>SECNEARMIN × BONDLEN</code>，负的参考键长不会自动给出正的间距下限。此处是说明如何加严筛选，官网原例仍沿用其原参数。</p>
+<p>对已成键原子，当前引擎用<strong>平均相对绝对误差</strong>检查全局键长，用<strong>相对误差的均方根</strong>检查全局键角。逐对键长限值 <code>EBONDLENERRMAX</code> 和 <code>EBONDLENTOLER</code> 用 Å；逐类型角容差字段虽可读取，实际角度验收仍取全局两项。</p>
+<p><a href="#rg2-group-1">从元素到连接规则</a> · <a href="#rg2-group-2">对称性、晶胞与维度</a> · <a href="#rg2-group-3">键长、键角与结构筛选</a> · <a href="#rg2-group-4">搜索、流程与停止条件</a> · <a href="#rg2-group-5">素材、网格和几何扰动</a> · <a href="#rg2-group-6">几何弛豫</a> · <a href="#rg2-group-7">查重与对称性精度</a> · <a href="#rg2-group-8">文件、批处理与输出</a> · <a href="#rg2-group-9">诊断与旧输入兼容</a></p>
+<p><a id="rg2-group-1"></a></p>
+<h3 id="从元素到连接规则">从元素到连接规则</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AELE = B N</code></td>
+<td>—</td>
+<td>参与生成的类型，按此顺序填写 AELENUM 和 ANUMRAT。普通体系可直接用元素符号。</td>
+</tr>
+<tr class="even">
+<td><code>TYPE C_sp2 = 111</code></td>
+<td>—</td>
+<td>给内部类型编号起名。先声明再使用，编号 1–111。同一元素有多种局域环境时可各设键角与邻居。</td>
+</tr>
+<tr class="odd">
+<td><code>MAPELE C C_sp2 C_sp3</code></td>
+<td>同一映射</td>
+<td>首项为输出元素，其后为待映射类型。验收时把它们映射成真实元素，再查重。0 表示删除所列类型。</td>
+</tr>
+<tr class="even">
+<td><code>AELENUM = 1-2 1-2</code></td>
+<td>各类型 0</td>
+<td>每种类型随机添加的非等价位点数，取整数或闭区间。对称操作展开后的原子数可能更大。</td>
+</tr>
+<tr class="odd">
+<td><code>ANUMRAT = 1 1</code></td>
+<td>各类型 0</td>
+<td>要求展开后的组成比例。全零跳过配比筛选。生长法选择类型时也用这些权重。</td>
+</tr>
+<tr class="even">
+<td><code>BONDS B = N N N</code></td>
+<td>—</td>
+<td>一行是一种完整近邻环境，重复元素表示多个该类近邻。可重复写同一中心以允许备选环境，每条 1–12 个邻居。</td>
+</tr>
+<tr class="odd">
+<td><code>ADDBONDLIST B = N N N</code></td>
+<td>—</td>
+<td>BONDS 的旧写法，同一条规则只需写一次。</td>
+</tr>
+<tr class="even">
+<td><code>LINKMAX C = 4</code></td>
+<td>12</td>
+<td>未列 BONDS 时的配位上限，范围 0–12。指定近邻种类或允许多种完整配位时请写 BONDS。</td>
+</tr>
+<tr class="odd">
+<td><code>ALLOWUNSAT C = 1</code></td>
+<td>0</td>
+<td>旧式 LINKMAX 模式的允许缺键数，0 要求满配位，正数给缺额，负数意为放开。当前饱和度终检有一处分支按原子下标取值，混合体系宜用 BONDS 枚举允许环境。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rg2-group-2"></a></p>
+<h3 id="对称性晶胞与维度">对称性、晶胞与维度</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DIMENSION = 2</code></td>
+<td>3</td>
+<td>内置二维生成器用层群并沿 c 加真空，三维用空间群。解析器也收 1，但随机晶胞及撒点无专门的一维分支。</td>
+</tr>
+<tr class="even">
+<td><code>GID = 75-230</code></td>
+<td>1</td>
+<td>随机抽取的对称群编号，可混用单值与闭区间。内置三维为 1–230，二维为 1–80。</td>
+</tr>
+<tr class="odd">
+<td><code>LCMATFILE = $layergroup</code></td>
+<td>自动</td>
+<td>可显式选内置 <span class="math inline"><em>s</em><em>p</em><em>a</em><em>c</em><em>e</em><em>g</em><em>r</em><em>o</em><em>u</em><em>p</em>、</span>layergroup 或指定对称操作数据文件。省略按 DIMENSION 选。</td>
+</tr>
+<tr class="even">
+<td><code>LCPARA = 3-8 3-8 0 90 90 120</code></td>
+<td>10 10 10 90 90 90</td>
+<td>依次为 a b c（Å）、α β γ（度），每项可用闭区间。二维 c 是层厚，平层可取 0。</td>
+</tr>
+<tr class="odd">
+<td><code>VACUSIZE = 20</code></td>
+<td>12</td>
+<td>二维生成时加到层厚上的总真空间距（Å）。</td>
+</tr>
+<tr class="even">
+<td><code>SURFSIZE = 1</code></td>
+<td>低维 1</td>
+<td>低维输入未指定或非正时取 1 Å。二维撒点时，两面各留此厚度，高于三配位的类型只在中部取点。</td>
+</tr>
+<tr class="odd">
+<td><code>ISALIGNVACU = 1</code></td>
+<td>1</td>
+<td>二维输出原胞时重排晶格方向，使层平行 ab、真空沿 c。</td>
+</tr>
+<tr class="even">
+<td><code>OUTDIMENSION = 2</code></td>
+<td>-1</td>
+<td>按成键网络的周期维度筛选，0/1/2/3 对应团簇、链、层、三维网。−1 跳过。</td>
+</tr>
+<tr class="odd">
+<td><code>ATOMNUM = 4-48</code></td>
+<td>1-300</td>
+<td>筛选展开后晶胞内全部原子数，含端点。</td>
+</tr>
+<tr class="even">
+<td><code>ATOMDENS = 5-9</code></td>
+<td>-1</td>
+<td>筛选晶胞体积除以原子数（Å³/原子），二维也计入真空。负范围端点不限制对应一侧。</td>
+</tr>
+<tr class="odd">
+<td><code>LCMERGETOL = 0.8</code></td>
+<td>0.8</td>
+<td>对称展开时合并过近等价位置的距离阈值（Å），也影响随机位点靠近已有位置时的判断。</td>
+</tr>
+<tr class="even">
+<td><code>ISP1SEARCH = 1</code></td>
+<td>0</td>
+<td>在采用此开关的内置流程中，初始生成后转为 P1 再关联及弛豫。自定义流程可显式写 makep1。</td>
+</tr>
+<tr class="odd">
+<td><code>ISBONDSYMM = 1</code></td>
+<td>1</td>
+<td>非 P1 时，对称相关的键一起处理，并检查成键对称性。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rg2-group-3"></a></p>
+<h3 id="键长键角与结构筛选">键长、键角与结构筛选</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BONDLEN B N = 1.45</code></td>
+<td>自动</td>
+<td>类型对的参考键长（Å），正值允许成键，负值标记该对禁键，显式 BONDS 规则须与此一致。0 或省略会补默认值：同类取内置半径两倍，异类由自键参考值求均值。非键最短距离另见 ESECNEARMIN。</td>
+</tr>
+<tr class="even">
+<td><code>BONDANG Mo = -50</code></td>
+<td>-1</td>
+<td>中心类型的角度（度）。正数按目标角双侧计误差，负数只计小于绝对值的角。取值 −180 至 180，避免 0（相对误差以角度绝对值为分母）。</td>
+</tr>
+<tr class="odd">
+<td><code>BONDLENMAX = 1.3</code></td>
+<td>5 / 1.2</td>
+<td>link 候选距离截断是正参考键长的倍数，须大于 0。默认 RANDMOD=6 用 1.2，其余用 5。它控制尝试哪些邻居。</td>
+</tr>
+<tr class="even">
+<td><code>ISCHECKBOND = 1</code></td>
+<td>1</td>
+<td>checkbond/accept 检查键长、键角及非键距离。设 0 跳过这组几何验收；配位、组成、查重等检查另行控制。</td>
+</tr>
+<tr class="odd">
+<td><code>BONDLENERRMAX = 0.18</code></td>
+<td>0.30</td>
+<td>单键相对误差上限。1.45 Å 的目标配 0.18 时，默认单键允许偏差 0.261 Å。类型对可用 EBONDLENERRMAX 覆盖。</td>
+</tr>
+<tr class="even">
+<td><code>BONDLENTOLER = 0.12</code></td>
+<td>0.15</td>
+<td>当前验收使用按等价数计数的平均相对绝对键长误差。0.12 代表平均偏差限 12%。</td>
+</tr>
+<tr class="odd">
+<td><code>BONDANGERRMAX = 0.30</code></td>
+<td>0.30</td>
+<td>每一个近邻夹角的相对误差上限。正目标双侧，负目标单侧。</td>
+</tr>
+<tr class="even">
+<td><code>BONDANGTOLER = 0.15</code></td>
+<td>0.15</td>
+<td>全部受检角相对误差的均方根上限，按等价位点数加权。</td>
+</tr>
+<tr class="odd">
+<td><code>EBONDLENERRMAX B N = 0.12</code></td>
+<td>-1</td>
+<td>此类型对的单键绝对偏差上限（Å），优先于全局单键限值。负值沿用全局换算。</td>
+</tr>
+<tr class="even">
+<td><code>EBONDLENTOLER B N = 0.08</code></td>
+<td>-1</td>
+<td>对该类型对另加平均绝对键长误差上限（Å）；全局相对平均限值仍检查。</td>
+</tr>
+<tr class="odd">
+<td><code>EBONDANGERRMAX Mo = 5</code></td>
+<td>-1</td>
+<td>保留字段，解析器可读取；当前 checkbond 不使用这一逐类型上限。按 BONDANGERRMAX 设置验收。</td>
+</tr>
+<tr class="even">
+<td><code>EBONDANGTOLER Mo = 3</code></td>
+<td>-1</td>
+<td>保留字段，当前逐类型平均角误差筛选未接入。实际控制项为 BONDANGTOLER。</td>
+</tr>
+<tr class="odd">
+<td><code>SECNEARMIN = 1.2</code></td>
+<td>1.2</td>
+<td>非键距下限的默认倍数。checkbond 用它乘带符号的 BONDLEN，因此负键长类型对要显式设置正的 ESECNEARMIN 才有正间距下限。</td>
+</tr>
+<tr class="even">
+<td><code>ESECNEARMIN N N = 2.5</code></td>
+<td>-1</td>
+<td>为指定类型对设置非键距绝对下限（Å）。负值沿用 SECNEARMIN，0 关闭该对的间距下限。</td>
+</tr>
+<tr class="odd">
+<td><code>BONDRINGMIN = 4</code></td>
+<td>0</td>
+<td>最小允许环长，单位为环中的边数。非正值不设下限。</td>
+</tr>
+<tr class="even">
+<td><code>BONDRINGINC = 5 6</code></td>
+<td>—</td>
+<td>结果须包含每一种所列环长。支持单值或范围，展开最多 10 项。</td>
+</tr>
+<tr class="odd">
+<td><code>BONDRINGEXC = 3 4</code></td>
+<td>—</td>
+<td>排除含有所列任一种环长的结构。最多 10 项，与必含列表不可冲突。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rg2-group-4"></a></p>
+<h3 id="搜索流程与停止条件">搜索、流程与停止条件</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>RANDMOD = 0</code></td>
+<td>0</td>
+<td>0 随机撒点，3 逐层生长，6 从 LOADDIR 依次载入结构。自定义流程中的命令决定实际执行哪些步骤。</td>
+</tr>
+<tr class="even">
+<td><code>RUNLIMIT = 3000</code></td>
+<td>0</td>
+<td>搜索计数上限，单位看 RUNLIMITMOD。0 表示无计数限制。</td>
+</tr>
+<tr class="odd">
+<td><code>RUNLIMITMOD = 0</code></td>
+<td>0</td>
+<td>0 尝试总数，1 成网数，2 验收通过数（含重复），3 新结构数。限定计算量用 0。</td>
+</tr>
+<tr class="even">
+<td><code>RUNTIME = 60</code></td>
+<td>0</td>
+<td>运行时限（秒），0 无时限。计数限制与时间限制可同时设置。</td>
+</tr>
+<tr class="odd">
+<td><code>STARTRNDSEED = 12345</code></td>
+<td>0</td>
+<td>0 自动取种子；日常搜索可整行省略。固定种子便于复现实验，同时保持平台、工作流和初始结构库一致。</td>
+</tr>
+<tr class="even">
+<td><code>ISDETECTPRNDPERIOD = 1</code></td>
+<td>1</td>
+<td>内置随机搜索检查伪随机序列循环；固定种子遇循环退出，自动种子可重置。自定义流程和模式 6 跳过。</td>
+</tr>
+<tr class="odd">
+<td><code>INCLUDE = types.ini</code></td>
+<td>—</td>
+<td>从当前配置文件所在目录读入另一配置。支持嵌套（最多 16 层），循环包含会报错。</td>
+</tr>
+<tr class="even">
+<td><code>WORKFLOW = search.rgflow</code></td>
+<td>内置</td>
+<td>选用分段流程，依次为 [init] 一次、[search] 每次尝试、[finalize] 一次。写 accept 时须放在 [search] 最后。</td>
+</tr>
+<tr class="odd">
+<td><code>CUSTOMSEARCHBATPATH = legacy.rg</code></td>
+<td>—</td>
+<td>读旧式搜索命令文件，路径相对声明文件。一个项目只选一种外部流程。</td>
+</tr>
+<tr class="even">
+<td><code>INITCMD = info</code></td>
+<td>—</td>
+<td>启动时执行一条或多条引擎命令；用分号分隔。新输入可写入 [init]。</td>
+</tr>
+<tr class="odd">
+<td><code>SRCHCMD = randnet</code></td>
+<td>—</td>
+<td>旧式每次尝试的命令，可重复写多行。不可与分段 WORKFLOW 混用。</td>
+</tr>
+<tr class="even">
+<td><code>RANDPOSTRYMAX = 20</code></td>
+<td>20</td>
+<td>随机位置重复或过近时重新取点的尝试预算。</td>
+</tr>
+<tr class="odd">
+<td><code>MAXGROWLAYER = 5</code></td>
+<td>5</td>
+<td>模式 3 的最大生长层数。</td>
+</tr>
+<tr class="even">
+<td><code>MAXGROWC0 = 3</code></td>
+<td>3</td>
+<td>第 i 层尝试预算的常数项，公式 C0+C1×i+C2×i²。</td>
+</tr>
+<tr class="odd">
+<td><code>MAXGROWC1 = 0.6</code></td>
+<td>0.6</td>
+<td>逐层尝试预算的一次项系数。</td>
+</tr>
+<tr class="even">
+<td><code>MAXGROWC2 = 0.1</code></td>
+<td>0</td>
+<td>逐层尝试预算的二次项系数。</td>
+</tr>
+<tr class="odd">
+<td><code>SPOINTPROB = 0.25</code></td>
+<td>-1</td>
+<td>选用特殊点的总概率，启用时取 0–1 之间的正数并准备坐标文件。默认关闭。</td>
+</tr>
+<tr class="even">
+<td><code>SPOINTFILENAME = points.txt</code></td>
+<td>samples/sp.txt</td>
+<td>特殊点文件，每行 x y z [权重]，坐标为分数坐标，默认权重 1，最多 300 点。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rg2-group-5"></a></p>
+<h3 id="素材网格和几何扰动">素材、网格和几何扰动</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ISLOADFILE = 1</code></td>
+<td>0</td>
+<td>从 STRUCTLIBPATH 预读素材，随机生成时从素材及其可用子群起步。和模式 6 的输入队列用途不同。</td>
+</tr>
+<tr class="even">
+<td><code>STRUCTLIBPATH = structs</code></td>
+<td>structs</td>
+<td>素材目录，由 ISLOADFILE 启用。相对路径按引擎工作目录解释。</td>
+</tr>
+<tr class="odd">
+<td><code>ISFIXLOADATOM = 1</code></td>
+<td>0</td>
+<td>将素材原子标为固定，跳过素材坐标随机化。用于保留基底。</td>
+</tr>
+<tr class="even">
+<td><code>ISCALCLOADNET = 1</code></td>
+<td>1</td>
+<td>读取素材及元素替换后计算近邻键。ISMARKCLUSTER 也可能触发初始成键。</td>
+</tr>
+<tr class="odd">
+<td><code>ISMARKCLUSTER = 1</code></td>
+<td>1</td>
+<td>为连通的素材原子标记团簇编号，以约束后续关联。</td>
+</tr>
+<tr class="even">
+<td><code>ELESUB = 6 14 0.25</code></td>
+<td>—</td>
+<td>素材中以给定概率把原类型替换为新类型，例为 C→Si。用数字类型号和 0–1 概率。可追加已定义环境的邻居号，仅替换该环境。</td>
+</tr>
+<tr class="odd">
+<td><code>RANDRANGE = 0.4</code></td>
+<td>-1</td>
+<td>未固定素材重新关联前的坐标随机化尺度（Å）。正值清键并移动，后续是否重建键由 ISCALCLOADNET 决定。</td>
+</tr>
+<tr class="even">
+<td><code>PERTUBRANGE = 0.8</code></td>
+<td>0.8</td>
+<td>素材关联后的坐标扰动尺度（Å），沿用已有连接。非正值跳过。关键字拼写为 PERTUBRANGE。</td>
+</tr>
+<tr class="odd">
+<td><code>PERTRATE = 0.5</code></td>
+<td>1</td>
+<td>选择扰动的非等价位点数，正值为比例，负值的绝对值为个数。只要启用扰动且有可动位置，至少取一个。</td>
+</tr>
+<tr class="even">
+<td><code>PERTNORM = 1</code></td>
+<td>0</td>
+<td>随机位移取向归一化后再施加扰动矩阵，限制位移到给定形状的表面。</td>
+</tr>
+<tr class="odd">
+<td><code>PMAT = 1 0 0 0 1 0 0 0 0</code></td>
+<td>单位矩阵</td>
+<td>全局扰动矩阵，按顺序填 9 个数。本例只允许 xy 平面位移。</td>
+</tr>
+<tr class="even">
+<td><code>EPMAT 6 = 0 0 0 0 0 0 0 0 0</code></td>
+<td>PMAT</td>
+<td>按数字类型号覆盖 PMAT，这里仅关闭碳的素材扰动。</td>
+</tr>
+<tr class="odd">
+<td><code>TMAT = 1 0 0 0 1 0 0 0 0</code></td>
+<td>单位矩阵</td>
+<td>作用于坐标弛豫移动量，示例在默认方法中限制 z 位移。</td>
+</tr>
+<tr class="even">
+<td><code>ETMAT 6 = 0 0 0 0 0 0 0 0 0</code></td>
+<td>TMAT</td>
+<td>按数字类型号覆盖弛豫位移矩阵，允许特定类型固定或限向。</td>
+</tr>
+<tr class="odd">
+<td><code>CMAT = 1.02 0 0 0 1 0 0 0 1</code></td>
+<td>—</td>
+<td>素材读入时左乘晶格矩阵，示例沿笛卡尔 x 拉伸 2%。</td>
+</tr>
+<tr class="even">
+<td><code>RMAT = 2 0 0 0 1 0 0 0 1</code></td>
+<td>—</td>
+<td>素材读入时重定义晶胞，可建超胞。两者同时指定时，先 RMAT 再 CMAT。</td>
+</tr>
+<tr class="odd">
+<td><code>ISGENRANDGRID = 1</code></td>
+<td>0</td>
+<td>在素材周围建立排除网格，为新加位点留出与已有原子的距离。</td>
+</tr>
+<tr class="even">
+<td><code>GRIDRANDITV = 0.2</code></td>
+<td>0.1</td>
+<td>网格采样步长（Å）。步长越小，网格点越多。</td>
+</tr>
+<tr class="odd">
+<td><code>GRIDRANDREPRAD C = 1.2</code></td>
+<td>内置半径</td>
+<td>素材排除网格中该类型已有原子的排除半径（Å），默认取内置元素半径。</td>
+</tr>
+<tr class="even">
+<td><code>GRIDRANDPARA = sphere 0.5 0.5 0.5 0 2</code></td>
+<td>—</td>
+<td>随机点允许区域，本例是以胞心为中心、半径 2 Å 的球。可用 anywhere、range、sphere、cylind、layer，outof 标记排除区。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rg2-group-6"></a></p>
+<h3 id="几何弛豫">几何弛豫</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AN_STEP_METHOD = 2</code></td>
+<td>2</td>
+<td>只选 0、1、2。0 用距离调整，1 显式移动角顶和邻居，2 对键长与键角误差作数值梯度下降。</td>
+</tr>
+<tr class="even">
+<td><code>RELAX_REP = 1</code></td>
+<td>0</td>
+<td>方法 0/1 的原子坐标更新中启用排斥项。</td>
+</tr>
+<tr class="odd">
+<td><code>RELAX_LEN = 1</code></td>
+<td>1</td>
+<td>方法 0/1 的原子坐标更新中启用键长步。方法 2 通过 AN_STEP_LEN 加权。</td>
+</tr>
+<tr class="even">
+<td><code>RELAX_ANG = 1</code></td>
+<td>1</td>
+<td>方法 0/1 的原子坐标更新中启用键角步。方法 2 通过 AN_STEP_ANG 加权。</td>
+</tr>
+<tr class="odd">
+<td><code>AN_STEP_REP = 0.003</code></td>
+<td>0.003</td>
+<td>方法 0/1 启用排斥步时的步长系数。</td>
+</tr>
+<tr class="even">
+<td><code>AN_STEP_LEN = 0.3</code></td>
+<td>0.3</td>
+<td>键长步系数，也给默认几何目标中的键长平方误差加权。</td>
+</tr>
+<tr class="odd">
+<td><code>AN_STEP_ANG = 0.1</code></td>
+<td>0.1</td>
+<td>键角步系数，也给默认几何目标中的角度平方误差加权（内部用弧度）。</td>
+</tr>
+<tr class="even">
+<td><code>AN_STEP_CELL = 50</code></td>
+<td>50</td>
+<td>晶格矩阵更新强度，乘在试探变形引起的几何目标变化上。</td>
+</tr>
+<tr class="odd">
+<td><code>AN_STEP_INTV = 0.001</code></td>
+<td>0.001</td>
+<td>计算晶格方向数值变化时，对晶格矩阵分量施加的试探增量。</td>
+</tr>
+<tr class="even">
+<td><code>AN_STEP_POS_DIFF = 0.00001</code></td>
+<td>0.00001</td>
+<td>相邻坐标弛豫步的移动量指标变化小于该值时，relax 尝试更新晶格。</td>
+</tr>
+<tr class="odd">
+<td><code>AN_STEP_CELL_DIFF = 0.0001</code></td>
+<td>0.0001</td>
+<td>满足坐标条件后，若前后晶格步指标之差也小于该值，relax 判收敛。</td>
+</tr>
+<tr class="even">
+<td><code>AN_STEP_MAX = 1500</code></td>
+<td>1500</td>
+<td>每个候选调用 relax 的最大迭代步数，至少为 1。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rg2-group-7"></a></p>
+<h3 id="查重与对称性精度">查重与对称性精度</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>REPEATCHECK = 3</code></td>
+<td>3</td>
+<td>位掩码 0–7。0 关闭；1 对称性匹配，2 点集匹配，4 基本属性。相加组合，例如 3=1+2。</td>
+</tr>
+<tr class="even">
+<td><code>SYMPREC = 0.3</code></td>
+<td>0.3</td>
+<td>传给对称性查找和原胞/惯胞识别的容差，输入须在 (0,1)。它与成键容差分开。</td>
+</tr>
+<tr class="odd">
+<td><code>COORDSORTPREC = 0.1</code></td>
+<td>0.1</td>
+<td>排序非等价位点以便比较时的坐标容差（Å）。</td>
+</tr>
+<tr class="even">
+<td><code>COORDCMPPREC = 0.2</code></td>
+<td>0.2</td>
+<td>对称性对比中判定已排序坐标相等的距离容差（Å）。</td>
+</tr>
+<tr class="odd">
+<td><code>COORDMATCHPREC = 0.3</code></td>
+<td>0.3</td>
+<td>点集匹配时判断两个位点匹配的距离容差（Å）。</td>
+</tr>
+<tr class="even">
+<td><code>SETGIDPREC = 0.001</code></td>
+<td>0.001</td>
+<td>setgid 查找或切换子群时的坐标匹配精度（Å）。</td>
+</tr>
+<tr class="odd">
+<td><code>ISCMPSKIPBASE = 1</code></td>
+<td>0</td>
+<td>比较含素材基底的结构时，在支持此开关的匹配步骤跳过已标记基底的原子。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rg2-group-8"></a></p>
+<h3 id="文件批处理与输出">文件、批处理与输出</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LOADDIR = input</code></td>
+<td>input</td>
+<td>模式 6 的输入队列，优先取最早的文件。用输入副本，成功读取会移走原文件。</td>
+</tr>
+<tr class="even">
+<td><code>OUTORIGDIR = processed</code></td>
+<td>outorig</td>
+<td>队列文件成功读取后移到这里，移动发生在筛选前。</td>
+</tr>
+<tr class="odd">
+<td><code>ISWATCHING = 1</code></td>
+<td>0</td>
+<td>队列空时等新文件。设 0 时空队列结束，适合一次性批处理。</td>
+</tr>
+<tr class="even">
+<td><code>WATCHINTV = 0.5</code></td>
+<td>0.5</td>
+<td>监视输入目录时的轮询间隔（秒）。</td>
+</tr>
+<tr class="odd">
+<td><code>OUTDIR = out</code></td>
+<td>out</td>
+<td>通过筛选、查重的结构写入此目录。</td>
+</tr>
+<tr class="even">
+<td><code>LIBDIR = slib</code></td>
+<td>slib</td>
+<td>持久结构库。重复用同一目录运行会载入已有结构参与查重。</td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUTRES = 1</code></td>
+<td>1</td>
+<td>写出 RES 结构。格式开关可同时开启。</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUTCIF = 1</code></td>
+<td>0</td>
+<td>写出 CIF，便于用晶体可视化软件打开。</td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUTVASP = 1</code></td>
+<td>0</td>
+<td>写出 VASP/POSCAR 格式坐标。</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUTCELL = 1</code></td>
+<td>0</td>
+<td>写出 CELL 格式的晶格和原子坐标。</td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUTORIGCELL = 1</code></td>
+<td>1</td>
+<td>输出搜索所用晶胞（文件名含 orig）。至少选一种晶胞和一种格式。</td>
+</tr>
+<tr class="even">
+<td><code>OUTPUTPRIMCELL = 1</code></td>
+<td>0</td>
+<td>另存原胞（prim），低维时参见 ISALIGNVACU。</td>
+</tr>
+<tr class="odd">
+<td><code>OUTPUTCONVCELL = 1</code></td>
+<td>0</td>
+<td>另存经对称性识别的惯用晶胞（conv）。</td>
+</tr>
+<tr class="even">
+<td><code>NAMEFMT = sample</code></td>
+<td>—</td>
+<td>旧格式模板，读取成功。当前正常结构导出由内置命名器生成文件名，设此项不会改导出名。</td>
+</tr>
+<tr class="odd">
+<td><code>TITLEFMT = sample</code></td>
+<td>—</td>
+<td>旧标题模板，读取成功。当前常规导出标题由内置流程生成。</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rg2-group-9"></a></p>
+<h3 id="诊断与旧输入兼容">诊断与旧输入兼容</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置示例</th>
+<th>默认值</th>
+<th>含义和生效条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ISHOWDETAIL = 1</code></td>
+<td>0</td>
+<td>打印候选被拒等详细过程，排查不出结构时可临时开启。</td>
+</tr>
+<tr class="even">
+<td><code>ISHOWGUI = 1</code></td>
+<td>1</td>
+<td>保留的旧图形开关。当前 Windows 入口用 --gui 或 --no-gui 选择窗口。</td>
+</tr>
+<tr class="odd">
+<td><code>DEBUG_CALCNET_METHOD = 0</code></td>
+<td>0</td>
+<td>成键策略，0 全局最近优先，1 局部最近优先。</td>
+</tr>
+<tr class="even">
+<td><code>DEBUG_LOG_SEARCH_STAT_INFO = 10</code></td>
+<td>10</td>
+<td>打印搜索统计的时间间隔（秒）。</td>
+</tr>
+<tr class="odd">
+<td><code>DEBUG_LOG_RANDSEQ = 100</code></td>
+<td>0</td>
+<td>每 N 次尝试记录随机序列状态；0 关闭。</td>
+</tr>
+<tr class="even">
+<td><code>DEBUG_SAVE_BADBONDSYM = 1</code></td>
+<td>0</td>
+<td>保存成键对称性检查失败时的诊断结构。</td>
+</tr>
+<tr class="odd">
+<td><code>DEBUG_SAVE_BEFORE_RAND = 1</code></td>
+<td>0</td>
+<td>对素材搜索保存扰动前的原始素材快照。</td>
+</tr>
+<tr class="even">
+<td><code>DEBUG_SAVE_BEFORE_RELAX = 1</code></td>
+<td>0</td>
+<td>保存几何弛豫前的随机结构快照。</td>
+</tr>
+<tr class="odd">
+<td><code>DEBUG_SAVE_REDUP = 1</code></td>
+<td>0</td>
+<td>0 正常输出新结构，1 同时保留重复结构，2 只输出重复结构。</td>
+</tr>
+<tr class="even">
+<td><code>DEBUG_SAVE_REDUP_BEFORE_RELAX = 1</code></td>
+<td>0</td>
+<td>为判为重复的候选保存弛豫前快照，供回溯比较。</td>
+</tr>
+<tr class="odd">
+<td><code>DEBUG_SAVE_RELAX_SNAPSHOTS = 2</code></td>
+<td>0</td>
+<td>弛豫轨迹格式位掩码。1 每帧单独 CIF，2 合为一个 CIF，4 合为一个 ARC，可相加。</td>
+</tr>
+<tr class="even">
+<td><code>DEBUG_SAVE_RELAX_SNAPSHOTS_PREC = 0.02</code></td>
+<td>0.02</td>
+<td>保存新快照的坐标差阈值（Å）；负值要求每步存帧。</td>
+</tr>
+<tr class="odd">
+<td><code>DEBUG_CMP_SHOW_MATCH_LIST = 1</code></td>
+<td>0</td>
+<td>点集匹配成功时打印原子对应表。</td>
+</tr>
+<tr class="even">
+<td><code>DEBUG_CMP_DIFFER = 1</code></td>
+<td>0</td>
+<td>旧的两种查重方法不一致诊断开关；当前相等分支提前返回，常规对比不能依赖它生成文件。</td>
+</tr>
+<tr class="odd">
+<td><code>DEBUG_SLIB_CHECKDUP = 1</code></td>
+<td>0</td>
+<td>载入结构库时检查库中已有重复项。</td>
+</tr>
+<tr class="even">
+<td><code>ISCUT = 1</code></td>
+<td>0</td>
+<td>旧切割开关，源码读取和存储该值，当前搜索路径未执行相应切割。</td>
+</tr>
+<tr class="odd">
+<td><code>CUTRANG = 0-1 0-1 0.25-0.75</code></td>
+<td>0-1 × 3</td>
+<td>ISCUT 原设计的三个晶格方向分数坐标范围，当前仅解析。</td>
+</tr>
+<tr class="even">
+<td><code>ISLCREPU = 1</code></td>
+<td>—</td>
+<td>已弃用，读取后告警并忽略。新配置省略。</td>
+</tr>
+<tr class="odd">
+<td><code>LCREPRANGE = 1</code></td>
+<td>—</td>
+<td>已弃用，读取后告警并忽略。</td>
+</tr>
+<tr class="even">
+<td><code>CMPPREC = 0.2</code></td>
+<td>—</td>
+<td>已移除，读取即报错。按用途改用 COORDSORTPREC、COORDCMPPREC、COORDMATCHPREC。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="命令行选项">命令行选项</h2>
+<table>
+<thead>
+<tr class="header">
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-p, --config FILE</code></td>
+<td>配置文件，搜索默认 para.ini。</td>
+</tr>
+<tr class="even">
+<td><code>-w, --workflow FILE</code></td>
+<td>覆盖输入文件中的流程。</td>
+</tr>
+<tr class="odd">
+<td><code>--set "KEY VALUE"</code></td>
+<td>覆盖一个参数，可重复写。</td>
+</tr>
+<tr class="even">
+<td><code>--seed N</code></td>
+<td>固定种子，1–2147483647。</td>
+</tr>
+<tr class="odd">
+<td><code>--limit N</code></td>
+<td>限制尝试次数，N≥1，同时把计数模式设为 0。</td>
+</tr>
+<tr class="even">
+<td><code>--validate</code></td>
+<td>读取输入并预检，跳过流程执行。</td>
+</tr>
+<tr class="odd">
+<td><code>--plan</code></td>
+<td>在预检基础上显示流程、输出目录和限制。</td>
+</tr>
+<tr class="even">
+<td><code>--report FILE</code></td>
+<td>写 JSON 运行报告，路径相对工作目录。</td>
+</tr>
+<tr class="odd">
+<td><code>--trace</code></td>
+<td>逐条打印流程命令及源文件位置。</td>
+</tr>
+<tr class="even">
+<td><code>--cwd DIR</code></td>
+<td>先切换工作目录，再读取配置。</td>
+</tr>
+<tr class="odd">
+<td><code>-c "COMMANDS"</code></td>
+<td>执行引擎命令，分号分隔，遇失败即停。</td>
+</tr>
+<tr class="even">
+<td><code>-t</code></td>
+<td>进入交互命令行，输入 help 查看命令。</td>
+</tr>
+<tr class="odd">
+<td><code>-g, --gui</code></td>
+<td>打开 Windows 原生窗口。</td>
+</tr>
+<tr class="even">
+<td><code>--open FILE</code></td>
+<td>在 Windows 原生窗口打开结构。</td>
+</tr>
+<tr class="odd">
+<td><code>-ng, --no-gui</code></td>
+<td>使用命令行。</td>
+</tr>
+<tr class="even">
+<td><code>-s, --quiet</code></td>
+<td>隐藏一般输出，保留错误消息。</td>
+</tr>
+<tr class="odd">
+<td><code>-v, --version</code></td>
+<td>显示内核版本和作者声明。</td>
+</tr>
+<tr class="even">
+<td><code>-h, --help</code></td>
+<td>显示命令行帮助。</td>
+</tr>
+</tbody>
+</table>
+<p>检查顺序可用 <code>rg2 -p para.ini --plan</code> 查看。参数行为以本仓库发行源码的 <code>src/frontend/Input.cpp</code>、<code>src/AtomNet/AtomNet_Settings.cpp</code>、<code>AtomNet_DatStruct.cpp</code>、<code>AtomNet_Optimize.cpp</code> 及相应模块为准。<a href="https://github.com/chaoyuHe-1987/crystal-rg2/blob/v2.1.0-rc2.2/RG2-v2.1.0-rc2-GitHub-source.zip">发行源码</a> · <a href="https://www.crystal-rg2.cn/11.html">官网 MoSi₂N₄ 输入</a></p>
 <h2 id="原生窗口与自定义流程">原生窗口与自定义流程</h2>
-<p>Windows 双击 <code>rg2.exe</code>
-看金刚石。右键拖动旋转，滚轮缩放，空格复位，J 开始或停止搜索，S
-搜索一步，H 显示帮助，F2
-输入命令。在“文件”菜单中可以载入结构或另开一个参数项目。Linux
-版提供同一搜索方法的命令行入口，结果可用支持 CIF/VASP
-的晶体查看器打开。</p>
-<p>离线打开 <code>tools/workflow-builder.html</code>，载入算例，编辑
-<code>[init]</code>、<code>[search]</code>、<code>[finalize]</code>。可依次设置
-<code>randnet → checkcell → link → checknet → relax → accept</code>。阶段筛选失败会跳到下一个候选；输入或文件错误会中止运行。把
-accept 放在每轮的最后。导出的输入包用于 RG2 命令行。</p>
-<p>如需从已有晶体提取每类中心的邻居组合，可启动
-<code>tools/bond-studio/run.bat</code>（Linux 用
-<code>bash tools/bond-studio/run.sh</code>）。这个可选工具需要 Python
-3.11+，首次安装依赖需联网。导入 CIF、VASP 或
-RES，选择按元素、配位或非等价位点分类，核对目标值后导出 para.ini。</p>
+<p>Windows 双击 <code>rg2.exe</code> 看金刚石。右键拖动旋转，滚轮缩放，空格复位，J 开始或停止搜索，S 搜索一步，H 显示帮助，F2 输入命令。在“文件”菜单中可以载入结构或另开一个参数项目。Linux 版提供同一搜索方法的命令行入口，结果可用支持 CIF/VASP 的晶体查看器打开。</p>
+<p>离线打开 <code>tools/workflow-builder.html</code>，载入算例，编辑 <code>[init]</code>、<code>[search]</code>、<code>[finalize]</code>。可依次设置 <code>randnet → checkcell → link → checknet → relax → accept</code>。阶段筛选失败会跳到下一个候选；输入或文件错误会中止运行。把 accept 放在每轮的最后。导出的输入包用于 RG2 命令行。</p>
+<p>如需从已有晶体提取每类中心的邻居组合，可启动 <code>tools/bond-studio/run.bat</code>（Linux 用 <code>bash tools/bond-studio/run.sh</code>）。这个可选工具需要 Python 3.11+，首次安装依赖需联网。导入 CIF、VASP 或 RES，选择按元素、配位或非等价位点分类，核对目标值后导出 para.ini。</p>
 <h2 id="官网算例与配套练习">官网算例与配套练习</h2>
 <table>
 <thead>
@@ -187,103 +971,82 @@ RES，选择按元素、配位或非等价位点分类，核对目标值后导�
 <tbody>
 <tr class="odd">
 <td><code>replay</code> · 金刚石安装自检</td>
-<td>连续读取同一份八原子金刚石。新目录应得到
-attempts=2、found=2、new=1，第二次读取检验查重。</td>
+<td>连续读取同一份八原子金刚石。新目录应得到 attempts=2、found=2、new=1，第二次读取检验查重。</td>
 <td>配套练习</td>
 </tr>
 <tr class="even">
 <td><code>bn-212</code> · 212 号空间群 BN 随机搜索</td>
-<td>要求 B∶N 为 1∶1，B 周围有三个 N，N 周围有三个 B。查看 out/
-中通过筛选的 CIF 或 VASP 结构。</td>
+<td>要求 B∶N 为 1∶1，B 周围有三个 N，N 周围有三个 B。查看 out/ 中通过筛选的 CIF 或 VASP 结构。</td>
 <td>配套练习</td>
 </tr>
 <tr class="odd">
 <td><code>diamond</code> · 四配位碳随机搜索</td>
-<td>每个 C 连接四个 C，目标角 109.4712°、键长 1.54447
-Å。将搜索所得网络与附带的金刚石参照比较。</td>
+<td>每个 C 连接四个 C，目标角 109.4712°、键长 1.54447 Å。将搜索所得网络与附带的金刚石参照比较。</td>
 <td>配套练习</td>
 </tr>
 <tr class="even">
 <td><code>graphene</code> · 二维石墨烯网络</td>
-<td>在 80 个层群中搜索平面三配位碳网络，目标角 120°。可缩小 GID
-观察群范围对采样的影响。</td>
+<td>在 80 个层群中搜索平面三配位碳网络，目标角 120°。可缩小 GID 观察群范围对采样的影响。</td>
 <td><a href="https://www.crystal-rg2.cn/21.html">21</a></td>
 </tr>
 <tr class="odd">
 <td><code>carbon-sp2</code> · 三维全 sp² 碳</td>
-<td>官网算例取三配位、120°、1.46 Å；可与目标键长 1.426 Å
-的平面石墨烯案例对照。</td>
+<td>官网算例取三配位、120°、1.46 Å；可与目标键长 1.426 Å 的平面石墨烯案例对照。</td>
 <td><a href="https://www.crystal-rg2.cn/12.html">12</a></td>
 </tr>
 <tr class="even">
 <td><code>carbon-sp3</code> · 三维全 sp³ 碳</td>
-<td>在第 75–230 号空间群用四配位、109°、1.54 Å
-搜索。可与较小的金刚石搜索范围对照。</td>
+<td>在第 75–230 号空间群用四配位、109°、1.54 Å 搜索。可与较小的金刚石搜索范围对照。</td>
 <td><a href="https://www.crystal-rg2.cn/19.html">19</a></td>
 </tr>
 <tr class="odd">
 <td><code>mixed-23</code> · 三四配位混合碳</td>
-<td>两类碳比例为 2∶3。sp² 位点连接三个 sp³，sp³ 位点各连两个 sp² 和
-sp³。交叉键长 1.50 Å 为示例值，可按参照结构校准。</td>
+<td>两类碳比例为 2∶3。sp² 位点连接三个 sp³，sp³ 位点各连两个 sp² 和 sp³。交叉键长 1.50 Å 为示例值，可按参照结构校准。</td>
 <td>配套练习</td>
 </tr>
 <tr class="even">
 <td><code>boron-nitride</code> · 广域三维 BN</td>
-<td>保留 B/N 交替三配位，在第 75–230 号空间群搜索，与限制在 212
-号群时的筛选计数比较。</td>
+<td>保留 B/N 交替三配位，在第 75–230 号空间群搜索，与限制在 212 号群时的筛选计数比较。</td>
 <td><a href="https://www.crystal-rg2.cn/20.html">20</a></td>
 </tr>
 <tr class="odd">
 <td><code>carbon-nitride</code> · 二维石墨相氮化碳</td>
-<td>允许 N 有两配位、三配位两种环境，C 为三配位。若只研究 C₃N₄，可启用
-ANUMRAT = 3 4。</td>
+<td>允许 N 有两配位、三配位两种环境，C 为三配位。若只研究 C₃N₄，可启用 ANUMRAT = 3 4。</td>
 <td><a href="https://www.crystal-rg2.cn/23.html">23</a></td>
 </tr>
 <tr class="even">
 <td><code>phosphorene</code> · 二维层状磷烯</td>
-<td>允许有限层厚，设置三个 P 近邻、109°、2.2
-Å，可检查候选结构中的面外起伏。</td>
+<td>允许有限层厚，设置三个 P 近邻、109°、2.2 Å，可检查候选结构中的面外起伏。</td>
 <td><a href="https://www.crystal-rg2.cn/24.html">24</a></td>
 </tr>
 <tr class="odd">
 <td><code>silicon-phosphorus</code> · 二维硅磷网络</td>
-<td>每条 BONDS 给出一种完整的 Si 或 P 局域环境。一次只调整一条规则，比较
-networks 计数。</td>
+<td>每条 BONDS 给出一种完整的 Si 或 P 局域环境。一次只调整一条规则，比较 networks 计数。</td>
 <td><a href="https://www.crystal-rg2.cn/22.html">22</a></td>
 </tr>
 <tr class="even">
 <td><code>germanium-phosphorus</code> · 二维锗磷网络</td>
-<td>由 Si–P 配位模式扩展而来，Ge
-相关键长使用内核默认值。定量研究应先校准 Ge–Ge 与 Ge–P 目标。</td>
+<td>由 Si–P 配位模式扩展而来，Ge 相关键长使用内核默认值。定量研究应先校准 Ge–Ge 与 Ge–P 目标。</td>
 <td><a href="https://www.crystal-rg2.cn/22.html">22</a></td>
 </tr>
 <tr class="odd">
 <td><code>mosi2n4</code> · 二维 Mo–Si–N 层</td>
-<td>将两类氮分别标记为 N4、N3，设置四配位 Si、六配位
-Mo，检查导出后两类氮是否均映射为 N。</td>
+<td>将两类氮分别标记为 N4、N3，设置四配位 Si、六配位 Mo，检查导出后两类氮是否均映射为 N。</td>
 <td><a href="https://www.crystal-rg2.cn/11.html">11</a></td>
 </tr>
 <tr class="even">
 <td><code>graphyne</code> · 石墨烯键上插入原子</td>
-<td>载入石墨烯，放大晶格、沿键插入碳原子，再切换成键规则、优化并输出。可在
-graphyne.rgflow 中逐步查看。</td>
+<td>载入石墨烯，放大晶格、沿键插入碳原子，再切换成键规则、优化并输出。可在 graphyne.rgflow 中逐步查看。</td>
 <td>配套练习</td>
 </tr>
 <tr class="odd">
 <td><code>batch</code> · 批量处理已有结构</td>
-<td>从 input/ 读取随包的金刚石。已读取的文件会移到
-processed/；加入自己的结构时请使用副本。</td>
+<td>从 input/ 读取随包的金刚石。已读取的文件会移到 processed/；加入自己的结构时请使用副本。</td>
 <td>配套练习</td>
 </tr>
 </tbody>
 </table>
-<p>官网的 8 个案例页在下表全部列出。Si/Ge–P
-同页介绍两种体系，这里各有一个入口。Ge
-相关键长采用默认值，定量研究前应校准。MoSi₂N₄ 使用元素符号
-Mo，按官网成键表设置 Si 四配位、Mo
-六配位。参数行与网页叙述有差异时，BN（1.45 Å）、三维 sp² 碳（1.46
-Å）、磷烯（109°）沿用网页参数行。C–N
-模板默认允许组分变化。官网“结构相变及路径”和“边缘-表面-界面重构”两栏目前标为等待更新。</p>
+<p>官网的 8 个案例页在下表全部列出。Si/Ge–P 同页介绍两种体系，这里各有一个入口。Ge 相关键长采用默认值，定量研究前应校准。MoSi₂N₄ 使用元素符号 Mo，按官网成键表设置 Si 四配位、Mo 六配位。参数行与网页叙述有差异时，BN（1.45 Å）、三维 sp² 碳（1.46 Å）、磷烯（109°）沿用网页参数行。C–N 模板默认允许组分变化。官网“结构相变及路径”和“边缘-表面-界面重构”两栏目前标为等待更新。</p>
 <h2 id="如何判断一次搜索">如何判断一次搜索</h2>
 <table>
 <thead>
@@ -295,40 +1058,27 @@ Mo，按官网成键表设置 Si 四配位、Mo
 <tbody>
 <tr class="odd">
 <td>attempts 增加，new 仍为 0</td>
-<td>打开 run.json，比较 networks、found、new 以及各阶段
-rejected。先核对两端的配位许可、空间群、组分与晶胞大小，再决定是否扩大尝试预算</td>
+<td>打开 run.json，比较 networks、found、new 以及各阶段 rejected。先核对两端的配位许可、空间群、组分与晶胞大小，再决定是否扩大尝试预算</td>
 </tr>
 <tr class="even">
 <td>found 大于 0，new 较少</td>
-<td>通过筛选的结构可能重复。用 slib/
-继续积累结果；需要独立对照时另建空工作目录</td>
+<td>通过筛选的结构可能重复。用 slib/ 继续积累结果；需要独立对照时另建空工作目录</td>
 </tr>
 <tr class="odd">
 <td>找不到流程或参照结构</td>
-<td>保持整个案例目录；检查 INCLUDE、WORKFLOW、load
-的相对路径及文件名大小写</td>
+<td>保持整个案例目录；检查 INCLUDE、WORKFLOW、load 的相对路径及文件名大小写</td>
 </tr>
 <tr class="even">
 <td>Windows 窗口一闪而过</td>
-<td>完整解压到可写目录，在 CMD 运行 First-run.cmd
-读取错误。若自检通过但图形窗口无法打开，检查 OpenGL
-驱动，仍可使用命令行</td>
+<td>完整解压到可写目录，在 CMD 运行 First-run.cmd 读取错误。若自检通过但图形窗口无法打开，检查 OpenGL 驱动，仍可使用命令行</td>
 </tr>
 <tr class="odd">
 <td>Linux 提示权限或格式错误</td>
-<td>在解压目录执行 chmod +x rg2 *.sh；uname -m 应为 x86_64。ARM
-主机需从源码另行编译</td>
+<td>在解压目录执行 chmod +x rg2 *.sh；uname -m 应为 x86_64。ARM 主机需从源码另行编译</td>
 </tr>
 </tbody>
 </table>
 <h2 id="引用与反馈">引用与反馈</h2>
-<p>方法论文：X. Shi, C. He, C. J. Pickard, C. Tang, J. Zhong,
-<em>Physical Review B</em> <strong>97</strong>, 014104 (2018). <a
-href="https://doi.org/10.1103/PhysRevB.97.014104">DOI</a></p>
-<p>程序作者为何朝宇、师习之，湘潭大学。沿用 RG2 原版权声明，见 LICENSE
-与 THIRD_PARTY_NOTICES.md。反馈时附操作系统、RG2 版本、输入文件及
-run.json。<a
-href="https://github.com/chaoyuHe-1987/crystal-rg2">项目主页</a> · <a
-href="https://www.crystal-rg2.cn/">官网</a> · <a
-href="https://github.com/chaoyuHe-1987/crystal-rg2/issues">报告问题</a></p>
+<p>方法论文：X. Shi, C. He, C. J. Pickard, C. Tang, J. Zhong, <em>Physical Review B</em> <strong>97</strong>, 014104 (2018). <a href="https://doi.org/10.1103/PhysRevB.97.014104">DOI</a></p>
+<p>程序作者为何朝宇、师习之，湘潭大学。沿用 RG2 原版权声明，见 LICENSE 与 THIRD_PARTY_NOTICES.md。反馈时附操作系统、RG2 版本、输入文件及 run.json。<a href="https://github.com/chaoyuHe-1987/crystal-rg2">项目主页</a> · <a href="https://www.crystal-rg2.cn/">官网</a> · <a href="https://github.com/chaoyuHe-1987/crystal-rg2/issues">报告问题</a></p>
 </main></html>

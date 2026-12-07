@@ -1,4 +1,4 @@
-RG2 2.1.0-rc2  |  Distribution revision 1
+RG2 2.1.0-rc2  |  Distribution revision 2
 
 Extract the tar.gz into a writable folder. Open a terminal inside the extracted folder and run ./first-run.sh.
 

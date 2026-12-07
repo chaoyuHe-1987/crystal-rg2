@@ -16,12 +16,12 @@
 
 | 平台 | 简体中文 | English | 首次运行 |
 |---|---|---|---|
-| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.1/RG2-2.1.0-rc2.1-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.1/RG2-2.1.0-rc2.1-Windows-x64-en.zip) | `First-run.cmd` |
-| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.1/RG2-2.1.0-rc2.1-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.1/RG2-2.1.0-rc2.1-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
+| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.2/RG2-2.1.0-rc2.2-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.2/RG2-2.1.0-rc2.2-Windows-x64-en.zip) | `First-run.cmd` |
+| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.2/RG2-2.1.0-rc2.2-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.2/RG2-2.1.0-rc2.2-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
 
 金刚石自检会尝试两次、通过两次、只输出一个新结构。Windows 用户还可以双击 `rg2.exe`，按 **J** 开始或停止搜索，用鼠标旋转结构。Linux 版是静态命令行程序，可离线运行。
 
-[中文使用手册](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [版本说明和校验值](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc2.1)
+[完整参数表（含 131 个配置名）](docs/manual.zh-CN.md#完整输入参数表) · [中文使用手册](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [版本说明和校验值](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc2.2)
 
 ## 试一次真正的 BN 随机搜索
 
