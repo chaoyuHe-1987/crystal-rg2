@@ -5,6 +5,8 @@ on:
     paths:
       - 'RG2-v2.1.0-rc2-GitHub-source.zip'
       - '.github/workflows/build.yml'
+      - 'engine-updates/**'
+      - 'distribution/prepare_source.py'
       - 'examples/catalog/**'
       - 'tools/workflow-builder.html'
   workflow_dispatch:
@@ -20,8 +22,7 @@ jobs:
           persist-credentials: false
       - name: Extract source
         run: |
-          mkdir rg2-src
-          unzip -q RG2-v2.1.0-rc2-GitHub-source.zip -d rg2-src
+          python3 distribution/prepare_source.py rg2-src
           test -f rg2-src/CMakeLists.txt
           cp -r examples/catalog rg2-src/examples/
           cp tools/workflow-builder.html rg2-src/tools/
@@ -56,7 +57,8 @@ jobs:
       - name: Extract source
         shell: powershell
         run: |
-          Expand-Archive -LiteralPath 'RG2-v2.1.0-rc2-GitHub-source.zip' -DestinationPath rg2-src
+          python -X utf8 distribution/prepare_source.py rg2-src
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Copy-Item examples/catalog rg2-src/examples -Recurse -Force
           Copy-Item tools/workflow-builder.html rg2-src/tools -Force
           if (!(Test-Path rg2-src/CMakeLists.txt)) { throw 'Unexpected archive layout' }
@@ -100,9 +102,9 @@ jobs:
         shell: powershell
         working-directory: rg2-src
         run: |
-          $zip = Get-Item 'dist/RG2-v2.1.0-rc2-windows-x86_64.zip'
+          $zip = Get-Item 'dist/RG2-v2.1.0-rc3-windows-x86_64.zip'
           Expand-Archive -LiteralPath $zip.FullName -DestinationPath portable-check
-          $package = Get-Item 'portable-check/RG2-v2.1.0-rc2-windows-x86_64'
+          $package = Get-Item 'portable-check/RG2-v2.1.0-rc3-windows-x86_64'
           $exe = Join-Path $package.FullName 'rg2.exe'
           $manifest = Get-Content -Encoding UTF8 (Join-Path $package.FullName 'release-manifest.json') -Raw | ConvertFrom-Json
           foreach ($entry in $manifest.sha256.PSObject.Properties) {
@@ -124,7 +126,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: rg2-windows-x86_64
-          path: rg2-src/dist/RG2-v2.1.0-rc2-windows-x86_64.zip
+          path: rg2-src/dist/RG2-v2.1.0-rc3-windows-x86_64.zip
           if-no-files-found: error
       - name: Preserve test logs
         if: always()

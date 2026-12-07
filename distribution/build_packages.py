@@ -12,8 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "distribution"
-VERSION = "2.1.0-rc2.3"
-CORE = "2.1.0-rc2"
+VERSION = "2.1.0-rc3"
+CORE = VERSION
 
 
 def write(path, text, executable=False):
@@ -132,6 +132,8 @@ def build(src, binary, platform, lang, out):
             copy(ROOT/"docs/gallery/bn-212"/f,stage/"reference/bn-212"/f)
         for name in (["First-run.cmd","Run-example.cmd"] if win else ["first-run.sh","run-example.sh"]):
             write(stage/name,read(data/name),True)
+        launcher = "Run-supercells.cmd" if win else "run-supercells.sh"
+        write(stage/launcher,read(DIST/launcher),True)
         write(stage/"START-HERE.txt",read(data/("start-windows.txt" if win else "start-linux.txt")))
         hashes = {p.relative_to(stage).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.rglob("*")) if p.is_file()}
         write(stage/"manifest.json",json.dumps({"distribution":VERSION,"engine":CORE,"platform":platform,"language":lang,"sha256":hashes},indent=2)+"\n")

@@ -1,4 +1,6 @@
 """Check the archive people download, including the first-run and example launchers."""
+import argparse
+import csv
 import hashlib
 import json
 import os
@@ -15,7 +17,35 @@ def run(command, cwd, **kwargs):
     return subprocess.run(command, cwd=cwd, check=True, timeout=90, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **kwargs)
 
 
-def check(archive, tmp):
+def check_supercells(root, exe, win, dataset):
+    from archive_graphene import archive_graphene
+
+    verifier = Path(__file__).resolve().parents[1] / "engine-updates/tests/verify_supercells.py"
+    launcher = ["cmd", "/d", "/c", "Run-supercells.cmd", "--no-pause"] if win else ["./run-supercells.sh"]
+    run(launcher, root)
+    graphene = root / "examples/graphyne/graphene.vasp"
+    diamond = root / "examples/diamond/diamond.vasp"
+    for kind, parent, folder, expected, raw in [
+        ("graphene", graphene, "graphene-run-1", 181, 761),
+        ("graphene", graphene, "graphene-100", 1627, 8298),
+        ("cubic", diamond, "cubic-8", 65, 390),
+    ]:
+        if folder != "graphene-run-1":
+            options = "-2d 3 -cmin 2 -cmax 100" if kind == "graphene" else "-cmin 1 -cmax 8"
+            args = f"load {parent.relative_to(root).as_posix()}; fscell -unique {options} -o {folder}"
+            run([exe, "--no-gui", "-c", args], root)
+        cells = root / folder
+        with (cells / "cells.tsv").open() as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        assert len(rows) == expected == len(list(cells.glob("*.vasp")))
+        assert sum(int(row["orbit"]) for row in rows) == raw
+        result = run([sys.executable, verifier, kind, cells, parent], root)
+        print(result.stdout.decode("ascii").strip())
+        if dataset is not None and folder == "graphene-100":
+            archive_graphene(cells, parent, verifier, dataset)
+
+
+def check(archive, tmp, dataset=None):
     if archive.suffix == ".zip":
         with zipfile.ZipFile(archive) as z:
             z.extractall(tmp)
@@ -28,7 +58,9 @@ def check(archive, tmp):
     manifest = json.loads((root/"manifest.json").read_text(encoding="utf-8"))
     for path, digest in manifest["sha256"].items():
         assert hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,path
-    run([exe,"--version"],root)
+    assert manifest["engine"] == manifest["distribution"] == "2.1.0-rc3"
+    assert manifest["engine"].encode() in run([exe,"--version"],root).stdout
+    check_supercells(root, exe, win, dataset)
     samples = sorted((root/"examples").glob("*/para.ini"))
     assert len(samples) == 15
     for config in samples:
@@ -60,6 +92,10 @@ def check(archive, tmp):
 
 
 if __name__=="__main__":
-    for entry in sys.argv[1:]:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--graphene-archive", type=Path)
+    parser.add_argument("archives", nargs="+", type=Path)
+    options = parser.parse_args()
+    for index, entry in enumerate(options.archives):
         with tempfile.TemporaryDirectory(prefix="RG2 test ") as directory:
-            check(Path(entry),Path(directory))
+            check(entry, Path(directory), options.graphene_archive if index == 0 else None)

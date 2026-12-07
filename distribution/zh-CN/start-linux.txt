@@ -1,4 +1,4 @@
-RG2 2.1.0-rc2  |  双语发行修订 3
+RG² 2.1.0-rc3
 
 在可写目录解压 tar.gz。在解压后的目录打开终端，运行 ./first-run.sh。
 
@@ -8,3 +8,5 @@ RG2 2.1.0-rc2  |  双语发行修订 3
   ./run-example.sh --list
 
 每次运行生成独立的 runs 子目录，内含 para.ini、run.json、out 和 slib。双击 Manual.html 查看手册。
+
+运行 ./run-supercells.sh 可一键生成石墨烯 2–30 倍的 181 个非等价超胞。打开 graphene-run-1 查看 VASP 文件与 cells.tsv。

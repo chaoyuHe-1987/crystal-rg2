@@ -1,6 +1,6 @@
 # RG² 晶体结构搜索使用手册
 
-**湘潭大学 · RG2 2.1.0-rc2 · 双语发行修订 3**
+**湘潭大学 · RG2 2.1.0-rc3**
 
 如果已知每个 B 周围应有三个 N，那么有多少种不同的周期连接方式能满足这个条件？RG² 把这类局域成键要求作为搜索输入，用对称性缩小采样范围，给出可进一步计算的晶体结构。
 
@@ -19,8 +19,8 @@
 Linux 解压示例（在下载目录执行）：
 
 ```sh
-tar -xzf RG2-2.1.0-rc2.3-Linux-x86_64-zh-CN.tar.gz
-cd RG2-2.1.0-rc2.3-Linux-x86_64-zh-CN
+tar -xzf RG2-2.1.0-rc3-Linux-x86_64-zh-CN.tar.gz
+cd RG2-2.1.0-rc3-Linux-x86_64-zh-CN
 ./first-run.sh
 ```
 
@@ -336,6 +336,48 @@ BONDANG C_sp3 = 109.4712206
 | `LCREPRANGE = 1` | — | 旧文件因历史重复范围参数发出提示时，可删去这一行。 | 已弃用，读取后告警并忽略。 |
 | `CMPPREC = 0.2` | — | 打开历史参数文件立即报错且指向此项时，按排序、坐标对比或点匹配分别迁移。 | 已移除，读取即报错。按用途改用 COORDSORTPREC、COORDCMPPREC、COORDMATCHPREC。 |
 
+## 枚举非等价超胞
+
+**快速上手**　完整解压到可写目录。Windows x64 双击 `Run-supercells.cmd`。Linux x86-64 在解压目录执行 `./run-supercells.sh`。程序读取随包的双原子石墨烯母胞，把面积 2–30 倍的 181 个非等价超胞分别写成 VASP 文件。输出目录中 `cells.tsv` 可用 Excel 打开。再次运行示例时会新建目录。
+
+### 在你自己的结构上使用
+
+把结构复制到解压目录并取名 `parent.vasp`。Windows PowerShell 使用
+
+```powershell
+.\rg2.exe --no-gui -c "load parent.vasp; fscell -unique -2d 3 -cmin 2 -cmax 100 -o my-cells"
+```
+
+Linux 用 `./rg2` 代替 `.\rg2.exe`。要枚举三维超胞，去掉 `-2d 3`。随包的 `diamond.vasp` 是八原子金刚石常规胞，可试 `load examples/diamond/diamond.vasp; fscell -unique -cmin 1 -cmax 8 -o cubic`。在Windows 图形窗口也可以先载入母胞，再按 F2 输入 `fscell -unique -2d 3 -cmin 2 -cmax 30 -o cells`。
+
+| 选项 | 含义 |
+|---|---|
+| `-cmin N`、`-cmax N` | 整数倍率闭区间，最小值默认 1，须给出最大值。二维按面积，三维按体积，均相对于输入晶胞。 |
+| `-2d 3` | 以 c 为真空轴，只扩 ab 面。1、2 分别固定 a、b；省略按三维处理。 |
+| `-o path` | 新建结果目录，父目录须存在。已有同名目录时报错，以保留先前结果。默认 unique-supercells。 |
+| `-l 1` | 只生成矩阵、轨道大小和原子数清单。省略或填 0 会为每类写一个 POSCAR 格式的 .vasp。 |
+| `-tol x` | 母结构对称性识别的 spglib 精度，默认 0.0001。对于实验坐标或微小形变，要核对输出的空间群与保留的旋转数。 |
+| `-g 0` | 仅合并同一子晶格的不同基矢写法，保留不同方向。不设本项时，按含有元素和坐标的母结构的实际对称性进一步合并。 |
+| `-h` | 显示此命令的参数；原版 fscell 的晶系、晶格长度、矩阵深度等选项属于另一种枚举模式。 |
+
+### “非等价”按什么判
+
+令 A 的三列为输入母胞的三个矢量，M 为整数扩胞矩阵。若 M₂ = R M₁ U，则两超胞等价。其中 R 是母结构在分数坐标下的点群操作，U 是行列式为 ±1 的整数换基。二维还须保留指定平面与真空轴。空间群操作的平移部分可改变原点，子晶格的判定只使用线性部分。程序用原始输入基底和原子类型找对称性，不先改为原胞。一个 N 倍超胞含母胞原子数的 N 倍。
+
+先按指数生成列 Hermite 标准形，每个子晶格恰好出现一次。然后让母结构点群作用于每个代表，将得到的整数矩阵化回标准形；同一轨道只写一个文件。搜索按指数直接进行，无需指定 9 个矩阵元的扫描深度。
+
+所有候选均由同一母结构周期复制。这里枚举的是可用于替换、染色、缺陷或后续弛豫的不同平移子晶格。具体原子排布或着色的去重是下一项研究操作。由大常规胞输入得到的指数始终相对于该常规胞；要按原始平移格子枚举，可先准备相应原胞。二维输出使用较短的面内基矢，三维输出保留 HNF 基矢。当前输出保存元素、晶格和坐标。做弛豫时请另行指定选择性动力学约束。
+
+### 看懂清单和结构
+
+- `index` 是倍率，`class` 是该倍率内的类别号，`orbit` 是该类包含的不同子晶格数，`atoms` 是超胞原子数。一个倍率下所有 orbit 相加等于该倍率去点群重复前的总数。
+- h11…h33 和 m11…m33 都按行展开。H 是枚举代表在原输入轴序中的矩阵，M 是实际写出结构使用的矩阵，满足 A_super = A_parent M。指定其他真空轴时 H 的三角形顺序随之置换。file 给出对应 VASP 文件名。
+- 石墨烯面积 3 倍有两类，每类均含 6 个原子。`N3-id2.vasp` 是 √3×√3 六角胞，边长 4.26085 Å、夹角 120°。另一类为一般形状。只收六角形会漏掉这一类。
+- 全批成功后生成 `cells.tsv`。若中断或写盘失败，仅有 `partial.tsv` 及已写出的文件。重新计算请使用新目录。
+- 文件名中的类别号与枚举顺序相关。跨程序比较请使用母结构、矩阵和等价判据。
+
+石墨烯 2–100 倍有 8,298 个平移子晶格，按对称性合并后为 1,627 类，其中 37 类可取六角胞。八原子金刚石常规胞三维 1–8 倍得到 65 类，覆盖 390 个子晶格。原有的 `scell 3 2 1` 仍可用于指定三个方向的复制倍数。
+
 ## 命令行选项
 
 | 选项 | 作用 |
@@ -359,7 +401,7 @@ BONDANG C_sp3 = 109.4712206
 | `-v, --version` | 显示内核版本和作者声明。 |
 | `-h, --help` | 显示命令行帮助。 |
 
-检查顺序可用 `rg2 -p para.ini --plan` 查看。参数行为以本仓库发行源码的 `src/frontend/Input.cpp`、`src/AtomNet/AtomNet_Settings.cpp`、`AtomNet_DatStruct.cpp`、`AtomNet_Optimize.cpp` 及相应模块为准。[发行源码](https://github.com/chaoyuHe-1987/crystal-rg2/blob/v2.1.0-rc2.3/RG2-v2.1.0-rc2-GitHub-source.zip) · [官网 MoSi₂N₄ 输入](https://www.crystal-rg2.cn/11.html)
+检查顺序可用 `rg2 -p para.ini --plan` 查看。参数行为以本仓库发行源码的 `src/frontend/Input.cpp`、`src/AtomNet/AtomNet_Settings.cpp`、`AtomNet_DatStruct.cpp`、`AtomNet_Optimize.cpp` 及相应模块为准。[发行源码](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-v2.1.0-rc3-source.zip) · [官网 MoSi₂N₄ 输入](https://www.crystal-rg2.cn/11.html)
 
 ## 原生窗口与自定义流程
 

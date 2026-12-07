@@ -1,12 +1,12 @@
 name: Build and publish the bilingual RG2 distribution
 on:
   push:
-    branches: [release/rg2-2.1.0-rc2.3]
+    branches: [release/rg2-2.1.0-rc3]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: rg2-bilingual-rc2-3
+  group: rg2-bilingual-rc3
   cancel-in-progress: false
 jobs:
   build:
@@ -27,7 +27,7 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: |
-          unzip -q RG2-v2.1.0-rc2-GitHub-source.zip -d engine
+          python distribution/prepare_source.py engine
           python distribution/check_manual.py engine
           chmod +x engine/cmake/zig-*
           if [[ "$TARGET" == windows-en ]]; then
@@ -49,7 +49,8 @@ jobs:
             for lang in en zh-CN; do
               python distribution/build_packages.py --source engine --binary build/rg2 --platform Linux-x86_64 --lang "$lang" --output dist
             done
-            python distribution/check_package.py dist/*.tar.gz
+            python distribution/check_package.py --graphene-archive dist/Graphene-2-100-inequivalent-VASP.zip dist/*.tar.gz
+            python engine/tools/package_release.py --source --output dist
           else
             cmake -S engine -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/engine/cmake/windows-zig.cmake" -DRG2_BUILD_SHARED=OFF -DRG2_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release
             cmake --build build --parallel 3
@@ -88,7 +89,7 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
   publish:
-    if: github.ref == 'refs/heads/release/rg2-2.1.0-rc2.3' && github.repository == 'chaoyuHe-1987/crystal-rg2'
+    if: github.ref == 'refs/heads/release/rg2-2.1.0-rc3' && github.repository == 'chaoyuHe-1987/crystal-rg2'
     needs: [windows-check]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -106,12 +107,12 @@ jobs:
       - name: Create the release after both systems pass
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v2.1.0-rc2.3
+          TAG: v2.1.0-rc3
         run: |
           python distribution/standalone_manuals.py dist
           cd dist
-          files=(RG2-*.zip RG2-*.tar.gz)
+          files=(RG2-*-Windows-x64-*.zip RG2-*-Linux-x86_64-*.tar.gz)
           test "${#files[@]}" = 4
-          files+=(RG2-Manual-en.html RG2-Manual-zh-CN.html)
+          files+=(RG2-v2.1.0-rc3-source.zip Graphene-2-100-inequivalent-VASP.zip RG2-Manual-en.html RG2-Manual-zh-CN.html)
           sha256sum "${files[@]}" > SHA256SUMS.txt
-          gh release create "$TAG" "${files[@]}" SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title 'RG² 2.1.0-rc2.3 · Windows & Linux · 中文 / English' --notes-file ../distribution/release-notes.md
+          gh release create "$TAG" "${files[@]}" SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title 'RG² 2.1.0-rc3 · Windows & Linux · 中文 / English' --notes-file ../distribution/release-notes.md

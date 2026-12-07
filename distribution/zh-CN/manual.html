@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RG² 晶体结构搜索使用手册</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf6;color:#203b40;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1000px;margin:auto;padding:24px clamp(15px,4vw,52px) 65px}h1{font-size:clamp(1.9rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.14;margin:35px 0 8px}h2{margin:2.3em 0 .6em;border-top:2px solid #51817c;padding-top:18px;font-size:1.55rem}p{margin:.8em 0}a{color:#176660;text-underline-offset:3px}nav{display:flex;gap:.35em 1.2em;flex-wrap:wrap;padding:.75em 0;border-bottom:1px solid #b3c5bf;font-size:.88em}table{border-collapse:collapse;background:white;width:100%;display:block;overflow-x:auto;font-size:.93em}td,th{text-align:left;vertical-align:top;padding:9px 13px;border:1px solid #d0dcd5}th{background:#e8eee7}code{font-family:Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;padding:15px;color:#e4f3ea;background:#183b43;border-radius:6px}img{max-width:100%}figure{margin:1em 0}figcaption{font-size:.83em;color:#526866}@media print{nav{display:none}body{background:white;font-size:11pt}table{display:table}pre{white-space:pre-wrap;color:black;background:#eee}h2{break-after:avoid}tr{break-inside:avoid}}</style><main><h1>RG² 晶体结构搜索使用手册</h1><nav><a href="#安装与第一次运行">安装与第一次运行</a><a href="#从成键设想到第一个候选">从成键设想到第一个候选</a><a href="#跑自己的体系">跑自己的体系</a><a href="#按研究任务选择参数">按研究任务选择参数</a><a href="#完整输入参数表">完整输入参数表</a><a href="#命令行选项">命令行选项</a><a href="#原生窗口与自定义流程">原生窗口与自定义流程</a><a href="#官网算例与配套练习">官网算例与配套练习</a><a href="#如何判断一次搜索">如何判断一次搜索</a><a href="#引用与反馈">引用与反馈</a></nav>
-<p><strong>湘潭大学 · RG2 2.1.0-rc2 · 双语发行修订 3</strong></p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RG² 晶体结构搜索使用手册</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf6;color:#203b40;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1000px;margin:auto;padding:24px clamp(15px,4vw,52px) 65px}h1{font-size:clamp(1.9rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.14;margin:35px 0 8px}h2{margin:2.3em 0 .6em;border-top:2px solid #51817c;padding-top:18px;font-size:1.55rem}p{margin:.8em 0}a{color:#176660;text-underline-offset:3px}nav{display:flex;gap:.35em 1.2em;flex-wrap:wrap;padding:.75em 0;border-bottom:1px solid #b3c5bf;font-size:.88em}table{border-collapse:collapse;background:white;width:100%;display:block;overflow-x:auto;font-size:.93em}td,th{text-align:left;vertical-align:top;padding:9px 13px;border:1px solid #d0dcd5}th{background:#e8eee7}code{font-family:Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;padding:15px;color:#e4f3ea;background:#183b43;border-radius:6px}img{max-width:100%}figure{margin:1em 0}figcaption{font-size:.83em;color:#526866}@media print{nav{display:none}body{background:white;font-size:11pt}table{display:table}pre{white-space:pre-wrap;color:black;background:#eee}h2{break-after:avoid}tr{break-inside:avoid}}</style><main><h1>RG² 晶体结构搜索使用手册</h1><nav><a href="#安装与第一次运行">安装与第一次运行</a><a href="#从成键设想到第一个候选">从成键设想到第一个候选</a><a href="#跑自己的体系">跑自己的体系</a><a href="#按研究任务选择参数">按研究任务选择参数</a><a href="#完整输入参数表">完整输入参数表</a><a href="#枚举非等价超胞">枚举非等价超胞</a><a href="#命令行选项">命令行选项</a><a href="#原生窗口与自定义流程">原生窗口与自定义流程</a><a href="#官网算例与配套练习">官网算例与配套练习</a><a href="#如何判断一次搜索">如何判断一次搜索</a><a href="#引用与反馈">引用与反馈</a></nav>
+<p><strong>湘潭大学 · RG2 2.1.0-rc3</strong></p>
 <p>如果已知每个 B 周围应有三个 N，那么有多少种不同的周期连接方式能满足这个条件？RG² 把这类局域成键要求作为搜索输入，用对称性缩小采样范围，给出可进一步计算的晶体结构。</p>
 <p><a href="#按研究任务选择参数">按研究任务选参数</a> · <a href="#完整输入参数表">完整输入参数表</a> · <a href="#命令行选项">命令行选项</a></p>
 <h2 id="安装与第一次运行">安装与第一次运行</h2>
@@ -35,8 +35,8 @@
 </tbody>
 </table>
 <p>Linux 解压示例（在下载目录执行）：</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> RG2-2.1.0-rc2.3-Linux-x86_64-zh-CN.tar.gz</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> RG2-2.1.0-rc2.3-Linux-x86_64-zh-CN</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> RG2-2.1.0-rc3-Linux-x86_64-zh-CN.tar.gz</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> RG2-2.1.0-rc3-Linux-x86_64-zh-CN</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./first-run.sh</span></span></code></pre></div>
 <p>安装自检会两次读取同一个八原子金刚石。末尾应有 <code>attempts=2, … found=2, new=1</code>。打开本次 <code>runs/replay-…/out/</code> 的 CIF 或 VASP 即可查看晶胞。每次启动器都会复制输入到新的工作目录，已有计算的结果可以保留。</p>
 <h2 id="从成键设想到第一个候选">从成键设想到第一个候选</h2>
@@ -1101,6 +1101,63 @@
 </tr>
 </tbody>
 </table>
+<h2 id="枚举非等价超胞">枚举非等价超胞</h2>
+<p><strong>快速上手</strong>　完整解压到可写目录。Windows x64 双击 <code>Run-supercells.cmd</code>。Linux x86-64 在解压目录执行 <code>./run-supercells.sh</code>。程序读取随包的双原子石墨烯母胞，把面积 2–30 倍的 181 个非等价超胞分别写成 VASP 文件。输出目录中 <code>cells.tsv</code> 可用 Excel 打开。再次运行示例时会新建目录。</p>
+<h3 id="在你自己的结构上使用">在你自己的结构上使用</h3>
+<p>把结构复制到解压目录并取名 <code>parent.vasp</code>。Windows PowerShell 使用</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\rg2<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-gui <span class="op">-</span>c <span class="st">&quot;load parent.vasp; fscell -unique -2d 3 -cmin 2 -cmax 100 -o my-cells&quot;</span></span></code></pre></div>
+<p>Linux 用 <code>./rg2</code> 代替 <code>.\rg2.exe</code>。要枚举三维超胞，去掉 <code>-2d 3</code>。随包的 <code>diamond.vasp</code> 是八原子金刚石常规胞，可试 <code>load examples/diamond/diamond.vasp; fscell -unique -cmin 1 -cmax 8 -o cubic</code>。在Windows 图形窗口也可以先载入母胞，再按 F2 输入 <code>fscell -unique -2d 3 -cmin 2 -cmax 30 -o cells</code>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>选项</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-cmin N</code>、<code>-cmax N</code></td>
+<td>整数倍率闭区间，最小值默认 1，须给出最大值。二维按面积，三维按体积，均相对于输入晶胞。</td>
+</tr>
+<tr class="even">
+<td><code>-2d 3</code></td>
+<td>以 c 为真空轴，只扩 ab 面。1、2 分别固定 a、b；省略按三维处理。</td>
+</tr>
+<tr class="odd">
+<td><code>-o path</code></td>
+<td>新建结果目录，父目录须存在。已有同名目录时报错，以保留先前结果。默认 unique-supercells。</td>
+</tr>
+<tr class="even">
+<td><code>-l 1</code></td>
+<td>只生成矩阵、轨道大小和原子数清单。省略或填 0 会为每类写一个 POSCAR 格式的 .vasp。</td>
+</tr>
+<tr class="odd">
+<td><code>-tol x</code></td>
+<td>母结构对称性识别的 spglib 精度，默认 0.0001。对于实验坐标或微小形变，要核对输出的空间群与保留的旋转数。</td>
+</tr>
+<tr class="even">
+<td><code>-g 0</code></td>
+<td>仅合并同一子晶格的不同基矢写法，保留不同方向。不设本项时，按含有元素和坐标的母结构的实际对称性进一步合并。</td>
+</tr>
+<tr class="odd">
+<td><code>-h</code></td>
+<td>显示此命令的参数；原版 fscell 的晶系、晶格长度、矩阵深度等选项属于另一种枚举模式。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="非等价按什么判">“非等价”按什么判</h3>
+<p>令 A 的三列为输入母胞的三个矢量，M 为整数扩胞矩阵。若 M₂ = R M₁ U，则两超胞等价。其中 R 是母结构在分数坐标下的点群操作，U 是行列式为 ±1 的整数换基。二维还须保留指定平面与真空轴。空间群操作的平移部分可改变原点，子晶格的判定只使用线性部分。程序用原始输入基底和原子类型找对称性，不先改为原胞。一个 N 倍超胞含母胞原子数的 N 倍。</p>
+<p>先按指数生成列 Hermite 标准形，每个子晶格恰好出现一次。然后让母结构点群作用于每个代表，将得到的整数矩阵化回标准形；同一轨道只写一个文件。搜索按指数直接进行，无需指定 9 个矩阵元的扫描深度。</p>
+<p>所有候选均由同一母结构周期复制。这里枚举的是可用于替换、染色、缺陷或后续弛豫的不同平移子晶格。具体原子排布或着色的去重是下一项研究操作。由大常规胞输入得到的指数始终相对于该常规胞；要按原始平移格子枚举，可先准备相应原胞。二维输出使用较短的面内基矢，三维输出保留 HNF 基矢。当前输出保存元素、晶格和坐标。做弛豫时请另行指定选择性动力学约束。</p>
+<h3 id="看懂清单和结构">看懂清单和结构</h3>
+<ul>
+<li><code>index</code> 是倍率，<code>class</code> 是该倍率内的类别号，<code>orbit</code> 是该类包含的不同子晶格数，<code>atoms</code> 是超胞原子数。一个倍率下所有 orbit 相加等于该倍率去点群重复前的总数。</li>
+<li>h11…h33 和 m11…m33 都按行展开。H 是枚举代表在原输入轴序中的矩阵，M 是实际写出结构使用的矩阵，满足 A_super = A_parent M。指定其他真空轴时 H 的三角形顺序随之置换。file 给出对应 VASP 文件名。</li>
+<li>石墨烯面积 3 倍有两类，每类均含 6 个原子。<code>N3-id2.vasp</code> 是 √3×√3 六角胞，边长 4.26085 Å、夹角 120°。另一类为一般形状。只收六角形会漏掉这一类。</li>
+<li>全批成功后生成 <code>cells.tsv</code>。若中断或写盘失败，仅有 <code>partial.tsv</code> 及已写出的文件。重新计算请使用新目录。</li>
+<li>文件名中的类别号与枚举顺序相关。跨程序比较请使用母结构、矩阵和等价判据。</li>
+</ul>
+<p>石墨烯 2–100 倍有 8,298 个平移子晶格，按对称性合并后为 1,627 类，其中 37 类可取六角胞。八原子金刚石常规胞三维 1–8 倍得到 65 类，覆盖 390 个子晶格。原有的 <code>scell 3 2 1</code> 仍可用于指定三个方向的复制倍数。</p>
 <h2 id="命令行选项">命令行选项</h2>
 <table>
 <thead>
@@ -1184,7 +1241,7 @@
 </tr>
 </tbody>
 </table>
-<p>检查顺序可用 <code>rg2 -p para.ini --plan</code> 查看。参数行为以本仓库发行源码的 <code>src/frontend/Input.cpp</code>、<code>src/AtomNet/AtomNet_Settings.cpp</code>、<code>AtomNet_DatStruct.cpp</code>、<code>AtomNet_Optimize.cpp</code> 及相应模块为准。<a href="https://github.com/chaoyuHe-1987/crystal-rg2/blob/v2.1.0-rc2.3/RG2-v2.1.0-rc2-GitHub-source.zip">发行源码</a> · <a href="https://www.crystal-rg2.cn/11.html">官网 MoSi₂N₄ 输入</a></p>
+<p>检查顺序可用 <code>rg2 -p para.ini --plan</code> 查看。参数行为以本仓库发行源码的 <code>src/frontend/Input.cpp</code>、<code>src/AtomNet/AtomNet_Settings.cpp</code>、<code>AtomNet_DatStruct.cpp</code>、<code>AtomNet_Optimize.cpp</code> 及相应模块为准。<a href="https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-v2.1.0-rc3-source.zip">发行源码</a> · <a href="https://www.crystal-rg2.cn/11.html">官网 MoSi₂N₄ 输入</a></p>
 <h2 id="原生窗口与自定义流程">原生窗口与自定义流程</h2>
 <p>Windows 双击 <code>rg2.exe</code> 看金刚石。右键拖动旋转，滚轮缩放，空格复位，J 开始或停止搜索，S 搜索一步，H 显示帮助，F2 输入命令。在“文件”菜单中可以载入结构或另开一个参数项目。Linux 版提供同一搜索方法的命令行入口，结果可用支持 CIF/VASP 的晶体查看器打开。</p>
 <p>离线打开 <code>tools/workflow-builder.html</code>，载入算例，编辑 <code>[init]</code>、<code>[search]</code>、<code>[finalize]</code>。可依次设置 <code>randnet → checkcell → link → checknet → relax → accept</code>。阶段筛选失败会跳到下一个候选；输入或文件错误会中止运行。把 accept 放在每轮的最后。导出的输入包用于 RG2 命令行。</p>

@@ -16,14 +16,18 @@ Each archive contains the executable, manual and examples in the selected langua
 
 | Platform | 简体中文 | English | First run |
 |---|---|---|---|
-| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Windows-x64-en.zip) | `First-run.cmd` |
-| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
+| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-2.1.0-rc3-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-2.1.0-rc3-Windows-x64-en.zip) | `First-run.cmd` |
+| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-2.1.0-rc3-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-2.1.0-rc3-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
 
 The diamond check reads the same structure twice and exports one new crystal. On Windows, double-click `rg2.exe` and press **J** to start or stop a search. Right-drag to rotate. Linux uses a static CLI that runs offline.
 
-[Full reference for 131 configuration names](docs/manual.en.md#complete-input-parameter-reference) · [Chinese manual](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [Release notes and checksums](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc2.3)
+[Full reference for 131 configuration names](docs/manual.en.md#complete-input-parameter-reference) · [Chinese manual](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [Release notes and checksums](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc3)
 
-Start with [choosing parameters by research task](docs/manual.en.md#choosing-parameters-for-a-research-task), or download the [standalone English manual](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-Manual-en.html) for offline reading.
+Start with [choosing parameters by research task](docs/manual.en.md#choosing-parameters-for-a-research-task), or download the [standalone English manual](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-Manual-en.html) for offline reading.
+
+## Generate inequivalent supercells
+
+Double-click `Run-supercells.cmd` on Windows or run `./run-supercells.sh` on Linux. Two-atom graphene at area indices 2–30 gives 181 classes under the parent symmetry. Open `graphene-run-1/` for one VASP file per class and a `cells.tsv` matrix and atom-count index. Raising the upper index to 100 gives 1,627 classes, including 37 hexagonal cells. [Options and equivalence criterion](docs/manual.en.md#enumerate-inequivalent-supercells) · [Download all 1,627 graphene supercells](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/Graphene-2-100-inequivalent-VASP.zip)
 
 ## Try a random BN search
 
@@ -63,4 +67,4 @@ X. Shi, C. He, C. J. Pickard, C. Tang and J. Zhong, “Stochastic generation of 
 
 Software by Chaoyu He and Xizhi Shi, Xiangtan University. When reporting an issue, include your OS, RG2 version, input and run report. [LICENSE](LICENSE) · [Issues](https://github.com/chaoyuHe-1987/crystal-rg2/issues) · [RG² website](https://www.crystal-rg2.cn/)
 
-For source builds, extract [RG2-v2.1.0-rc2-GitHub-source.zip](RG2-v2.1.0-rc2-GitHub-source.zip) and follow docs/BUILD.md inside. Localized packaging sources live in [distribution](distribution).
+For source builds, extract [RG2-v2.1.0-rc3-source.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-v2.1.0-rc3-source.zip) and follow docs/BUILD.md inside. Localized packaging sources live in [distribution](distribution).

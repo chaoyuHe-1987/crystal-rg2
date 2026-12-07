@@ -16,14 +16,18 @@
 
 | 平台 | 简体中文 | English | 首次运行 |
 |---|---|---|---|
-| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Windows-x64-en.zip) | `First-run.cmd` |
-| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
+| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-2.1.0-rc3-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-2.1.0-rc3-Windows-x64-en.zip) | `First-run.cmd` |
+| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-2.1.0-rc3-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-2.1.0-rc3-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
 
 金刚石自检会尝试两次、通过两次、只输出一个新结构。Windows 用户还可以双击 `rg2.exe`，按 **J** 开始或停止搜索，用鼠标旋转结构。Linux 版是静态命令行程序，可离线运行。
 
-[完整参数表（含 131 个配置名）](docs/manual.zh-CN.md#完整输入参数表) · [中文使用手册](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [版本说明和校验值](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc2.3)
+[完整参数表（含 131 个配置名）](docs/manual.zh-CN.md#完整输入参数表) · [中文使用手册](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [版本说明和校验值](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc3)
 
-在选参数前，可先看 [按研究任务选参数](docs/manual.zh-CN.md#按研究任务选择参数)。只想读手册时可单独下载 [中文离线手册](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-Manual-zh-CN.html)。
+在选参数前，可先看 [按研究任务选参数](docs/manual.zh-CN.md#按研究任务选择参数)。只想读手册时可单独下载 [中文离线手册](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-Manual-zh-CN.html)。
+
+## 一键生成非等价超胞
+
+双击 Windows 的 `Run-supercells.cmd`，或在 Linux 运行 `./run-supercells.sh`。双原子石墨烯从 2 倍扩到 30 倍，按母结构对称性得到 181 类。打开 `graphene-run-1/` 可查看各类的 VASP 文件和记录矩阵、原子数的 `cells.tsv`。将上限改为 100 可得到 1,627 类，其中 37 类可取六角胞。 [参数与等价判据](docs/manual.zh-CN.md#枚举非等价超胞) · [下载全部 1,627 个石墨烯超胞](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/Graphene-2-100-inequivalent-VASP.zip)
 
 ## 试一次真正的 BN 随机搜索
 
@@ -63,4 +67,4 @@ X. Shi, C. He, C. J. Pickard, C. Tang and J. Zhong, “Stochastic generation of 
 
 软件作者为何朝宇、师习之，湘潭大学。反馈问题时请附系统、版本、输入和运行报告。 [LICENSE](LICENSE) · [Issues](https://github.com/chaoyuHe-1987/crystal-rg2/issues) · [RG² website](https://www.crystal-rg2.cn/)
 
-编译者可下载并解压 [RG2-v2.1.0-rc2-GitHub-source.zip](RG2-v2.1.0-rc2-GitHub-source.zip)，按包内 docs/BUILD.md 操作。本次发行的语言文件与构建脚本位于 [distribution](distribution)。
+编译者可下载并解压 [RG2-v2.1.0-rc3-source.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-v2.1.0-rc3-source.zip)，按包内 docs/BUILD.md 操作。本次发行的语言文件与构建脚本位于 [distribution](distribution)。

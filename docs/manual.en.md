@@ -1,6 +1,6 @@
 # RG² crystal structure search
 
-**Xiangtan University · RG2 2.1.0-rc2 · Bilingual distribution revision 3**
+**Xiangtan University · RG2 2.1.0-rc3**
 
 Suppose every B atom must have three N neighbors. How many distinct periodic networks can satisfy that rule? RG² takes local bonding requirements as input, samples structures under crystallographic symmetry and exports candidates for further calculation.
 
@@ -19,8 +19,8 @@ Choose the x86-64 archive for your operating system. Use the ZIP on Windows 10 (
 From your Linux download directory:
 
 ```sh
-tar -xzf RG2-2.1.0-rc2.3-Linux-x86_64-en.tar.gz
-cd RG2-2.1.0-rc2.3-Linux-x86_64-en
+tar -xzf RG2-2.1.0-rc3-Linux-x86_64-en.tar.gz
+cd RG2-2.1.0-rc3-Linux-x86_64-en
 ./first-run.sh
 ```
 
@@ -336,6 +336,28 @@ In this release a type present on several inequivalent sites can appear repeated
 | `LCREPRANGE = 1` | — | Remove this retired range setting when migrating a legacy configuration. | Obsolete. Accepted with a warning and ignored. |
 | `CMPPREC = 0.2` | — | If an older file immediately fails on this line, choose the replacement for sorting, comparison or point matching. | Removed. Produces an input error. Use COORDSORTPREC, COORDCMPPREC or COORDMATCHPREC according to purpose. |
 
+## Enumerate inequivalent supercells
+
+Extract all files. On Windows x64, double-click Run-supercells.cmd. On Linux x86-64 run `./run-supercells.sh`. The sample writes 181 distinct supercells of two-atom graphene for area indices 2–30, with one VASP file per orbit and one cells.tsv manifest.
+
+To process your own structure, copy parent.vasp next to the binary and run
+
+```sh
+./rg2 -c "load parent.vasp; fscell -unique -2d 3 -cmin 2 -cmax 100 -o my-cells"
+```
+
+In PowerShell use `.\rg2.exe --no-gui` in place of `./rg2`. For bulk crystals omit `-2d 3`. For the supplied eight-atom diamond conventional cell try `load examples/diamond/diamond.vasp; fscell -unique -cmin 1 -cmax 8 -o cubic`. Use a new directory for each run. In the Windows viewer, load the parent and press F2 to enter the same fscell command.
+
+The method enumerates column Hermite normal forms by index. Matrices related by M₂ = R M₁ U generate the same orbit. R is an integer operation of the decorated parent’s point group and U is unimodular. In 2D only rotations preserving both the chosen plane and the fixed vacuum axis are used. This counts distinct translation sublattices for later decorations or defects. A repeated, undecorated parent has the same underlying infinite structure in every cell. All indices refer to the provided input cell, including when it is a conventional cell.
+
+- `-cmin` defaults to 1. `-cmax` is required, inclusive. `-2d 1/2/3` fixes a/b/c, respectively.
+- `-tol` selects the spglib parent-symmetry tolerance (default 0.0001). Inspect the detected group and rotation count, especially for distorted structures. With `-g 0`, only changes of supercell basis are removed.
+- `-l 1` writes the manifest only. Otherwise every representative is exported to VASP. `-o` must be a new directory under an existing parent. Completion renames partial.tsv to cells.tsv. This mode supports the options listed in `fscell -unique -h`. Legacy shape/depth filters remain in the original command.
+- The manifest lists index, class, orbit size, atom count, filename and H/M matrices in row-major order. H gives the enumeration basis in the original parent axis order. M is the exported basis, with A_super = A_parent M for lattice vectors as columns. 2D outputs use a shortened in-plane basis. 3D uses HNF. VASP output carries geometry and species. Apply desired selective-dynamics constraints separately.
+- For graphene, index 3 yields two orbits. N3-id2.vasp is the √3×√3 cell, with a=b=4.26085 Å and γ=120°. Restricting output to hexagonal cells would miss the other orbit.
+
+Graphene at area indices 2–100 gives 1,627 orbits covering 8,298 sublattices, including 37 hexagonal representatives. Conventional eight-atom diamond at 3D indices 1–8 gives 65 orbits covering 390 sublattices. Use the existing `scell 3 2 1` to specify repeat counts along individual axes.
+
 ## Command-line options
 
 | Option | Effect |
@@ -359,7 +381,7 @@ In this release a type present on several inequivalent sites can appear repeated
 | `-v, --version` | Show engine version and author declaration. |
 | `-h, --help` | Display command-line help. |
 
-Inspect the actual stages with `rg2 -p para.ini --plan`. The reference follows the release sources in `src/frontend/Input.cpp`, `src/AtomNet/AtomNet_Settings.cpp`, `AtomNet_DatStruct.cpp`, `AtomNet_Optimize.cpp` and the corresponding modules. [Versioned engine source](https://github.com/chaoyuHe-1987/crystal-rg2/blob/v2.1.0-rc2.3/RG2-v2.1.0-rc2-GitHub-source.zip) · [Website MoSi₂N₄ input](https://www.crystal-rg2.cn/11.html)
+Inspect the actual stages with `rg2 -p para.ini --plan`. The reference follows the release sources in `src/frontend/Input.cpp`, `src/AtomNet/AtomNet_Settings.cpp`, `AtomNet_DatStruct.cpp`, `AtomNet_Optimize.cpp` and the corresponding modules. [Versioned engine source](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-v2.1.0-rc3-source.zip) · [Website MoSi₂N₄ input](https://www.crystal-rg2.cn/11.html)
 
 ## Native viewer and workflow tools
 
