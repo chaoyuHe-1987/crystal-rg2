@@ -1,12 +1,12 @@
 name: Build and publish the bilingual RG2 distribution
 on:
   push:
-    branches: [release/rg2-2.1.0-rc2.2]
+    branches: [release/rg2-2.1.0-rc2.3]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: rg2-bilingual-rc2-2
+  group: rg2-bilingual-rc2-3
   cancel-in-progress: false
 jobs:
   build:
@@ -88,7 +88,7 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
   publish:
-    if: github.ref == 'refs/heads/release/rg2-2.1.0-rc2.2' && github.repository == 'chaoyuHe-1987/crystal-rg2'
+    if: github.ref == 'refs/heads/release/rg2-2.1.0-rc2.3' && github.repository == 'chaoyuHe-1987/crystal-rg2'
     needs: [windows-check]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -106,10 +106,12 @@ jobs:
       - name: Create the release after both systems pass
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v2.1.0-rc2.2
+          TAG: v2.1.0-rc2.3
         run: |
+          python distribution/standalone_manuals.py dist
           cd dist
           files=(RG2-*.zip RG2-*.tar.gz)
           test "${#files[@]}" = 4
+          files+=(RG2-Manual-en.html RG2-Manual-zh-CN.html)
           sha256sum "${files[@]}" > SHA256SUMS.txt
-          gh release create "$TAG" "${files[@]}" SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title 'RG² 2.1.0-rc2.2 · Windows & Linux · 中文 / English' --notes-file ../distribution/release-notes.md
+          gh release create "$TAG" "${files[@]}" SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title 'RG² 2.1.0-rc2.3 · Windows & Linux · 中文 / English' --notes-file ../distribution/release-notes.md

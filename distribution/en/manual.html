@@ -1,6 +1,7 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RG² crystal structure search</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf6;color:#203b40;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1000px;margin:auto;padding:24px clamp(15px,4vw,52px) 65px}h1{font-size:clamp(1.9rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.14;margin:35px 0 8px}h2{margin:2.3em 0 .6em;border-top:2px solid #51817c;padding-top:18px;font-size:1.55rem}p{margin:.8em 0}a{color:#176660;text-underline-offset:3px}nav{display:flex;gap:.35em 1.2em;flex-wrap:wrap;padding:.75em 0;border-bottom:1px solid #b3c5bf;font-size:.88em}table{border-collapse:collapse;background:white;width:100%;display:block;overflow-x:auto;font-size:.93em}td,th{text-align:left;vertical-align:top;padding:9px 13px;border:1px solid #d0dcd5}th{background:#e8eee7}code{font-family:Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;padding:15px;color:#e4f3ea;background:#183b43;border-radius:6px}img{max-width:100%}figure{margin:1em 0}figcaption{font-size:.83em;color:#526866}@media print{nav{display:none}body{background:white;font-size:11pt}table{display:table}pre{white-space:pre-wrap;color:black;background:#eee}h2{break-after:avoid}tr{break-inside:avoid}}</style><main><h1>RG² crystal structure search</h1><nav><a href="#install-and-check-your-first-structure">Install and check your first structure</a><a href="#from-a-bonding-rule-to-a-bn-candidate">From a bonding rule to a BN candidate</a><a href="#run-your-own-system">Run your own system</a><a href="#complete-input-parameter-reference">Complete input parameter reference</a><a href="#command-line-options">Command-line options</a><a href="#native-viewer-and-workflow-tools">Native viewer and workflow tools</a><a href="#website-examples-and-practice-runs">Website examples and practice runs</a><a href="#interpret-a-run">Interpret a run</a><a href="#cite-and-contact">Cite and contact</a></nav>
-<p><strong>Xiangtan University · RG2 2.1.0-rc2 · Bilingual distribution revision 2</strong></p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RG² crystal structure search</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf6;color:#203b40;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1000px;margin:auto;padding:24px clamp(15px,4vw,52px) 65px}h1{font-size:clamp(1.9rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.14;margin:35px 0 8px}h2{margin:2.3em 0 .6em;border-top:2px solid #51817c;padding-top:18px;font-size:1.55rem}p{margin:.8em 0}a{color:#176660;text-underline-offset:3px}nav{display:flex;gap:.35em 1.2em;flex-wrap:wrap;padding:.75em 0;border-bottom:1px solid #b3c5bf;font-size:.88em}table{border-collapse:collapse;background:white;width:100%;display:block;overflow-x:auto;font-size:.93em}td,th{text-align:left;vertical-align:top;padding:9px 13px;border:1px solid #d0dcd5}th{background:#e8eee7}code{font-family:Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;padding:15px;color:#e4f3ea;background:#183b43;border-radius:6px}img{max-width:100%}figure{margin:1em 0}figcaption{font-size:.83em;color:#526866}@media print{nav{display:none}body{background:white;font-size:11pt}table{display:table}pre{white-space:pre-wrap;color:black;background:#eee}h2{break-after:avoid}tr{break-inside:avoid}}</style><main><h1>RG² crystal structure search</h1><nav><a href="#install-and-check-your-first-structure">Install and check your first structure</a><a href="#from-a-bonding-rule-to-a-bn-candidate">From a bonding rule to a BN candidate</a><a href="#run-your-own-system">Run your own system</a><a href="#choosing-parameters-for-a-research-task">Choosing parameters for a research task</a><a href="#complete-input-parameter-reference">Complete input parameter reference</a><a href="#command-line-options">Command-line options</a><a href="#native-viewer-and-workflow-tools">Native viewer and workflow tools</a><a href="#website-examples-and-practice-runs">Website examples and practice runs</a><a href="#interpret-a-run">Interpret a run</a><a href="#cite-and-contact">Cite and contact</a></nav>
+<p><strong>Xiangtan University · RG2 2.1.0-rc2 · Bilingual distribution revision 3</strong></p>
 <p>Suppose every B atom must have three N neighbors. How many distinct periodic networks can satisfy that rule? RG² takes local bonding requirements as input, samples structures under crystallographic symmetry and exports candidates for further calculation.</p>
+<p><a href="#choosing-parameters-for-a-research-task">Choose parameters by task</a> · <a href="#complete-input-parameter-reference">Complete input reference</a> · <a href="#command-line-options">Command-line options</a></p>
 <h2 id="install-and-check-your-first-structure">Install and check your first structure</h2>
 <p>Choose the x86-64 archive for your operating system. Use the ZIP on Windows 10 (1903 or later) or Windows 11. Use the tar.gz on x86-64 Linux. Extract the entire archive to a short, writable path. Portable installation requires no administrator privileges. The search engine runs offline. Install updates in a new directory so your existing runs remain accessible.</p>
 <table>
@@ -34,8 +35,8 @@
 </tbody>
 </table>
 <p>From your Linux download directory:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> RG2-2.1.0-rc2.2-Linux-x86_64-en.tar.gz</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> RG2-2.1.0-rc2.2-Linux-x86_64-en</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> RG2-2.1.0-rc2.3-Linux-x86_64-en.tar.gz</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> RG2-2.1.0-rc2.3-Linux-x86_64-en</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./first-run.sh</span></span></code></pre></div>
 <p>The check reads the same eight-atom diamond twice. The final line should contain <code>attempts=2, … found=2, new=1</code>. Open the CIF or VASP file in the new <code>runs/replay-…/out/</code> folder. Each launcher invocation copies the input into a new run folder, which keeps previous results available.</p>
 <h2 id="from-a-bonding-rule-to-a-bn-candidate">From a bonding rule to a BN candidate</h2>
@@ -59,6 +60,94 @@
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./rg2</span> <span class="at">-p</span> para.ini <span class="at">--plan</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./rg2</span> <span class="at">-p</span> para.ini <span class="at">--limit</span> 3000 <span class="at">--report</span> run.json</span></code></pre></div>
 <p>Rerunning in one directory reuses its slib/ library and replaces a report with the same name. Use separate working directories for independent comparisons. Each engine is single-threaded. Give independent processes their own work folders and structure libraries.</p>
+<h2 id="choosing-parameters-for-a-research-task">Choosing parameters for a research task</h2>
+<h3 id="search-for-a-crystal-with-one-coordination-environment">Search for a crystal with one coordination environment</h3>
+<p>Copy the packaged <code>examples/bn-212</code> directory for a 3D BN search. Translate the chemical hypothesis into four decisions.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>BN input</th>
+<th>What to inspect after changing it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Which elements, in what proportion?</td>
+<td><code>AELE = B N</code> and <code>ANUMRAT = 1 1</code></td>
+<td>Count all B and N atoms in the output cell. AELENUM separately controls independent-site counts.</td>
+</tr>
+<tr class="even">
+<td>Which atoms can bond?</td>
+<td><code>BONDS B = N N N</code> and <code>BONDS N = B B B</code></td>
+<td>Each B should have three N neighbors, and each N should have three B neighbors.</td>
+</tr>
+<tr class="odd">
+<td>What geometry is plausible?</td>
+<td><code>BONDLEN B N = 1.45</code> and <code>BONDANG</code> of 120 for both centers</td>
+<td>Inspect lengths and angles in the CIF before adjusting an individual or aggregate tolerance.</td>
+</tr>
+<tr class="even">
+<td>Where and how long should I search?</td>
+<td><code>GID = 212</code> and <code>--limit 3000</code> for a trial</td>
+<td>Compare attempts, networks, found and new in run.json. Record the seed and starting library.</td>
+</tr>
+</tbody>
+</table>
+<p>For diamond-like carbon, use four carbon neighbors, 1.54447 Å and 109.4712°. Changing only the element symbols would still request a three-coordinate network. The packaged <code>diamond</code> example supplies a complete input.</p>
+<h3 id="give-the-same-element-two-different-coordinations">Give the same element two different coordinations</h3>
+<p>Start from <code>mixed-23</code>. Its two populations of carbon sites have an expanded-cell sp²:sp³ ratio of 2:3. Read the neighborhood rules together with the composition.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE C_sp2 </span><span class="ot">=</span><span class="st"> </span><span class="dv">1</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">TYPE C_sp3 </span><span class="ot">=</span><span class="st"> </span><span class="dv">2</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">MAPELE C C_sp2 C_sp3</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">AELE </span><span class="ot">=</span><span class="st"> C_sp2 C_sp3</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">ANUMRAT </span><span class="ot">=</span><span class="st"> 2 3</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDS C_sp2 </span><span class="ot">=</span><span class="st"> C_sp3 C_sp3 C_sp3</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDS C_sp3 </span><span class="ot">=</span><span class="st"> C_sp3 C_sp3 C_sp2 C_sp2</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDANG C_sp2 </span><span class="ot">=</span><span class="st"> </span><span class="dv">120</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="dt">BONDANG C_sp3 </span><span class="ot">=</span><span class="st"> </span><span class="fl">109.4712206</span></span></code></pre></div>
+<p>Cross-type bonds must balance. Two sp² sites supply six bond ends directed toward sp³. Three sp³ sites supply six ends directed toward sp². A 1:1 composition with the same rules would demand different counts at the two ends of the same set of bonds. Longer runs cannot resolve that mismatch. The numeric IDs distinguish the input environments. Both types export as carbon. Calibrate the cross-type length for the intended chemistry.</p>
+<h3 id="search-flat-buckled-or-finite-thickness-layers">Search flat, buckled or finite-thickness layers</h3>
+<ul>
+<li><strong>Graphene</strong>. Start from <code>graphene</code>. Use <code>DIMENSION = 2</code> for layer groups. Put zero in the third LCPARA field for coplanar initial sites, then set the image separation with VACUSIZE.</li>
+<li><strong>Phosphorene</strong>. Start from <code>phosphorene</code>. Give the third LCPARA field a finite thickness, which allows initial out-of-plane coordinates. Specify the three-coordinate phosphorus environment. Use <code>OUTDIMENSION = 2</code> to require an actual two-dimensional connected network.</li>
+<li><strong>MoSi₂N₄</strong>. Start from <code>mosi2n4</code>. Separate three-coordinate N3 from four-coordinate N4. A Mo center has six N4 neighbors and can support several distinct angles. The input −50 sets a soft lower angular bound. Check the final cell size and stoichiometry separately. A case name does not impose composition.</li>
+</ul>
+<h3 id="process-existing-structures-and-remove-duplicates">Process existing structures and remove duplicates</h3>
+<p>Copy the entire <code>batch</code> example. Put <strong>working copies</strong> of input structures in LOADDIR. Use <code>RANDMOD = 6</code> and <code>ISWATCHING = 0</code> to consume a finite queue. Each file moves to OUTORIGDIR immediately after successful reading, before screening. The input copy remains there even if a later check rejects the candidate. The supplied workflow calls <code>relax</code>. To compare original coordinates, remove that command from your own workflow copy while retaining the required linking, validation and export steps.</p>
+<p>Reuse LIBDIR to recognize structures from an earlier run on the same target. To compare parameter sets, give each its own empty library, identical input copies and the same stopping budget. OUTDIR holds exported candidates and LIBDIR stores duplicate records.</p>
+<h3 id="diagnose-the-stage-that-rejects-a-candidate">Diagnose the stage that rejects a candidate</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>First settings to inspect</th>
+<th>How to distinguish causes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Many attempts, few networks</td>
+<td>Both ends of BONDS rules, ANUMRAT, AELENUM, cell size, GID, BONDLENMAX</td>
+<td>Balance bond ends first. Try one symmetry group known to work. Use ISHOWDETAIL for specific rejection messages.</td>
+</tr>
+<tr class="even">
+<td>Networks form but few candidates reach found</td>
+<td>Signed BONDLEN and BONDANG targets, ERRMAX, TOLER, ESECNEARMIN</td>
+<td>Check the reference geometry first. Distinguish a single extreme outlier from many moderate distortions using individual and aggregate limits.</td>
+</tr>
+<tr class="odd">
+<td>found increases but new stays low</td>
+<td>LIBDIR, REPEATCHECK, symmetry and coordinate matching precision</td>
+<td>Run a known structure twice in a clean library. It should be new once and then a duplicate. Inspect the atom mapping for suspected false matches.</td>
+</tr>
+<tr class="even">
+<td>A mode-6 batch ends immediately or keeps waiting</td>
+<td>LOADDIR, OUTORIGDIR, ISWATCHING</td>
+<td>Check for remaining input copies and already moved files. Zero exits when the queue is empty, one waits for additional files.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="complete-input-parameter-reference">Complete input parameter reference</h2>
 <p>Each entry gives an input line, the fresh-process engine default and what uses it. The <strong>131 configuration names</strong> include aliases, reserved fields and rejected legacy spellings. The rows are individual examples. Combine them with compatible dimensions, type declarations, bonding rules and input files. Use your browser’s Find command to look up a name.</p>
 <ul>
@@ -67,6 +156,7 @@
 <li>Explicit relative paths for <code>OUTDIR</code>, <code>OUTORIGDIR</code>, <code>LIBDIR</code>, <code>LOADDIR</code>, <code>SPOINTFILENAME</code>, <code>INCLUDE</code>, <code>WORKFLOW</code> and <code>CUSTOMSEARCHBATPATH</code> start at the declaring file. <code>STRUCTLIBPATH</code> and external symmetry data files use the working directory.</li>
 <li>The main configuration reader accepts <code>ELESUB</code>, <code>GRIDRANDPARA</code>, <code>NAMEFMT</code> and <code>TITLEFMT</code>. Current workflow preflight does not recognize them as workflow <code>set</code> commands. The individual entries identify legacy cutting, naming and per-type angle settings with limited or no runtime effect.</li>
 </ul>
+<p><a href="#rg2-group-1">Elements, sites and bonding rules</a> · <a href="#rg2-group-2">Symmetry, cell and dimensionality</a> · <a href="#rg2-group-3">Bond geometry and acceptance</a> · <a href="#rg2-group-4">Search modes, workflows and stopping</a> · <a href="#rg2-group-5">Seed structures, grids and perturbations</a> · <a href="#rg2-group-6">Geometry relaxation</a> · <a href="#rg2-group-7">Deduplication and symmetry precision</a> · <a href="#rg2-group-8">Files, batch processing and output</a> · <a href="#rg2-group-9">Diagnostics and legacy inputs</a></p>
 <h3 id="reading-the-sign-and-tolerances-in-mosi₂n₄">Reading the sign and tolerances in MoSi₂N₄</h3>
 <p>In the packaged <code>examples/mosi2n4/para.ini</code>, <code>BONDS Mo = N4 N4 N4 N4 N4 N4</code> gives Mo six neighbors of the four-coordinate N type. That makes 15 N–Mo–N angles around one Mo. With <code>BONDANG Mo = -50</code>, acute angles below 50° contribute to the penalty while different angles such as 60°, 90° and 120° can coexist freely in this term. A positive target of 50° would drive all 15 toward 50°. The lower-bound convention also suits searches where only an angular exclusion is known.</p>
 <table>
@@ -98,7 +188,7 @@
 <p>For positive A use <code>abs(θ/A − 1)</code>. For input −A (A&gt;0) use <code>max(0, 1 − θ/A)</code>. Thus 45° incurs a 10% error against −50°. Acceptance depends on the individual ceiling and the RMS limit across the cell. Default relaxation pushes undersized angles upward and gives larger angles zero contribution in that term. Where a definite geometry is intended, planar three-coordinate carbon and tetrahedral four-coordinate carbon can use positive targets of 120° and 109.4712°.</p>
 <p>In the same case, <code>BONDLEN N3 Mo = -2.5</code> and the neighbor rules designate N3–Mo as a forbidden bond. To require an actual 2.5 Å nonbonded clearance as well, add <code>ESECNEARMIN N3 Mo = 2.5</code>. The active fallback for nonbonded clearance multiplies the signed reference length by SECNEARMIN. A negative reference therefore supplies no positive clearance by itself. This illustrates a stricter variant of the website input.</p>
 <p>For bonded atoms the active global length test uses <strong>mean absolute relative error</strong>. The global angle test uses <strong>root-mean-square relative error</strong>. The per-pair length settings <code>EBONDLENERRMAX</code> and <code>EBONDLENTOLER</code> are in Å. Per-type angle tolerance fields are parsed, but angular acceptance uses the two global limits.</p>
-<p><a href="#rg2-group-1">Elements, sites and bonding rules</a> · <a href="#rg2-group-2">Symmetry, cell and dimensionality</a> · <a href="#rg2-group-3">Bond geometry and acceptance</a> · <a href="#rg2-group-4">Search modes, workflows and stopping</a> · <a href="#rg2-group-5">Seed structures, grids and perturbations</a> · <a href="#rg2-group-6">Geometry relaxation</a> · <a href="#rg2-group-7">Deduplication and symmetry precision</a> · <a href="#rg2-group-8">Files, batch processing and output</a> · <a href="#rg2-group-9">Diagnostics and legacy inputs</a></p>
+<p>In this release a type present on several inequivalent sites can appear repeatedly in the length aggregation list. In mixed systems this can affect the relative weight of different bond types. Use pair-specific ceilings and inspect exported coordinates when one bond type is decisive.</p>
 <p><a id="rg2-group-1"></a></p>
 <h3 id="elements-sites-and-bonding-rules">Elements, sites and bonding rules</h3>
 <table>
@@ -106,53 +196,63 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>AELE = B N</code></td>
 <td>—</td>
+<td>At the start of a new search, list exactly the physical or virtual types to generate.</td>
 <td>Types to generate. Their order determines the entries in AELENUM and ANUMRAT. Use chemical symbols for ordinary elements.</td>
 </tr>
 <tr class="even">
 <td><code>TYPE C_sp2 = 111</code></td>
 <td>—</td>
+<td>When three- and four-coordinate carbon need independent geometry targets, give each population a name.</td>
 <td>Name an internal type ID (1–111) before using it. Separate types can give one element distinct angle targets and allowed neighbors.</td>
 </tr>
 <tr class="odd">
 <td><code>MAPELE C C_sp2 C_sp3</code></td>
 <td>identity</td>
+<td>When the search distinguishes C_sp2 and C_sp3 but exported and compared structures should contain carbon.</td>
 <td>Physical output element followed by the virtual types to map before deduplication. A destination of 0 removes the listed types.</td>
 </tr>
 <tr class="even">
 <td><code>AELENUM = 1-2 1-2</code></td>
 <td>0 per type</td>
+<td>Narrow the allowed independent-site counts for a small first search. Widen them if the target needs more inequivalent sites.</td>
 <td>Number of inequivalent sites to add per type, as integers or inclusive ranges. Symmetry can expand one site into several atoms.</td>
 </tr>
 <tr class="odd">
 <td><code>ANUMRAT = 1 1</code></td>
 <td>0 per type</td>
+<td>Set 1 1 for equiatomic BN. Omit it when several stoichiometries are of interest.</td>
 <td>Required composition of the expanded cell. All zeros skip the ratio check. Growth also uses these weights when choosing a type.</td>
 </tr>
 <tr class="even">
 <td><code>BONDS B = N N N</code></td>
 <td>—</td>
+<td>Use when neighbor identities are known. For BN specify both B with three N neighbors and N with three B neighbors.</td>
 <td>One complete neighborhood per line. Repeated symbols count individual neighbors. Repeat the center on another line to allow an alternative. Supply 1–12 neighbors per rule.</td>
 </tr>
 <tr class="odd">
 <td><code>ADDBONDLIST B = N N N</code></td>
 <td>—</td>
+<td>Keep it when reproducing a legacy input. New inputs can use the shorter BONDS spelling.</td>
 <td>Older spelling of BONDS. Choose one spelling per rule.</td>
 </tr>
 <tr class="even">
 <td><code>LINKMAX C = 4</code></td>
 <td>12</td>
+<td>Use when only the coordination limit is known and neighbor species need not be specified.</td>
 <td>Coordination limit (0–12) for a type without explicit neighborhoods. Use BONDS for neighbor identities or alternative complete coordinations.</td>
 </tr>
 <tr class="odd">
 <td><code>ALLOWUNSAT C = 1</code></td>
 <td>0</td>
+<td>Revisit older LINKMAX-only inputs with undercoordination. For new systems enumerate allowed complete neighborhoods.</td>
 <td>Allowed missing neighbors in the legacy LINKMAX mode. Zero requests saturation, positive values allow a deficit, negative means unrestricted by intent. One final check indexes by atom number. Use explicit BONDS alternatives for mixed systems.</td>
 </tr>
 </tbody>
@@ -164,73 +264,87 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>DIMENSION = 2</code></td>
 <td>3</td>
+<td>Use 2 for graphene or phosphorene layer searches and 3 for bulk networks.</td>
 <td>2 selects layer-group generation with vacuum along c. 3 uses space groups. The parser also accepts 1, but the random cell and site generators have no dedicated 1D branch.</td>
 </tr>
 <tr class="even">
 <td><code>GID = 75-230</code></td>
 <td>1</td>
+<td>Start with one group for a known parent symmetry. Widen the range to explore polymorphs.</td>
 <td>Group numbers to sample. Mix single IDs and inclusive ranges. Built-in 3D groups are 1–230 and 2D groups are 1–80.</td>
 </tr>
 <tr class="odd">
 <td><code>LCMATFILE = $layergroup</code></td>
 <td>auto</td>
+<td>Supply this when selecting a particular built-in symmetry family or using custom symmetry operations.</td>
 <td>Select $spacegroup, $layergroup or a symmetry-operations data file. Omission selects the built-in family by dimension.</td>
 </tr>
 <tr class="even">
 <td><code>LCPARA = 3-8 3-8 0 90 90 120</code></td>
 <td>10 10 10 90 90 90</td>
+<td>Choose trial cell dimensions compatible with the bonding lengths and atom budget. Set zero thickness for a flat layer and a finite thickness for buckling.</td>
 <td>Initial a, b, c (Å), α, β, γ (degrees), each fixed or an inclusive range. In 2D, c is material thickness. Use zero for a flat sheet.</td>
 </tr>
 <tr class="odd">
 <td><code>VACUSIZE = 20</code></td>
 <td>12</td>
+<td>Set the image separation for a slab search independently of the material thickness.</td>
 <td>Total vacuum separation in Å added to the layer thickness during 2D generation.</td>
 </tr>
 <tr class="even">
 <td><code>SURFSIZE = 1</code></td>
 <td>1 (low-D)</td>
+<td>Use in a finite-thickness sheet to keep highly coordinated initial sites away from the two surfaces.</td>
 <td>Nonpositive or omitted selects 1 Å in low dimensions. In 2D, sites with maximum coordination above three are sampled inside the two surface margins.</td>
 </tr>
 <tr class="odd">
 <td><code>ISALIGNVACU = 1</code></td>
 <td>1</td>
+<td>Enable for 2D primitive-cell exports that should keep the vacuum along c.</td>
 <td>Reorder a 2D primitive output cell so the layer lies in ab and vacuum follows c.</td>
 </tr>
 <tr class="even">
 <td><code>OUTDIMENSION = 2</code></td>
 <td>-1</td>
+<td>Set 2 when only bonded sheets should survive, even if the starting cell already uses a layer group.</td>
 <td>Filter the periodic rank of the bonded graph. 0/1/2/3 select clusters, chains, layers or 3D nets. −1 skips this filter.</td>
 </tr>
 <tr class="odd">
 <td><code>ATOMNUM = 4-48</code></td>
 <td>1-300</td>
+<td>Use to limit the cost of follow-up calculations by capping the size of the expanded candidate cell.</td>
 <td>Inclusive filter on the total number of atoms in the expanded cell.</td>
 </tr>
 <tr class="even">
 <td><code>ATOMDENS = 5-9</code></td>
 <td>-1</td>
+<td>Use a reference per-atom volume to exclude implausibly dense or open bulk networks.</td>
 <td>Cell volume per atom (Å³/atom), including vacuum in slab cells. Negative endpoints disable the corresponding bounds.</td>
 </tr>
 <tr class="odd">
 <td><code>LCMERGETOL = 0.8</code></td>
 <td>0.8</td>
+<td>Revisit when random positions merge into special sites too frequently or symmetry copies remain too close.</td>
 <td>Distance threshold (Å) for merging nearby symmetry-equivalent positions and testing proximity during random placement.</td>
 </tr>
 <tr class="even">
 <td><code>ISP1SEARCH = 1</code></td>
 <td>0</td>
+<td>Use when starting from a symmetric parent but allowing symmetry breaking during linking and relaxation.</td>
 <td>In the built-in route, reduce to P1 after generation and before linking and relaxation. A custom workflow can request makep1 explicitly.</td>
 </tr>
 <tr class="odd">
 <td><code>ISBONDSYMM = 1</code></td>
 <td>1</td>
+<td>Keep enabled when equivalent bonds should occur across an orbit. Change it for a deliberate comparison of linking policies.</td>
 <td>In a non-P1 group, construct and check symmetry-related bonds together.</td>
 </tr>
 </tbody>
@@ -242,93 +356,111 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>BONDLEN B N = 1.45</code></td>
 <td>auto</td>
+<td>Replace radius-based estimates with reference distances. Mark forbidden pairs here as well and check that the neighbor lists agree.</td>
 <td>Reference distance in Å. Positive allows this type pair to bond, negative designates a forbidden pair. Explicit BONDS rules must agree. Zero or omission selects twice the built-in radius for like types and a mean of the self references for unlike types. See ESECNEARMIN for nonbonded clearance.</td>
 </tr>
 <tr class="even">
 <td><code>BONDANG Mo = -50</code></td>
 <td>-1</td>
+<td>Use a positive value for a known ideal geometry and a negative one to penalize only acute angles below a chosen bound.</td>
 <td>Central-type angle in degrees. A positive target penalizes deviations on both sides. A negative target penalizes angles below its magnitude. Range −180 to 180. Avoid zero because relative errors divide by its magnitude.</td>
 </tr>
 <tr class="odd">
 <td><code>BONDLENMAX = 1.3</code></td>
 <td>5 / 1.2</td>
+<td>Inspect this multiplier and the starting cell when few neighbors can be linked or very distant pairs enter the candidate list.</td>
 <td>Positive cutoff multiplier on reference lengths for candidate links. Defaults to 1.2 in RANDMOD=6 and 5 otherwise. It controls which neighbors are considered.</td>
 </tr>
 <tr class="even">
 <td><code>ISCHECKBOND = 1</code></td>
 <td>1</td>
+<td>Keep on for prediction. Disable only for tasks such as topology comparison where skipping geometry screening is intended.</td>
 <td>Enable length, angle and nonbonded-distance screening in checkbond/accept. Zero skips that set of tests. Coordination, composition and duplicate checks are separate.</td>
 </tr>
 <tr class="odd">
 <td><code>BONDLENERRMAX = 0.18</code></td>
 <td>0.30</td>
+<td>Tighten to reject a single severely distorted bond even if the overall average looks reasonable.</td>
 <td>Maximum relative deviation per bond. With 1.45 Å and 0.18 the allowed absolute deviation is 0.261 Å. A pair-specific EBONDLENERRMAX overrides this bound.</td>
 </tr>
 <tr class="even">
 <td><code>BONDLENTOLER = 0.12</code></td>
 <td>0.15</td>
+<td>Tune when many moderately distorted bonds produce an unacceptable overall average.</td>
 <td>Maximum mean absolute relative length error in the active acceptance check, counting site multiplicities. A value of 0.12 means 12% average deviation.</td>
 </tr>
 <tr class="odd">
 <td><code>BONDANGERRMAX = 0.30</code></td>
 <td>0.30</td>
+<td>Use when one extreme angle should reject the candidate even if all other angles look reasonable.</td>
 <td>Largest allowed relative error for any one neighbor-pair angle. Two-sided for positive targets and one-sided for negative targets.</td>
 </tr>
 <tr class="even">
 <td><code>BONDANGTOLER = 0.15</code></td>
 <td>0.15</td>
+<td>Use when many moderately distorted angles together make the angular geometry unacceptable.</td>
 <td>Upper bound on the root-mean-square relative angular error over tested angles, weighted by site multiplicities.</td>
 </tr>
 <tr class="odd">
 <td><code>EBONDLENERRMAX B N = 0.12</code></td>
 <td>-1</td>
+<td>Override one pair when its allowed worst-bond deviation is known in Å.</td>
 <td>Pair-specific maximum absolute error per bond (Å). A nonnegative value overrides the global per-bond ceiling. A negative value uses the global conversion.</td>
 </tr>
 <tr class="even">
 <td><code>EBONDLENTOLER B N = 0.08</code></td>
 <td>-1</td>
+<td>Use when distortions of a minority bond type could be diluted by numerous other bonds.</td>
 <td>Additional upper bound on the mean absolute length error for this pair (Å). The global relative mean is still checked.</td>
 </tr>
 <tr class="odd">
 <td><code>EBONDANGERRMAX Mo = 5</code></td>
 <td>-1</td>
+<td>Identify it when porting older files. To tighten actual individual-angle screening, change BONDANGERRMAX.</td>
 <td>Reserved per-type angular ceiling. The parser reads it. The active checkbond uses BONDANGERRMAX.</td>
 </tr>
 <tr class="even">
 <td><code>EBONDANGTOLER Mo = 3</code></td>
 <td>-1</td>
+<td>Recognize it in old files. Use BONDANGTOLER for the implemented aggregate angular test.</td>
 <td>Reserved per-type average angular tolerance. The active screen uses global BONDANGTOLER.</td>
 </tr>
 <tr class="odd">
 <td><code>SECNEARMIN = 1.2</code></td>
 <td>1.2</td>
+<td>Inspect when coordination is correct but unbonded atoms sit implausibly close.</td>
 <td>Default minimum nonbonded distance multiplier. checkbond multiplies the signed BONDLEN, so supply a positive ESECNEARMIN for a positive clearance on a forbidden pair.</td>
 </tr>
 <tr class="even">
 <td><code>ESECNEARMIN N N = 2.5</code></td>
 <td>-1</td>
+<td>Set a definite minimum separation for a forbidden pair or enforce a stricter clearance for one pair only.</td>
 <td>Absolute nonbonded clearance (Å) for a type pair. A negative value inherits SECNEARMIN. Zero disables that pair’s clearance floor.</td>
 </tr>
 <tr class="odd">
 <td><code>BONDRINGMIN = 4</code></td>
 <td>0</td>
+<td>Use 4 to rule out triangles while permitting rings of size four or greater.</td>
 <td>Smallest allowed ring length, counted in edges. Nonpositive disables the minimum.</td>
 </tr>
 <tr class="even">
 <td><code>BONDRINGINC = 5 6</code></td>
 <td>—</td>
+<td>Use 5 6 when both pentagons and hexagons must occur in a candidate.</td>
 <td>Require every listed ring size to occur. Integers or inclusive ranges, at most ten entries after expansion.</td>
 </tr>
 <tr class="odd">
 <td><code>BONDRINGEXC = 3 4</code></td>
 <td>—</td>
+<td>Exclude selected ring sizes without excluding every smaller ring.</td>
 <td>Reject structures containing any listed ring size. At most ten expanded entries. Sizes must not overlap the required list.</td>
 </tr>
 </tbody>
@@ -340,98 +472,117 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>RANDMOD = 0</code></td>
 <td>0</td>
+<td>Choose 0 for random sites, 3 for growth and 6 to process existing structure files.</td>
 <td>0 places sites randomly, 3 grows a network layer by layer, 6 reads structures from LOADDIR. Commands determine the operations in a custom workflow.</td>
 </tr>
 <tr class="even">
 <td><code>RUNLIMIT = 3000</code></td>
 <td>0</td>
+<td>Start with a short search to inspect the hit rate and raise the count for a longer production run.</td>
 <td>Stop after the counter chosen by RUNLIMITMOD reaches this value. Zero disables the count limit.</td>
 </tr>
 <tr class="odd">
 <td><code>RUNLIMITMOD = 0</code></td>
 <td>0</td>
+<td>Use 0 to compare efficiency at equal attempt budgets. Use 3 with a time cap to collect a target number of new structures.</td>
 <td>Count attempts (0), networks (1), accepted candidates including duplicates (2), or new structures (3). Use 0 to budget attempts.</td>
 </tr>
 <tr class="even">
 <td><code>RUNTIME = 60</code></td>
 <td>0</td>
+<td>Use for a timed demonstration or as a wall-clock backstop when stopping by new-structure count.</td>
 <td>Elapsed-time limit in seconds. Zero disables it. A count limit can be active at the same time.</td>
 </tr>
 <tr class="odd">
 <td><code>STARTRNDSEED = 12345</code></td>
 <td>0</td>
+<td>Fix for paired comparisons or reproduction of a recorded run. Omit to explore new samples.</td>
 <td>Zero chooses an automatic seed. Omit for ordinary searches. Fix the seed, platform, workflow and initial library for repeatable comparisons.</td>
 </tr>
 <tr class="even">
 <td><code>ISDETECTPRNDPERIOD = 1</code></td>
 <td>1</td>
+<td>Keep the default for long built-in random searches. Change only to investigate random-stream behavior.</td>
 <td>Detect repeated pseudorandom states in built-in random searches. A fixed seed stops on a cycle, an automatic seed can be renewed. Skipped for custom workflows and mode 6.</td>
 </tr>
 <tr class="odd">
 <td><code>INCLUDE = types.ini</code></td>
 <td>—</td>
+<td>Factor out a shared type definition or bond-length table used by several cases.</td>
 <td>Read settings from a file relative to the declaring configuration. Up to 16 nested files. Cycles are rejected.</td>
 </tr>
 <tr class="even">
 <td><code>WORKFLOW = search.rgflow</code></td>
 <td>built-in</td>
+<td>Use to change stage order or add a topology operation, as in the graphyne example.</td>
 <td>Select a staged workflow with [init] once, [search] per attempt and [finalize] once. If used, accept must be the final [search] command.</td>
 </tr>
 <tr class="odd">
 <td><code>CUSTOMSEARCHBATPATH = legacy.rg</code></td>
 <td>—</td>
+<td>Use an existing legacy command file before migrating it to a staged workflow.</td>
 <td>Load a legacy search command file relative to the declaring file. Select one external workflow definition.</td>
 </tr>
 <tr class="even">
 <td><code>INITCMD = info</code></td>
 <td>—</td>
+<td>Use for one-time preparation such as loading a reference or displaying input information.</td>
 <td>Engine commands to run once at startup. Separate multiple commands with semicolons. New workflows can use [init].</td>
 </tr>
 <tr class="odd">
 <td><code>SRCHCMD = randnet</code></td>
 <td>—</td>
+<td>Maintain a legacy project with its per-attempt search commands embedded in para.ini.</td>
 <td>Legacy per-attempt commands. Repeat lines for multiple steps. Incompatible with a staged WORKFLOW.</td>
 </tr>
 <tr class="even">
 <td><code>RANDPOSTRYMAX = 20</code></td>
 <td>20</td>
+<td>Raise after checking the cell and site counts if placement often fails through overlaps.</td>
 <td>Attempt budget for placing a random site when positions coincide or are too close.</td>
 </tr>
 <tr class="odd">
 <td><code>MAXGROWLAYER = 5</code></td>
 <td>5</td>
+<td>Adjust when mode-3 growth stops too shallowly or one attempt is too costly.</td>
 <td>Maximum number of growth layers in mode 3.</td>
 </tr>
 <tr class="even">
 <td><code>MAXGROWC0 = 3</code></td>
 <td>3</td>
+<td>Adjust to shift the trial budget at every growth layer.</td>
 <td>Constant term in the mode-3 attempt budget C0+C1×i+C2×i² for layer i.</td>
 </tr>
 <tr class="odd">
 <td><code>MAXGROWC1 = 0.6</code></td>
 <td>0.6</td>
+<td>Use for a trial budget that grows linearly with layer index.</td>
 <td>Linear coefficient of the per-layer growth budget.</td>
 </tr>
 <tr class="even">
 <td><code>MAXGROWC2 = 0.1</code></td>
 <td>0</td>
+<td>Consider a nonzero value when deep layers need disproportionately more trials.</td>
 <td>Quadratic coefficient of the per-layer growth budget.</td>
 </tr>
 <tr class="odd">
 <td><code>SPOINTPROB = 0.25</code></td>
 <td>-1</td>
+<td>Use to draw part of the site samples from a supplied set of special coordinates.</td>
 <td>Probability of sampling a special point. Supply a positive probability up to one and a coordinate file to enable it.</td>
 </tr>
 <tr class="even">
 <td><code>SPOINTFILENAME = points.txt</code></td>
 <td>samples/sp.txt</td>
+<td>Supply when enabling special-point sampling from your fractional-coordinate file.</td>
 <td>Special points file. Each row is fractional x y z with an optional relative weight (default 1). Maximum 300 points.</td>
 </tr>
 </tbody>
@@ -443,108 +594,129 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>ISLOADFILE = 1</code></td>
 <td>0</td>
+<td>Start from a known cluster, framework or substrate and generate around it.</td>
 <td>Preload seed structures from STRUCTLIBPATH for random generation from a sample and its eligible subgroups. Mode 6 uses a separate input queue.</td>
 </tr>
 <tr class="even">
 <td><code>STRUCTLIBPATH = structs</code></td>
 <td>structs</td>
+<td>Select a nondefault seed directory or compare separate seed collections.</td>
 <td>Seed structure directory for ISLOADFILE. Relative paths use the engine working directory.</td>
 </tr>
 <tr class="odd">
 <td><code>ISFIXLOADATOM = 1</code></td>
 <td>0</td>
+<td>Use when the seed substrate should stay fixed while added sites can change.</td>
 <td>Mark loaded sample atoms as fixed and skip randomizing their positions. Useful for retaining a substrate.</td>
 </tr>
 <tr class="even">
 <td><code>ISCALCLOADNET = 1</code></td>
 <td>1</td>
+<td>Enable when a coordinates-only seed needs a graph or substitutions require relinking.</td>
 <td>Calculate bonds for loaded or substituted samples. Initial linking can also be requested by ISMARKCLUSTER.</td>
 </tr>
 <tr class="odd">
 <td><code>ISMARKCLUSTER = 1</code></td>
 <td>1</td>
+<td>Use when existing molecules or clusters should be recognized as connected units for subsequent linking.</td>
 <td>Mark connected sample atoms with a cluster ID for subsequent linking.</td>
 </tr>
 <tr class="even">
 <td><code>ELESUB = 6 14 0.25</code></td>
 <td>—</td>
+<td>Use to sample substitutions in a parent, optionally restricted to sites with one coordination environment.</td>
 <td>For seed structures, substitute old numeric type with new at a probability from 0 to 1 (here C to Si). Optional neighbor IDs select a previously defined neighborhood.</td>
 </tr>
 <tr class="odd">
 <td><code>RANDRANGE = 0.4</code></td>
 <td>-1</td>
+<td>Use to perturb sample coordinates and allow the bonding network to be rebuilt.</td>
 <td>Displacement scale (Å) before relinking an unfixed sample. A positive value clears bonds and moves sites. ISCALCLOADNET controls relinking.</td>
 </tr>
 <tr class="even">
 <td><code>PERTUBRANGE = 0.8</code></td>
 <td>0.8</td>
+<td>Use to explore local geometric variants of a known topology while retaining its connections.</td>
 <td>Post-link displacement scale (Å) for an unfixed sample, keeping the existing connectivity. Nonpositive disables. Use the spelling PERTUBRANGE.</td>
 </tr>
 <tr class="odd">
 <td><code>PERTRATE = 0.5</code></td>
 <td>1</td>
+<td>Use for sparse perturbations that move only a subset of independent sites.</td>
 <td>How many inequivalent sites to move. Positive gives a fraction, negative an absolute count. An enabled perturbation selects at least one eligible site if available.</td>
 </tr>
 <tr class="even">
 <td><code>PERTNORM = 1</code></td>
 <td>0</td>
+<td>Use for directional trials with a normalized displacement before anisotropic scaling.</td>
 <td>Normalize the random displacement direction and reapply the perturbation matrix to sample its surface.</td>
 </tr>
 <tr class="odd">
 <td><code>PMAT = 1 0 0 0 1 0 0 0 0</code></td>
 <td>identity</td>
+<td>Use for planar, axial or anisotropic perturbations across the seed structure.</td>
 <td>Global displacement matrix, entered as nine numbers. The example permits xy-plane perturbations.</td>
 </tr>
 <tr class="even">
 <td><code>EPMAT 6 = 0 0 0 0 0 0 0 0 0</code></td>
 <td>PMAT</td>
+<td>Override the perturbation direction or suppress motion for one type while retaining PMAT for the others.</td>
 <td>Override PMAT for a numeric type ID. The example suppresses sample perturbations for carbon.</td>
 </tr>
 <tr class="odd">
 <td><code>TMAT = 1 0 0 0 1 0 0 0 0</code></td>
 <td>identity</td>
+<td>Constrain coordinate relaxation, for example to suppress out-of-plane moves.</td>
 <td>Transform coordinate relaxation moves. This example suppresses z motion in the default method.</td>
 </tr>
 <tr class="even">
 <td><code>ETMAT 6 = 0 0 0 0 0 0 0 0 0</code></td>
 <td>TMAT</td>
+<td>Constrain relaxation for one type while leaving other species free.</td>
 <td>Per-type relaxation movement matrix indexed by numeric type. Freeze or constrain a selected type.</td>
 </tr>
 <tr class="odd">
 <td><code>CMAT = 1.02 0 0 0 1 0 0 0 1</code></td>
 <td>—</td>
+<td>Prepare starting seeds under a specified stretch, compression or shear.</td>
 <td>Left-multiply the loaded sample cell matrix. The example stretches Cartesian x by 2%.</td>
 </tr>
 <tr class="even">
 <td><code>RMAT = 2 0 0 0 1 0 0 0 1</code></td>
 <td>—</td>
+<td>Create a starting supercell or re-express a seed in a different cell basis.</td>
 <td>Redefine a loaded sample cell, including supercells. RMAT precedes CMAT if both are set.</td>
 </tr>
 <tr class="odd">
 <td><code>ISGENRANDGRID = 1</code></td>
 <td>0</td>
+<td>Exclude occupied parts of a seed substrate or cluster before adding new sites.</td>
 <td>Build an exclusion grid around sample atoms when placing new sites.</td>
 </tr>
 <tr class="even">
 <td><code>GRIDRANDITV = 0.2</code></td>
 <td>0.1</td>
+<td>Adjust when narrow allowed regions contain no sample points or fine-grid preparation is costly.</td>
 <td>Grid spacing in Å. Smaller spacing increases the number of grid points.</td>
 </tr>
 <tr class="odd">
 <td><code>GRIDRANDREPRAD C = 1.2</code></td>
 <td>radius</td>
+<td>Adjust when a species’ default radius permits overlaps or leaves too little space.</td>
 <td>Exclusion radius (Å) around an existing sample atom of this type. Defaults to the built-in element radius.</td>
 </tr>
 <tr class="even">
 <td><code>GRIDRANDPARA = sphere 0.5 0.5 0.5 0 2</code></td>
 <td>—</td>
+<td>Confine sampling to a shell, slab, cylinder or a prescribed region outside a substrate.</td>
 <td>Permitted grid region. The example is a 2 Å sphere at the cell center. Shapes are anywhere, range, sphere, cylind and layer. Prefix outof to exclude a region.</td>
 </tr>
 </tbody>
@@ -556,68 +728,81 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>AN_STEP_METHOD = 2</code></td>
 <td>2</td>
+<td>Start with 2. Change to reproduce a historical run or compare the coordinate-update algorithms.</td>
 <td>Choose only 0, 1 or 2. Method 0 uses distance adjustments, 1 explicitly moves angle vertices and neighbors, 2 descends a numerical gradient of length and angle error.</td>
 </tr>
 <tr class="even">
 <td><code>RELAX_REP = 1</code></td>
 <td>0</td>
+<td>Try with method 0/1 when nearby atoms crowd one another.</td>
 <td>Enable the repulsion step in position methods 0 and 1.</td>
 </tr>
 <tr class="odd">
 <td><code>RELAX_LEN = 1</code></td>
 <td>1</td>
+<td>Use in methods 0/1 to isolate the contribution of length updates.</td>
 <td>Enable length moves in position methods 0 and 1. Method 2 weights the length objective using AN_STEP_LEN.</td>
 </tr>
 <tr class="even">
 <td><code>RELAX_ANG = 1</code></td>
 <td>1</td>
+<td>Use in methods 0/1 to isolate the effect of angle moves.</td>
 <td>Enable angle moves in position methods 0 and 1. Method 2 weights angles using AN_STEP_ANG.</td>
 </tr>
 <tr class="odd">
 <td><code>AN_STEP_REP = 0.003</code></td>
 <td>0.003</td>
+<td>Tune after enabling repulsion in method 0/1 if the corresponding moves are too large or small.</td>
 <td>Repulsive step coefficient when the repulsion step is enabled in methods 0/1.</td>
 </tr>
 <tr class="even">
 <td><code>AN_STEP_LEN = 0.3</code></td>
 <td>0.3</td>
+<td>Adjust the balance between correcting bond lengths and correcting angles.</td>
 <td>Length step coefficient, also the weight of squared length deviations in the default geometric objective.</td>
 </tr>
 <tr class="odd">
 <td><code>AN_STEP_ANG = 0.1</code></td>
 <td>0.1</td>
+<td>Revisit when lengths improve but angular deviations remain large after checking the intended angle target.</td>
 <td>Angle step coefficient and weight of squared angular deviations in the default objective (internally in radians).</td>
 </tr>
 <tr class="even">
 <td><code>AN_STEP_CELL = 50</code></td>
 <td>50</td>
+<td>Adjust if the cell changes too aggressively or remains nearly unchanged during relaxation.</td>
 <td>Scale the cell update derived from changes in the geometric objective under trial cell distortions.</td>
 </tr>
 <tr class="odd">
 <td><code>AN_STEP_INTV = 0.001</code></td>
 <td>0.001</td>
+<td>Use for cell finite-difference sensitivity trials or reproduction of an older optimization.</td>
 <td>Trial increment of a cell-matrix component used to calculate the numerical response of the objective.</td>
 </tr>
 <tr class="even">
 <td><code>AN_STEP_POS_DIFF = 0.00001</code></td>
 <td>0.00001</td>
+<td>Revisit when the optimizer switches to cell updates too early or rarely reaches them.</td>
 <td>When the change in the position-step measure falls below this threshold, relax attempts a cell step.</td>
 </tr>
 <tr class="odd">
 <td><code>AN_STEP_CELL_DIFF = 0.0001</code></td>
 <td>0.0001</td>
+<td>Test sensitivity of the final geometry to the cell convergence criterion.</td>
 <td>Once the position criterion holds, relax converges if the cell-step measure also changes by less than this value.</td>
 </tr>
 <tr class="even">
 <td><code>AN_STEP_MAX = 1500</code></td>
 <td>1500</td>
+<td>Inspect when many candidates exhaust their step budget. Try a longer run on one representative structure.</td>
 <td>Maximum iterations in a relax call per candidate, at least one.</td>
 </tr>
 </tbody>
@@ -629,43 +814,51 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>REPEATCHECK = 3</code></td>
 <td>3</td>
+<td>Inspect apparent duplicates or compare outputs with and without duplicate filtering.</td>
 <td>Bit mask 0–7. Zero disables comparison. Add 1 for symmetry matching, 2 for point-set matching and 4 for basic properties. The default 3 combines 1 and 2.</td>
 </tr>
 <tr class="even">
 <td><code>SYMPREC = 0.3</code></td>
 <td>0.3</td>
+<td>Assess sensitivity when small distortions change the detected group or primitive cell.</td>
 <td>Tolerance passed to symmetry finding and primitive/conventional cell detection. Input must lie strictly between 0 and 1.</td>
 </tr>
 <tr class="odd">
 <td><code>COORDSORTPREC = 0.1</code></td>
 <td>0.1</td>
+<td>Adjust when nearly equal coordinates reorder inequivalent sites during symmetry comparison.</td>
 <td>Coordinate sorting tolerance (Å) when ordering inequivalent sites for comparison.</td>
 </tr>
 <tr class="even">
 <td><code>COORDCMPPREC = 0.2</code></td>
 <td>0.2</td>
+<td>Use when residual offsets after sorting may represent numerical noise or real displacements.</td>
 <td>Distance tolerance (Å) for comparing sorted coordinates during symmetry matching.</td>
 </tr>
 <tr class="odd">
 <td><code>COORDMATCHPREC = 0.3</code></td>
 <td>0.3</td>
+<td>Tune when slight distortions prevent point-set matches or distinct structures seem to merge.</td>
 <td>Distance tolerance (Å) for matching sites in the point-set comparison.</td>
 </tr>
 <tr class="even">
 <td><code>SETGIDPREC = 0.001</code></td>
 <td>0.001</td>
+<td>Use for explicit setgid operations or subgroup assignment of a seed with near-equivalent positions.</td>
 <td>Coordinate tolerance (Å) for subgroup assignment through setgid.</td>
 </tr>
 <tr class="odd">
 <td><code>ISCMPSKIPBASE = 1</code></td>
 <td>0</td>
+<td>Use for candidates sharing a marked substrate when comparing the added structure.</td>
 <td>Skip marked substrate atoms in applicable comparison steps for structures built on a base.</td>
 </tr>
 </tbody>
@@ -677,83 +870,99 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>LOADDIR = input</code></td>
 <td>input</td>
+<td>Point a mode-6 batch at working copies of existing structures to relax, screen and deduplicate.</td>
 <td>Input queue for mode 6. The oldest file is read first and moved after reading. Put working copies here.</td>
 </tr>
 <tr class="even">
 <td><code>OUTORIGDIR = processed</code></td>
 <td>outorig</td>
+<td>Use a separate processed-input directory to track which queued files were consumed.</td>
 <td>Destination of successfully read queue files. The move occurs before screening.</td>
 </tr>
 <tr class="odd">
 <td><code>ISWATCHING = 1</code></td>
 <td>0</td>
+<td>Enable to consume files delivered over time. Use zero for a fixed dataset.</td>
 <td>Wait for more files when the queue empties. With zero, an empty queue ends batch input.</td>
 </tr>
 <tr class="even">
 <td><code>WATCHINTV = 0.5</code></td>
 <td>0.5</td>
+<td>Balance responsiveness to new files against polling frequency.</td>
 <td>Polling interval in seconds while waiting for queued structures.</td>
 </tr>
 <tr class="odd">
 <td><code>OUTDIR = out</code></td>
 <td>out</td>
+<td>Keep candidate structures from different parameter choices in separate output directories.</td>
 <td>Directory for exported structures after screening and comparison.</td>
 </tr>
 <tr class="even">
 <td><code>LIBDIR = slib</code></td>
 <td>slib</td>
+<td>Reuse to continue duplicate tracking. Use fresh separate libraries for independent comparisons.</td>
 <td>Persistent duplicate library. Reusing it takes previously stored structures into account.</td>
 </tr>
 <tr class="odd">
 <td><code>OUTPUTRES = 1</code></td>
 <td>1</td>
+<td>Enable for RES-based workflows or exchange with an existing RES collection.</td>
 <td>Write RES structures. Multiple format switches may be enabled together.</td>
 </tr>
 <tr class="even">
 <td><code>OUTPUTCIF = 1</code></td>
 <td>0</td>
+<td>Enable for inspection and exchange in crystallographic viewers.</td>
 <td>Write CIF for crystallographic visualization and exchange.</td>
 </tr>
 <tr class="odd">
 <td><code>OUTPUTVASP = 1</code></td>
 <td>0</td>
+<td>Enable for downstream VASP or other POSCAR-compatible tools.</td>
 <td>Write VASP/POSCAR coordinates.</td>
 </tr>
 <tr class="even">
 <td><code>OUTPUTCELL = 1</code></td>
 <td>0</td>
+<td>Enable when the downstream tool imports the CELL format.</td>
 <td>Write lattice vectors and atomic positions in CELL format.</td>
 </tr>
 <tr class="odd">
 <td><code>OUTPUTORIGCELL = 1</code></td>
 <td>1</td>
+<td>Use to inspect coordinates in the same cell used during the search.</td>
 <td>Write the search cell (orig suffix). Enable at least one cell type and one format.</td>
 </tr>
 <tr class="even">
 <td><code>OUTPUTPRIMCELL = 1</code></td>
 <td>0</td>
+<td>Export a smaller primitive cell for downstream calculations such as band structures.</td>
 <td>Write a primitive cell (prim). See ISALIGNVACU for 2D output.</td>
 </tr>
 <tr class="odd">
 <td><code>OUTPUTCONVCELL = 1</code></td>
 <td>0</td>
+<td>Use for crystallographic presentation or comparison against experimental conventional cells.</td>
 <td>Write a symmetry-derived conventional cell (conv).</td>
 </tr>
 <tr class="even">
 <td><code>NAMEFMT = sample</code></td>
 <td>—</td>
+<td>Recognize it when importing a project that attempted custom export naming.</td>
 <td>Legacy filename template accepted by the parser. Normal exports use the built-in naming routine and retain its filenames.</td>
 </tr>
 <tr class="odd">
 <td><code>TITLEFMT = sample</code></td>
 <td>—</td>
+<td>Recognize the limitation when migrating a file with a custom title template.</td>
 <td>Legacy title template accepted by the parser. The ordinary export path generates its own title.</td>
 </tr>
 </tbody>
@@ -765,108 +974,129 @@
 <tr class="header">
 <th>Input example</th>
 <th>Default</th>
-<th>Meaning and scope</th>
+<th>When to use it</th>
+<th>Effect and scope</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>ISHOWDETAIL = 1</code></td>
 <td>0</td>
+<td>Enable for a short diagnostic run when many attempts yield few networks or accepted structures.</td>
 <td>Print detailed diagnostics, including candidate rejections. Useful when a search yields no structures.</td>
 </tr>
 <tr class="even">
 <td><code>ISHOWGUI = 1</code></td>
 <td>1</td>
+<td>Consult when migrating a legacy GUI preference. New scripts can select the mode on the command line.</td>
 <td>Legacy display flag. Use --gui or --no-gui to select the interface in the current Windows executable.</td>
 </tr>
 <tr class="odd">
 <td><code>DEBUG_CALCNET_METHOD = 0</code></td>
 <td>0</td>
+<td>Compare which graphs arise from the two nearest-neighbor link orderings.</td>
 <td>Bond construction order. Zero prioritizes nearest pairs globally, one works locally.</td>
 </tr>
 <tr class="even">
 <td><code>DEBUG_LOG_SEARCH_STAT_INFO = 10</code></td>
 <td>10</td>
+<td>Set the reporting cadence for long searches or shorter diagnostic runs.</td>
 <td>Interval in seconds for periodic search statistics.</td>
 </tr>
 <tr class="odd">
 <td><code>DEBUG_LOG_RANDSEQ = 100</code></td>
 <td>0</td>
+<td>Use to locate divergence between runs that start from the same seed.</td>
 <td>Log the random sequence at intervals of N attempts. Zero disables.</td>
 </tr>
 <tr class="even">
 <td><code>DEBUG_SAVE_BADBONDSYM = 1</code></td>
 <td>0</td>
+<td>Capture a failing structure to inspect an inconsistent orbit of bonds.</td>
 <td>Save diagnostic structures when bond symmetry fails.</td>
 </tr>
 <tr class="odd">
 <td><code>DEBUG_SAVE_BEFORE_RAND = 1</code></td>
 <td>0</td>
+<td>Compare a seed against its randomized version.</td>
 <td>Save a snapshot of the initial sample before randomization.</td>
 </tr>
 <tr class="even">
 <td><code>DEBUG_SAVE_BEFORE_RELAX = 1</code></td>
 <td>0</td>
+<td>Compare the initial connected candidate with its relaxed geometry.</td>
 <td>Save the trial structure before relaxation.</td>
 </tr>
 <tr class="odd">
 <td><code>DEBUG_SAVE_REDUP = 1</code></td>
 <td>0</td>
+<td>Examine the actual candidates flagged as duplicates.</td>
 <td>0 outputs new structures, 1 also saves duplicates, 2 outputs only duplicates.</td>
 </tr>
 <tr class="even">
 <td><code>DEBUG_SAVE_REDUP_BEFORE_RELAX = 1</code></td>
 <td>0</td>
+<td>Trace different starting geometries that end up as one duplicate class.</td>
 <td>Save pre-relaxation snapshots of candidates later marked as duplicates.</td>
 </tr>
 <tr class="odd">
 <td><code>DEBUG_SAVE_RELAX_SNAPSHOTS = 2</code></td>
 <td>0</td>
+<td>Visualize the trajectory or locate the iteration where geometry changes sharply.</td>
 <td>Relaxation trajectory bit mask. 1 gives separate CIF frames, 2 one combined CIF, 4 a combined ARC. Add flags to combine formats.</td>
 </tr>
 <tr class="even">
 <td><code>DEBUG_SAVE_RELAX_SNAPSHOTS_PREC = 0.02</code></td>
 <td>0.02</td>
+<td>Adjust frame density when snapshots are excessive or small displacements matter.</td>
 <td>Coordinate-change threshold (Å) for a new snapshot. A negative value requests a frame every step.</td>
 </tr>
 <tr class="odd">
 <td><code>DEBUG_CMP_SHOW_MATCH_LIST = 1</code></td>
 <td>0</td>
+<td>Inspect the atom-to-atom mapping behind a successful comparison.</td>
 <td>Print atom correspondences for a successful point-set match.</td>
 </tr>
 <tr class="even">
 <td><code>DEBUG_CMP_DIFFER = 1</code></td>
 <td>0</td>
+<td>Recognize it in older diagnostics. Use the match-list output when inspecting actual correspondences.</td>
 <td>Legacy disagreement diagnostic. An earlier return in the current matching path prevents the intended dump.</td>
 </tr>
 <tr class="odd">
 <td><code>DEBUG_SLIB_CHECKDUP = 1</code></td>
 <td>0</td>
+<td>Check a previously used, copied or merged library for duplicates at load time.</td>
 <td>Check for existing duplicates while loading the structure library.</td>
 </tr>
 <tr class="even">
 <td><code>ISCUT = 1</code></td>
 <td>0</td>
+<td>Check this when porting an older cutting recipe. Use DIMENSION, LCPARA and VACUSIZE to generate a 2D starting cell.</td>
 <td>Legacy cutting switch. Parsed and stored. Current search does not implement this cut.</td>
 </tr>
 <tr class="odd">
 <td><code>CUTRANG = 0-1 0-1 0.25-0.75</code></td>
 <td>0-1 × 3</td>
+<td>Read it to understand the intended region of an older input. Inspect the exported geometry for the actual cell.</td>
 <td>Three fractional coordinate intervals for the legacy cut feature. Parsed only in this release.</td>
 </tr>
 <tr class="even">
 <td><code>ISLCREPU = 1</code></td>
 <td>—</td>
+<td>Remove this line when an old configuration reports the deprecation warning.</td>
 <td>Obsolete. A warning is issued and the value is ignored. Omit in new inputs.</td>
 </tr>
 <tr class="odd">
 <td><code>LCREPRANGE = 1</code></td>
 <td>—</td>
+<td>Remove this retired range setting when migrating a legacy configuration.</td>
 <td>Obsolete. Accepted with a warning and ignored.</td>
 </tr>
 <tr class="even">
 <td><code>CMPPREC = 0.2</code></td>
 <td>—</td>
+<td>If an older file immediately fails on this line, choose the replacement for sorting, comparison or point matching.</td>
 <td>Removed. Produces an input error. Use COORDSORTPREC, COORDCMPPREC or COORDMATCHPREC according to purpose.</td>
 </tr>
 </tbody>
@@ -954,7 +1184,7 @@
 </tr>
 </tbody>
 </table>
-<p>Inspect the actual stages with <code>rg2 -p para.ini --plan</code>. The reference follows the release sources in <code>src/frontend/Input.cpp</code>, <code>src/AtomNet/AtomNet_Settings.cpp</code>, <code>AtomNet_DatStruct.cpp</code>, <code>AtomNet_Optimize.cpp</code> and the corresponding modules. <a href="https://github.com/chaoyuHe-1987/crystal-rg2/blob/v2.1.0-rc2.2/RG2-v2.1.0-rc2-GitHub-source.zip">Versioned engine source</a> · <a href="https://www.crystal-rg2.cn/11.html">Website MoSi₂N₄ input</a></p>
+<p>Inspect the actual stages with <code>rg2 -p para.ini --plan</code>. The reference follows the release sources in <code>src/frontend/Input.cpp</code>, <code>src/AtomNet/AtomNet_Settings.cpp</code>, <code>AtomNet_DatStruct.cpp</code>, <code>AtomNet_Optimize.cpp</code> and the corresponding modules. <a href="https://github.com/chaoyuHe-1987/crystal-rg2/blob/v2.1.0-rc2.3/RG2-v2.1.0-rc2-GitHub-source.zip">Versioned engine source</a> · <a href="https://www.crystal-rg2.cn/11.html">Website MoSi₂N₄ input</a></p>
 <h2 id="native-viewer-and-workflow-tools">Native viewer and workflow tools</h2>
 <p>On Windows double-click <code>rg2.exe</code> to see diamond. Right-drag to rotate, scroll to zoom, press Space to reset, J to start or stop, S for one search step, H for help and F2 for a command. Use File to load a structure or open a parameter set in its own window. Linux provides the same search method through the command line. Any viewer that supports CIF or VASP can display the results.</p>
 <p>Open <code>tools/workflow-builder.html</code> offline. Load a preset and edit the initialize-once, per-attempt and finalize-once sections. A typical search runs <code>randnet → checkcell → link → checknet → relax → accept</code>. A filter rejection advances to the next candidate. An input or file error stops the run. Put accept last in the search phase. Export the inputs and run them with RG2.</p>

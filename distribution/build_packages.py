@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "distribution"
-VERSION = "2.1.0-rc2.2"
+VERSION = "2.1.0-rc2.3"
 CORE = "2.1.0-rc2"
 
 

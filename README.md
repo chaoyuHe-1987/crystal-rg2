@@ -16,12 +16,14 @@ Each archive contains the executable, manual and examples in the selected langua
 
 | Platform | 简体中文 | English | First run |
 |---|---|---|---|
-| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.2/RG2-2.1.0-rc2.2-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.2/RG2-2.1.0-rc2.2-Windows-x64-en.zip) | `First-run.cmd` |
-| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.2/RG2-2.1.0-rc2.2-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.2/RG2-2.1.0-rc2.2-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
+| Windows x64 | [中文.zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Windows-x64-zh-CN.zip) | [English .zip](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Windows-x64-en.zip) | `First-run.cmd` |
+| Linux x86-64 | [中文.tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Linux-x86_64-zh-CN.tar.gz) | [English .tar.gz](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-2.1.0-rc2.3-Linux-x86_64-en.tar.gz) | `./first-run.sh` |
 
 The diamond check reads the same structure twice and exports one new crystal. On Windows, double-click `rg2.exe` and press **J** to start or stop a search. Right-drag to rotate. Linux uses a static CLI that runs offline.
 
-[Full reference for 131 configuration names](docs/manual.en.md#complete-input-parameter-reference) · [Chinese manual](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [Release notes and checksums](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc2.2)
+[Full reference for 131 configuration names](docs/manual.en.md#complete-input-parameter-reference) · [Chinese manual](docs/manual.zh-CN.md) · [English manual](docs/manual.en.md) · [Release notes and checksums](https://github.com/chaoyuHe-1987/crystal-rg2/releases/tag/v2.1.0-rc2.3)
+
+Start with [choosing parameters by research task](docs/manual.en.md#choosing-parameters-for-a-research-task), or download the [standalone English manual](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc2.3/RG2-Manual-en.html) for offline reading.
 
 ## Try a random BN search
 
