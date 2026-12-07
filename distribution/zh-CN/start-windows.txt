@@ -1,4 +1,4 @@
-RG² 2.1.0-rc3
+RG² 2.1.0-rc4
 
 完整解压到可写目录。双击 First-run.cmd，自检结束后按任意键退出。双击 rg2.exe 可打开原生结构窗口，按 J 开始或停止搜索。
 
@@ -10,3 +10,5 @@ RG² 2.1.0-rc3
 每次运行生成独立的 runs 子目录，内含 para.ini、run.json、out 和 slib。双击 Manual.html 查看手册。
 
 运行 Run-supercells.cmd 可一键生成石墨烯 2–30 倍的 181 个非等价超胞。打开 graphene-run-1 查看 VASP 文件与 cells.tsv。
+
+Windows 输入命令时，双击 rg2.exe，点黑色窗口，在 rg2> 后输入 info 并回车。图形窗口内也可按 F2 操作同一结构。双击 Command-prompt.cmd 可只打开命令行。

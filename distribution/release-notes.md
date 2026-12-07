@@ -1,6 +1,8 @@
 ## 中文
 
-新增 `fscell -unique`。指定倍率后，程序按母结构对称性枚举二维或三维非等价超胞，每类写出一个 VASP 文件和对应的整数扩胞矩阵。Windows 双击 **Run-supercells.cmd**，Linux 运行 **./run-supercells.sh**，即可生成石墨烯 2–30 倍的 181 个超胞。另附 2–100 倍的全部 1,627 个结构，可直接用于后续计算。
+本版修复 Windows 原生窗口的命令输入。双击 **rg2.exe** 后，可在黑色控制台的 **rg2>** 输入命令，按回车执行，并在图形窗口查看同一结构。图形窗口按 **F2** 可立即键入。双击 **Command-prompt.cmd** 可开启纯命令行。
+
+可用 `fscell -unique`。指定倍率后，程序按母结构对称性枚举二维或三维非等价超胞，每类写出一个 VASP 文件和对应的整数扩胞矩阵。Windows 双击 **Run-supercells.cmd**，Linux 运行 **./run-supercells.sh**，即可生成石墨烯 2–30 倍的 181 个超胞。另附 2–100 倍的全部 1,627 个结构，可直接用于后续计算。
 
 新版手册由 BN、混合配位碳、二维层和批处理带读。131 个配置名分别给出写法、默认值、使用场景和实际作用，并提供按拒绝阶段排查的方法。单独下载 RG2-Manual-zh-CN.html 即可离线阅读。MoSi₂N₄ 案例解释负键角、负键长和非键距。
 
@@ -9,6 +11,8 @@
 每包有 15 个可运行案例和同语言的离线手册 **Manual.html**。官网 8 个案例页全部收录，Si–P、Ge–P 分别提供输入。Windows 版含原生结构窗口，Linux x86-64 版为静态命令行程序。SHA256SUMS.txt 提供完整下载包的校验值。
 
 ## English
+
+The Windows viewer now accepts commands in its companion console. Double-click **rg2.exe**, type **info** at **rg2>**, and press Enter. The **F2** editor focuses the command field immediately. Both inputs act on the displayed structure. Use **Command-prompt.cmd** for a console-only session.
 
 Use `fscell -unique` for symmetry-distinct 2D or 3D supercells of a given parent. Each class has a VASP file and an integer transformation matrix. **Run-supercells.cmd** (Windows) and **./run-supercells.sh** (Linux) generate 181 graphene supercells at indices 2–30. The separate graphene dataset contains all 1,627 representatives at indices 2–100.
 

@@ -1,4 +1,4 @@
-RG² 2.1.0-rc3
+RG² 2.1.0-rc4
 
 Extract the whole ZIP into a writable folder. Double-click First-run.cmd to check the installation. Double-click rg2.exe for the structure viewer. Press J to start or stop searching.
 
@@ -10,3 +10,5 @@ Try a random BN search from a terminal:
 Each launch creates a private run folder under runs/ with para.ini, run.json, out/ and slib/. Open Manual.html in a browser for the guide.
 
 Run Run-supercells.cmd to generate 181 inequivalent graphene supercells at indices 2–30. Open graphene-run-1 for the VASP files and cells.tsv.
+
+On Windows, double-click rg2.exe, click its console, type info at rg2> and press Enter. Press F2 in the viewer to operate on the same structure. Double-click Command-prompt.cmd for a console-only session.

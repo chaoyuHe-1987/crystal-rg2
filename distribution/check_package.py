@@ -58,7 +58,7 @@ def check(archive, tmp, dataset=None):
     manifest = json.loads((root/"manifest.json").read_text(encoding="utf-8"))
     for path, digest in manifest["sha256"].items():
         assert hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,path
-    assert manifest["engine"] == manifest["distribution"] == "2.1.0-rc3"
+    assert manifest["engine"] == manifest["distribution"] == "2.1.0-rc4"
     assert manifest["engine"].encode() in run([exe,"--version"],root).stdout
     check_supercells(root, exe, win, dataset)
     samples = sorted((root/"examples").glob("*/para.ini"))
@@ -88,6 +88,16 @@ def check(archive, tmp, dataset=None):
         assert report["window_created"] and report["passed"] and report["atoms"]==8 and report["opengl"],report
         assert (root/"viewer.json.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
         print("Native window:",report)
+        keyboard_test = Path(__file__).resolve().parents[1] / "engine-updates/tests/test_windows_input.py"
+        try:
+            result = run([sys.executable, "-X", "utf8", keyboard_test, exe], root)
+        except subprocess.CalledProcessError as failure:
+            print(failure.stdout.decode("utf-8", errors="replace"), flush=True)
+            raise
+        print(result.stdout.decode("utf-8", errors="replace").strip())
+        result = run(["cmd", "/d", "/c", "Command-prompt.cmd"], root,
+                     input=b"save terminal-only.vasp\r\nexit\r\n")
+        assert b"rg2> " in result.stdout and (root/"terminal-only.vasp").is_file()
     print(f"PASS {archive.name}: checksums, 15 case plans, isolated runs, CIF/VASP, graphyne and batch")
 
 

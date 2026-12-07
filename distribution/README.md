@@ -1,6 +1,6 @@
 # Bilingual runtime packaging
 
-The x86-64 packages use RG² 2.1.0-rc3. The source preparation step extracts the pinned rc2 base, overlays tracked engine updates, and adds the current manuals. The release also provides the fully assembled source ZIP.
+The x86-64 packages use RG² 2.1.0-rc4. The source preparation step extracts the pinned rc2 base, overlays tracked engine updates, and adds the current manuals. The release also provides the fully assembled source ZIP.
 
 The release workflow builds Linux against musl and both Windows viewers using Zig 0.14.1. It checks the archives on Linux and Windows before creating the release. Each platform receives the corresponding upstream third-party notices. Website mappings are in website-cases.tsv. Extend examples.tsv for additional templates, update the two manuals and run the package checks before publishing a new revision.
 

@@ -1,6 +1,6 @@
 # RG² 晶体结构搜索使用手册
 
-**湘潭大学 · RG2 2.1.0-rc3**
+**湘潭大学 · RG2 2.1.0-rc4**
 
 如果已知每个 B 周围应有三个 N，那么有多少种不同的周期连接方式能满足这个条件？RG² 把这类局域成键要求作为搜索输入，用对称性缩小采样范围，给出可进一步计算的晶体结构。
 
@@ -19,8 +19,8 @@
 Linux 解压示例（在下载目录执行）：
 
 ```sh
-tar -xzf RG2-2.1.0-rc3-Linux-x86_64-zh-CN.tar.gz
-cd RG2-2.1.0-rc3-Linux-x86_64-zh-CN
+tar -xzf RG2-2.1.0-rc4-Linux-x86_64-zh-CN.tar.gz
+cd RG2-2.1.0-rc4-Linux-x86_64-zh-CN
 ./first-run.sh
 ```
 
@@ -401,9 +401,18 @@ Linux 用 `./rg2` 代替 `.\rg2.exe`。要枚举三维超胞，去掉 `-2d 3`。
 | `-v, --version` | 显示内核版本和作者声明。 |
 | `-h, --help` | 显示命令行帮助。 |
 
-检查顺序可用 `rg2 -p para.ini --plan` 查看。参数行为以本仓库发行源码的 `src/frontend/Input.cpp`、`src/AtomNet/AtomNet_Settings.cpp`、`AtomNet_DatStruct.cpp`、`AtomNet_Optimize.cpp` 及相应模块为准。[发行源码](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-v2.1.0-rc3-source.zip) · [官网 MoSi₂N₄ 输入](https://www.crystal-rg2.cn/11.html)
+检查顺序可用 `rg2 -p para.ini --plan` 查看。参数行为以本仓库发行源码的 `src/frontend/Input.cpp`、`src/AtomNet/AtomNet_Settings.cpp`、`AtomNet_DatStruct.cpp`、`AtomNet_Optimize.cpp` 及相应模块为准。[发行源码](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-v2.1.0-rc4-source.zip) · [官网 MoSi₂N₄ 输入](https://www.crystal-rg2.cn/11.html)
 
 ## 原生窗口与自定义流程
+
+**在 Windows 里输入命令。** 双击 `rg2.exe`，点一下随图形窗口打开的黑色控制台。在 `rg2>` 后输入 `info` 并按回车，可查看当前结构。也可以点结构窗口按 **F2**，直接输入命令并按回车。两个入口操作同一个结构。例如，在控制台执行下面第一行，再在 F2 输入框执行第二行，导出的应是四原子石墨烯超胞。
+
+```text
+load examples/graphyne/graphene.vasp
+scell 2 1 1; save graphene-2x1.vasp
+```
+
+双击 `Command-prompt.cmd` 可单独打开命令行。也可在 PowerShell 运行 `.\rg2.exe -t -p para.ini`。输入 `exit` 退出当前 RG² 会话。`First-run.cmd` 用于首次自检；看到“请按任意键继续”即表示该脚本在等待关闭。
 
 Windows 双击 `rg2.exe` 看金刚石。右键拖动旋转，滚轮缩放，空格复位，J 开始或停止搜索，S 搜索一步，H 显示帮助，F2 输入命令。在“文件”菜单中可以载入结构或另开一个参数项目。Linux 版提供同一搜索方法的命令行入口，结果可用支持 CIF/VASP 的晶体查看器打开。
 

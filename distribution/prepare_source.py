@@ -24,7 +24,7 @@ def prepare(target):
     manifest = target / "release-manifest.json"
     hashes = {path.relative_to(target).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
               for path in sorted(target.rglob("*")) if path.is_file() and path != manifest}
-    manifest.write_text(json.dumps({"version": "2.1.0-rc3", "platform": "source", "sha256": hashes},
+    manifest.write_text(json.dumps({"version": "2.1.0-rc4", "platform": "source", "sha256": hashes},
                                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

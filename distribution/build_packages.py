@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "distribution"
-VERSION = "2.1.0-rc3"
+VERSION = "2.1.0-rc4"
 CORE = VERSION
 
 
@@ -134,6 +134,8 @@ def build(src, binary, platform, lang, out):
             write(stage/name,read(data/name),True)
         launcher = "Run-supercells.cmd" if win else "run-supercells.sh"
         write(stage/launcher,read(DIST/launcher),True)
+        if win:
+            write(stage/"Command-prompt.cmd", read(DIST/"Command-prompt.cmd"), True)
         write(stage/"START-HERE.txt",read(data/("start-windows.txt" if win else "start-linux.txt")))
         hashes = {p.relative_to(stage).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(stage.rglob("*")) if p.is_file()}
         write(stage/"manifest.json",json.dumps({"distribution":VERSION,"engine":CORE,"platform":platform,"language":lang,"sha256":hashes},indent=2)+"\n")

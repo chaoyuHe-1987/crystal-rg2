@@ -1,6 +1,6 @@
 # RG² crystal structure search
 
-**Xiangtan University · RG2 2.1.0-rc3**
+**Xiangtan University · RG2 2.1.0-rc4**
 
 Suppose every B atom must have three N neighbors. How many distinct periodic networks can satisfy that rule? RG² takes local bonding requirements as input, samples structures under crystallographic symmetry and exports candidates for further calculation.
 
@@ -19,8 +19,8 @@ Choose the x86-64 archive for your operating system. Use the ZIP on Windows 10 (
 From your Linux download directory:
 
 ```sh
-tar -xzf RG2-2.1.0-rc3-Linux-x86_64-en.tar.gz
-cd RG2-2.1.0-rc3-Linux-x86_64-en
+tar -xzf RG2-2.1.0-rc4-Linux-x86_64-en.tar.gz
+cd RG2-2.1.0-rc4-Linux-x86_64-en
 ./first-run.sh
 ```
 
@@ -381,9 +381,18 @@ Graphene at area indices 2–100 gives 1,627 orbits covering 8,298 sublattices, 
 | `-v, --version` | Show engine version and author declaration. |
 | `-h, --help` | Display command-line help. |
 
-Inspect the actual stages with `rg2 -p para.ini --plan`. The reference follows the release sources in `src/frontend/Input.cpp`, `src/AtomNet/AtomNet_Settings.cpp`, `AtomNet_DatStruct.cpp`, `AtomNet_Optimize.cpp` and the corresponding modules. [Versioned engine source](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc3/RG2-v2.1.0-rc3-source.zip) · [Website MoSi₂N₄ input](https://www.crystal-rg2.cn/11.html)
+Inspect the actual stages with `rg2 -p para.ini --plan`. The reference follows the release sources in `src/frontend/Input.cpp`, `src/AtomNet/AtomNet_Settings.cpp`, `AtomNet_DatStruct.cpp`, `AtomNet_Optimize.cpp` and the corresponding modules. [Versioned engine source](https://github.com/chaoyuHe-1987/crystal-rg2/releases/download/v2.1.0-rc4/RG2-v2.1.0-rc4-source.zip) · [Website MoSi₂N₄ input](https://www.crystal-rg2.cn/11.html)
 
 ## Native viewer and workflow tools
+
+**Type a command on Windows.** Double-click `rg2.exe` and click its companion console. At `rg2>`, enter `info` and press Enter to inspect the current structure. You can also press **F2** in the viewer, type a command and press Enter. Both inputs act on the same structure. Try the first line in the console and the second in the F2 field to export four-atom graphene.
+
+```text
+load examples/graphyne/graphene.vasp
+scell 2 1 1; save graphene-2x1.vasp
+```
+
+For a console-only session, double-click `Command-prompt.cmd` or run `.\rg2.exe -t -p para.ini` in PowerShell. Type `exit` to end the current RG² session. `First-run.cmd` runs the installation check. Its final “Press any key to continue” prompt closes that launcher.
 
 On Windows double-click `rg2.exe` to see diamond. Right-drag to rotate, scroll to zoom, press Space to reset, J to start or stop, S for one search step, H for help and F2 for a command. Use File to load a structure or open a parameter set in its own window. Linux provides the same search method through the command line. Any viewer that supports CIF or VASP can display the results.
 

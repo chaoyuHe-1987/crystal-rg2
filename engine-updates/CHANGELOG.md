@@ -1,5 +1,11 @@
 # 改动记录
 
+## 2.1.0-rc4
+
+- Enabled interactive keyboard input in the Windows console attached to the native viewer. Both entry points share the displayed structure.
+- Focus and select the command field when opening the F2 dialog. Windows packages include a separate console-only launcher.
+
+
 ## 2.1.0-rc3
 
 - Added 2D and 3D inequivalent supercell enumeration and POSCAR export with `fscell -unique`.

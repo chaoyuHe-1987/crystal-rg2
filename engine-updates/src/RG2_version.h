@@ -1,6 +1,6 @@
 #ifndef _RG2_VERSION_H_
 #define _RG2_VERSION_H_
-#define RG2_VERSION "2.1.0-rc3"
+#define RG2_VERSION "2.1.0-rc4"
 extern const char str_app_name[]; //程序名称，具体实现在主程序代码中
 extern const char str_app_ver[]; //版本编号，具体实现在主程序代码中
 extern const char str_compile_date[]; //编译日期，具体实现在主程序代码中
